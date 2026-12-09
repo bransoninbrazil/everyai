@@ -19,7 +19,7 @@ EVERYAI vous permet de parler à l'IA depuis n'importe quel champ de texte sur v
 
 ## Vidéo de démonstration
 
-*Une vidéo de présentation du produit sera ajoutée ici prochainement.*
+Les vidéos de démonstration peuvent être téléchargées depuis la page **Releases** de ce dépôt : version anglaise (`EVERYAI-demo-en.mp4`) et version chinoise (`EVERYAI-demo-zh.mp4`).
 
 ## Téléchargement
 
@@ -29,6 +29,7 @@ Téléchargez le dernier installateur depuis la page **Releases** de ce dépôt 
 
 - **Mac :** ouvrez le `.dmg` et glissez EVERYAI dans *Applications*. À la première ouverture, allez dans *Réglages Système › Confidentialité et sécurité* et cliquez sur **Ouvrir quand même**. Accordez les autorisations *Accessibilité*, *Microphone* et *Reconnaissance vocale*.
 - **Windows :** décompressez et lancez `EVERYAI.exe`. Si SmartScreen s'affiche, cliquez sur **Informations complémentaires → Exécuter quand même**. Un pavé tactile de précision est requis.
+- Guide d'installation illustré (PDF) : [Installation guide (anglais)](../docs/install/install-guide-en.pdf)
 
 ## Clés d'API nécessaires
 

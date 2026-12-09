@@ -19,7 +19,7 @@ Mit EVERYAI sprichst du aus jedem Textfeld auf deinem Mac oder Windows-PC mit de
 
 ## Demo-Video
 
-*Ein Produktvideo wird hier in Kürze ergänzt.*
+Demo-Videos können von der Seite **Releases** dieses Repositorys heruntergeladen werden: englische Version (`EVERYAI-demo-en.mp4`) und chinesische Version (`EVERYAI-demo-zh.mp4`).
 
 ## Download
 
@@ -29,6 +29,7 @@ Lade den neuesten Installer von der Seite **Releases** dieses Repositorys herunt
 
 - **Mac:** Öffne die `.dmg` und ziehe EVERYAI in *Programme*. Beim ersten Start gehe zu *Systemeinstellungen › Datenschutz & Sicherheit* und klicke auf **Trotzdem öffnen**. Erteile die Berechtigungen *Bedienungshilfen*, *Mikrofon* und *Spracherkennung*.
 - **Windows:** Entpacke das Archiv und starte `EVERYAI.exe`. Erscheint SmartScreen, klicke auf **Weitere Informationen → Trotzdem ausführen**. Ein Präzisions-Touchpad ist erforderlich.
+- Bebilderte Installationsanleitung (PDF): [Installation guide (Englisch)](../docs/install/install-guide-en.pdf)
 
 ## Benötigte API-Keys
 

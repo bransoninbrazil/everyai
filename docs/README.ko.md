@@ -19,7 +19,7 @@ EVERYAI는 Mac 또는 Windows PC의 어떤 입력창에서든 AI와 대화할 �
 
 ## 데모 영상
 
-*제품 소개 영상은 곧 여기에 추가됩니다.*
+데모 영상은 이 저장소의 **Releases** 페이지에서 받을 수 있습니다. 영어판(`EVERYAI-demo-en.mp4`)과 중국어판(`EVERYAI-demo-zh.mp4`)이 있습니다.
 
 ## 다운로드
 
@@ -29,6 +29,7 @@ EVERYAI는 Mac 또는 Windows PC의 어떤 입력창에서든 AI와 대화할 �
 
 - **Mac:** `.dmg`를 열고 EVERYAI를 「응용 프로그램」으로 끌어다 놓습니다. 처음 실행할 때는 「시스템 설정 › 개인정보 보호 및 보안」에서 「그래도 열기」를 누르고, 「손쉬운 사용」「마이크」「음성 인식」 권한을 허용하세요.
 - **Windows:** 압축을 풀고 `EVERYAI.exe`를 실행합니다. SmartScreen이 나타나면 「추가 정보 → 실행」을 누르세요. 정밀 터치패드가 필요합니다.
+- 그림이 포함된 설치 가이드(PDF): [설치 가이드(영어)](../docs/install/install-guide-en.pdf)
 
 ## 필요한 API 키
 

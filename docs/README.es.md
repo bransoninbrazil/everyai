@@ -19,7 +19,7 @@ EVERYAI te permite hablar con la IA desde cualquier campo de texto en tu Mac o P
 
 ## Vídeo de demostración
 
-*Pronto se añadirá aquí un vídeo de presentación del producto.*
+Los vídeos de demostración se pueden descargar desde la página **Releases** de este repositorio: versión en inglés (`EVERYAI-demo-en.mp4`) y versión en chino (`EVERYAI-demo-zh.mp4`).
 
 ## Descarga
 
@@ -29,6 +29,7 @@ Descarga el instalador más reciente desde la página **Releases** de este repos
 
 - **Mac:** abre el `.dmg` y arrastra EVERYAI a *Aplicaciones*. La primera vez, ve a *Ajustes del Sistema › Privacidad y seguridad* y pulsa **Abrir igualmente**. Concede los permisos de *Accesibilidad*, *Micrófono* y *Reconocimiento de voz*.
 - **Windows:** descomprime y ejecuta `EVERYAI.exe`. Si aparece SmartScreen, pulsa **Más información → Ejecutar de todas formas**. Se requiere un panel táctil de precisión.
+- Guía de instalación ilustrada (PDF): [Installation guide (inglés)](../docs/install/install-guide-en.pdf)
 
 ## Claves de API necesarias
 
