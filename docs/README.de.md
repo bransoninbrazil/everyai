@@ -1,0 +1,57 @@
+[English](../README.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [العربية](README.ar.md)
+
+# EVERYAI
+
+**Verwandle jedes Textfeld in ein Gespräch mit der KI.**
+
+Mit EVERYAI sprichst du aus jedem Textfeld auf deinem Mac oder Windows-PC mit der KI. Drehe fünf Finger auf dem Trackpad, um einen Modus zu wählen, halte zum Sprechen gedrückt, lass los – und das Ergebnis wird direkt in das Feld geschrieben, in dem du gerade getippt hast.
+
+## Funktionen
+
+- **Fünf-Finger-Drehrad** zur Modusauswahl: Intelligente Auswahl, 3 eigene Modi oder Frei.
+- **Gedrückt halten zum Sprechen, loslassen zum Einfügen** in das aktuelle Textfeld.
+- **Markierter Text:** Ein Klick verarbeitet ihn sofort, oder sprich eine Anweisung zum Ändern (z. B. „mach es auf Japanisch“).
+- **Automatische Empfehlung je nach Fenster:** In Chat-Apps wird in die Sprache des Gegenübers übersetzt; in KI-Chats wird dein Prompt optimiert; in der Adressleiste wird die URL eingetippt; in E-Mails wird das Format aufgeräumt.
+- **Der Ton der Übersetzung passt sich** automatisch dem Anlass an.
+- **Versionsverlauf:** Wechsle mit rechter ⌘ / rechter Strg + ↑ ↓ zwischen den KI-Versionen.
+- **Reines Diktat:** Halte rechte ⌘ (Mac) / rechte Strg (Windows) gedrückt, um genau das zu schreiben, was du sagst – ohne KI.
+- **11 Oberflächensprachen.**
+
+## Demo-Video
+
+*Ein Produktvideo wird hier in Kürze ergänzt.*
+
+## Download
+
+Lade den neuesten Installer von der Seite **Releases** dieses Repositorys herunter: eine `.dmg` für Mac (Apple Silicon, macOS 14+) und eine `.zip` für Windows (10/11, 64 Bit).
+
+## Installation
+
+- **Mac:** Öffne die `.dmg` und ziehe EVERYAI in *Programme*. Beim ersten Start gehe zu *Systemeinstellungen › Datenschutz & Sicherheit* und klicke auf **Trotzdem öffnen**. Erteile die Berechtigungen *Bedienungshilfen*, *Mikrofon* und *Spracherkennung*.
+- **Windows:** Entpacke das Archiv und starte `EVERYAI.exe`. Erscheint SmartScreen, klicke auf **Weitere Informationen → Trotzdem ausführen**. Ein Präzisions-Touchpad ist erforderlich.
+
+## Benötigte API-Keys
+
+- **DeepSeek** (erforderlich): verarbeitet deinen Text.
+- **SiliconFlow** (unter Windows empfohlen): Spracherkennung.
+- **OpenRouter** (optional): kostenlose Modelle, mit automatischem Rückfall auf DeepSeek.
+
+Dieses Repository enthält keine Keys. Bring deine eigenen mit.
+
+## Aus dem Quellcode bauen
+
+- **Mac:** Installiere die Xcode-Befehlszeilentools und führe `mac/install.sh` (baut und installiert nach /Applications) oder `mac/make_dmg.sh` (erzeugt eine `.dmg`) aus.
+- **Windows:** Installiere das .NET-10-SDK und führe `windows/build.sh` (Cross-Kompilierung unter Mac/Linux) oder unter Windows `dotnet publish -c Release` aus.
+
+## Datenschutz
+
+Deine Keys werden nur auf deinem Gerät gespeichert. Sprache wird auf deinem Gerät oder beim von dir gewählten Dienst erkannt. Nur der zu verarbeitende Text wird an den von dir gewählten KI-Dienst gesendet.
+
+## Bekannte Einschränkungen
+
+- Die Mac-Version liest das Trackpad über Apples privates Framework *MultitouchSupport* (per `dlopen` geladen). Das ist keine öffentliche API, daher ist keine Veröffentlichung im Mac App Store möglich, und nach einem Systemupdate kann die Funktion ausfallen.
+- Die Apps sind weder von Apple noch von Microsoft signiert oder notarisiert, daher warnt das System beim ersten Öffnen.
+
+## Lizenz
+
+MIT. Siehe [LICENSE](../LICENSE) und [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
