@@ -29,7 +29,7 @@ EVERYAI 让你在 Mac 或 Windows 的任何输入框里直接和 AI 对话：在
 
 - **Mac：**打开 `.dmg`，把 EVERYAI 拖进「应用程序」。首次打开请到「系统设置 › 隐私与安全性」点「仍要打开」，并授予「辅助功能」「麦克风」「语音识别」权限。
 - **Windows：**解压后运行 `EVERYAI.exe`。若出现 SmartScreen，点「更多信息 → 仍要运行」。需要精确式触控板。
-- 图文安装指南（PDF）：[安装说明（简体中文）](../docs/install/install-guide-zh-Hans.pdf)
+- 安装指南（PDF）：[安装说明（简体中文）](../docs/install/install-guide-zh-Hans.pdf)
 
 ## 需要的 Key
 

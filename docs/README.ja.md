@@ -29,7 +29,7 @@ EVERYAI は、MacやWindows PCのあらゆる入力欄からAIと対話できる
 
 - **Mac：** `.dmg` を開き、EVERYAI を「アプリケーション」にドラッグします。初回は「システム設定 › プライバシーとセキュリティ」で「このまま開く」をクリックし、「アクセシビリティ」「マイク」「音声認識」の権限を許可してください。
 - **Windows：** 解凍して `EVERYAI.exe` を実行します。SmartScreen が表示されたら「詳細情報 → 実行」をクリックしてください。高精度タッチパッドが必要です。
-- 図解付きインストールガイド（PDF）：[インストールガイド（英語）](../docs/install/install-guide-en.pdf)
+- インストールガイド（PDF）：[インストールガイド（英語）](../docs/install/install-guide-en.pdf)
 
 ## 必要なAPIキー
 

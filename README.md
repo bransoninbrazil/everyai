@@ -29,7 +29,7 @@ Download the latest installer from this repository's **Releases** page: a `.dmg`
 
 - **Mac:** open the `.dmg` and drag EVERYAI into *Applications*. The first time, open *System Settings › Privacy & Security* and click **Open Anyway**. Grant the *Accessibility*, *Microphone* and *Speech Recognition* permissions.
 - **Windows:** unzip and run `EVERYAI.exe`. If SmartScreen appears, click **More info → Run anyway**. A Precision Touchpad is required.
-- Step-by-step illustrated guide (PDF): [Installation guide (English)](docs/install/install-guide-en.pdf)
+- Installation guide (PDF): [Installation guide (English)](docs/install/install-guide-en.pdf)
 
 ## API keys you need
 
