@@ -13,7 +13,7 @@ cp Resources/l10n.json "$APP/Contents/Resources/l10n.json"
 # 复用 install.sh 里的 Info.plist
 sed -n '/<?xml/,/<\/plist>/p' install.sh > "$APP/Contents/Info.plist"
 codesign --force --sign - --identifier local.everyai "$APP"
-cp dist/安装说明.txt "$STAGE/安装说明.txt"
+cp 安装说明.txt "$STAGE/安装说明.txt"
 ln -s /Applications "$STAGE/应用程序"
 rm -f "$OUT/EVERYAI.dmg"
 hdiutil create -volname "EVERYAI" -srcfolder "$STAGE" -fs HFS+ -format UDZO "$OUT/EVERYAI.dmg" >/dev/null
