@@ -6,6 +6,29 @@
 
 O EVERYAI permite conversar com a IA a partir de qualquer campo de texto no seu Mac ou PC com Windows. Gire cinco dedos no trackpad para escolher um modo, segure para falar, solte e o resultado é escrito direto na caixa em que você estava digitando.
 
+<!-- quick-start:start -->
+## Início rápido
+
+**Download** (versão mais recente):
+
+- 🍎 **Mac:** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows:** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+
+**Requisitos do sistema**
+
+- **Mac:** Apple silicon (série M), macOS 14 ou posterior.
+- **Windows:** Windows 10 / 11, 64 bits, com touchpad de precisão.
+
+**3 passos para começar**
+
+1. **Baixe** o instalador do seu sistema pelos links acima.
+2. **Instale e abra pela primeira vez.** Mac: abra o `.dmg` e arraste o EVERYAI para *Aplicativos*. Se o macOS disser que não pode verificar o desenvolvedor, clique com Control (botão direito) no EVERYAI em Aplicativos e escolha **Abrir**, ou vá em *Ajustes do Sistema › Privacidade e Segurança* e clique em **Abrir Mesmo Assim**. Depois conceda as permissões de *Acessibilidade*, *Microfone* e *Reconhecimento de Fala*. Windows: descompacte e execute `EVERYAI.exe`. Se o SmartScreen aparecer, clique em **Mais informações → Executar assim mesmo**.
+3. **Insira sua própria chave de API e use.** Abra Ajustes do EVERYAI › Serviço de IA, cole sua chave de API do DeepSeek e clique em Salvar. Depois coloque cinco dedos no trackpad e gire para escolher um modo, segure para falar e solte: o resultado é escrito no campo de texto.
+
+**Assista e leia mais:** Vídeo de demonstração: [inglês](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [chinês](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — Guia de instalação (PDF): [inglês](../docs/install/install-guide-en.pdf) · [chinês simplificado](../docs/install/install-guide-zh-Hans.pdf) · [português](../docs/install/guia-de-instalacao-pt.pdf)
+
+<!-- quick-start:end -->
+
 ## Recursos
 
 - **Dial de cinco dedos** para escolher o modo: Recomendação inteligente, 3 modos personalizados ou Livre.

@@ -6,6 +6,29 @@
 
 EVERYAI ti permette di parlare con l'IA da qualsiasi campo di testo sul tuo Mac o PC Windows. Ruota cinque dita sul trackpad per scegliere una modalità, tieni premuto per parlare, rilascia e il risultato viene scritto direttamente nel campo in cui stavi scrivendo.
 
+<!-- quick-start:start -->
+## Avvio rapido
+
+**Download** (ultima versione):
+
+- 🍎 **Mac:** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows:** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+
+**Requisiti di sistema**
+
+- **Mac:** Apple silicon (serie M), macOS 14 o successivo.
+- **Windows:** Windows 10 / 11, 64 bit, con touchpad di precisione.
+
+**3 passaggi per iniziare**
+
+1. **Scarica** l'installer per il tuo sistema dai link qui sopra.
+2. **Installalo e aprilo la prima volta.** Mac: apri il `.dmg` e trascina EVERYAI in *Applicazioni*. Se macOS dice che non può verificare lo sviluppatore, fai Control-clic (clic destro) su EVERYAI in Applicazioni e scegli **Apri**, oppure vai in *Impostazioni di Sistema › Privacy e sicurezza* e fai clic su **Apri comunque**. Poi concedi i permessi di *Accessibilità*, *Microfono* e *Riconoscimento vocale*. Windows: decomprimi ed esegui `EVERYAI.exe`. Se compare SmartScreen, fai clic su **Ulteriori informazioni → Esegui comunque**.
+3. **Inserisci la tua chiave API e usalo.** Apri Impostazioni di EVERYAI › Servizio IA, incolla la tua chiave API di DeepSeek e fai clic su Salva. Poi appoggia cinque dita sul trackpad e ruotale per scegliere una modalità, tieni premuto per parlare e rilascia: il risultato viene scritto nel campo di testo.
+
+**Guarda e leggi di più:** Video dimostrativo: [inglese](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [cinese](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — Guida all'installazione (PDF): [inglese](../docs/install/install-guide-en.pdf) · [cinese semplificato](../docs/install/install-guide-zh-Hans.pdf) · [portoghese](../docs/install/guia-de-instalacao-pt.pdf)
+
+<!-- quick-start:end -->
+
 ## Funzionalità
 
 - **Rotella a cinque dita** per scegliere la modalità: Scelta intelligente, 3 modalità personalizzate o Libera.

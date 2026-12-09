@@ -6,6 +6,29 @@
 
 EVERYAI는 Mac 또는 Windows PC의 어떤 입력창에서든 AI와 대화할 수 있게 해 줍니다. 트랙패드에서 다섯 손가락을 돌려 모드를 고르고, 누른 채 말한 뒤 손을 떼면 결과가 입력 중이던 곳에 그대로 적힙니다.
 
+<!-- quick-start:start -->
+## 빠른 시작
+
+**다운로드**(최신 버전):
+
+- 🍎 **Mac:** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows:** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+
+**시스템 요구 사항**
+
+- **Mac:** Apple 실리콘(M 시리즈), macOS 14 이상.
+- **Windows:** Windows 10 / 11, 64비트, 정밀 터치패드 필요.
+
+**3단계로 시작하기**
+
+1. 위 링크에서 사용 중인 시스템용 설치 파일을 **다운로드**합니다.
+2. **설치하고 처음 실행합니다.** Mac: `.dmg`를 열고 EVERYAI를 「응용 프로그램」으로 끌어다 놓습니다. 개발자를 확인할 수 없다는 메시지가 나오면 「응용 프로그램」에서 EVERYAI를 Control 키를 누른 채 클릭(오른쪽 클릭)하고 「열기」를 선택하거나, 「시스템 설정 › 개인정보 보호 및 보안」에서 「그래도 열기」를 누르세요. 그런 다음 「손쉬운 사용」「마이크」「음성 인식」 권한을 허용합니다. Windows: 압축을 풀고 `EVERYAI.exe`를 실행합니다. SmartScreen이 나타나면 「추가 정보 → 실행」을 누르세요.
+3. **내 API 키를 입력하고 사용합니다.** EVERYAI 설정 › AI 서비스를 열고 DeepSeek API 키를 붙여 넣은 뒤 「저장」을 누르세요. 그런 다음 트랙패드에 다섯 손가락을 올려 돌려 모드를 고르고, 누른 채 말한 뒤 손을 떼면 결과가 입력창에 써집니다.
+
+**데모와 설명:** 데모 영상: [영어판](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [중국어판](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — 설치 가이드(PDF): [영어](../docs/install/install-guide-en.pdf) · [중국어 간체](../docs/install/install-guide-zh-Hans.pdf) · [포르투갈어](../docs/install/guia-de-instalacao-pt.pdf)
+
+<!-- quick-start:end -->
+
 ## 기능
 
 - **다섯 손가락 다이얼**로 모드 선택: 스마트 추천, 사용자 지정 3개, 자유.

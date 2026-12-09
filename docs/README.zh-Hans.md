@@ -6,6 +6,29 @@
 
 EVERYAI 让你在 Mac 或 Windows 的任何输入框里直接和 AI 对话：在触控板上五指旋转选档，按住说话，松开后结果直接写回你正在输入的地方。
 
+<!-- quick-start:start -->
+## 快速开始
+
+**下载**（最新版本）：
+
+- 🍎 **Mac：**[EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows：**[EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+
+**系统要求**
+
+- **Mac：**Apple 芯片（M 系列），macOS 14 及以上。
+- **Windows：**Windows 10 / 11，64 位，需要精确式触控板。
+
+**三步上手**
+
+1. 用上面的链接**下载**对应系统的安装包。
+2. **安装并首次打开。**Mac：打开 `.dmg`，把 EVERYAI 拖进「应用程序」。如果系统提示「无法验证开发者」，在「应用程序」里按住 Control 点 EVERYAI，选「打开」；或到「系统设置 › 隐私与安全性」点「仍要打开」。然后授予「辅助功能」「麦克风」「语音识别」权限。Windows：解压后运行 `EVERYAI.exe`。若出现 SmartScreen，点「更多信息 → 仍要运行」。
+3. **填入你自己的 API Key，开始使用。**打开 EVERYAI 设置 › AI 服务，粘贴你的 DeepSeek API Key，点「保存」。然后五指放在触控板上转动选档，按住说话，松开后结果就写进输入框。
+
+**看演示、看说明：**演示视频：[英文版](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [中文版](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — 安装指南（PDF）：[英文](../docs/install/install-guide-en.pdf) · [简体中文](../docs/install/install-guide-zh-Hans.pdf) · [葡萄牙语](../docs/install/guia-de-instalacao-pt.pdf)
+
+<!-- quick-start:end -->
+
 ## 功能
 
 - **五指旋钮选档**：智能推荐、3 个自定义功能、自由。

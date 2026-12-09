@@ -8,6 +8,29 @@
 
 يتيح لك EVERYAI التحدث مع الذكاء الاصطناعي من أي حقل نصي على جهاز Mac أو حاسوب Windows. أدِر خمسة أصابع على لوحة اللمس لاختيار وضع، ثم اضغط مطولًا وتحدّث، وعند الإفلات تُكتب النتيجة مباشرة في المربع الذي كنت تكتب فيه.
 
+<!-- quick-start:start -->
+## البدء السريع
+
+**التنزيل** (أحدث إصدار):
+
+- 🍎 **Mac:** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows:** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+
+**متطلبات النظام**
+
+- **Mac:** معالج Apple (سلسلة M)، macOS 14 أو أحدث.
+- **Windows:** Windows 10 / 11، 64 بت، مع لوحة لمس دقيقة.
+
+**3 خطوات للبدء**
+
+1. **نزّل** المثبّت الخاص بنظامك من الروابط أعلاه.
+2. **ثبّته وافتحه لأول مرة.** Mac: افتح ملف `.dmg` واسحب EVERYAI إلى «التطبيقات». إذا ظهرت رسالة تفيد بأن macOS لا يمكنه التحقق من المطوّر، فانقر مع الضغط على Control (النقر بزر الفأرة الأيمن) على EVERYAI في «التطبيقات» واختر **فتح**، أو افتح «إعدادات النظام › الخصوصية والأمان» وانقر **فتح على أي حال**. ثم امنح أذونات «تسهيلات الاستخدام» و«الميكروفون» و«التعرف على الصوت». Windows: فك الضغط وشغّل `EVERYAI.exe`. إذا ظهرت SmartScreen فانقر **مزيد من المعلومات ← تشغيل على أي حال**.
+3. **أدخل مفتاح API الخاص بك واستخدمه.** افتح إعدادات EVERYAI › خدمة الذكاء الاصطناعي، والصق مفتاح API الخاص بـ DeepSeek، ثم انقر حفظ. بعد ذلك ضع خمسة أصابع على لوحة اللمس وأدِرها لاختيار وضع، واضغط مطولًا وتحدّث ثم أفلت: تُكتب النتيجة في الحقل النصي.
+
+**شاهد واقرأ المزيد:** فيديو توضيحي: [الإنجليزية](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [الصينية](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — دليل التثبيت (PDF): [الإنجليزية](../docs/install/install-guide-en.pdf) · [الصينية المبسطة](../docs/install/install-guide-zh-Hans.pdf) · [البرتغالية](../docs/install/guia-de-instalacao-pt.pdf)
+
+<!-- quick-start:end -->
+
 ## الميزات
 
 - **قرص بخمسة أصابع** لاختيار الوضع: اختيار ذكي، 3 أوضاع مخصصة، أو حر.

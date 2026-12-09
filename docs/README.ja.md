@@ -6,6 +6,29 @@
 
 EVERYAI は、MacやWindows PCのあらゆる入力欄からAIと対話できるアプリです。トラックパッド上で5本指を回してモードを選び、押しながら話し、離すと、結果がそのまま入力中の欄に書き込まれます。
 
+<!-- quick-start:start -->
+## クイックスタート
+
+**ダウンロード**（最新版）：
+
+- 🍎 **Mac：** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows：** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+
+**動作環境**
+
+- **Mac：** Appleシリコン（Mシリーズ）、macOS 14以降。
+- **Windows：** Windows 10 / 11、64ビット、高精度タッチパッドが必要。
+
+**3ステップで使い始める**
+
+1. 上のリンクから、お使いのシステム用のインストーラーを**ダウンロード**します。
+2. **インストールして初回起動します。** Mac：「.dmg」を開き、EVERYAI を「アプリケーション」にドラッグします。開発元を確認できないと表示されたら、「アプリケーション」で EVERYAI を Control キーを押しながらクリック（右クリック）して「開く」を選ぶか、「システム設定 › プライバシーとセキュリティ」で「このまま開く」をクリックします。その後「アクセシビリティ」「マイク」「音声認識」の権限を許可します。Windows：解凍して `EVERYAI.exe` を実行します。SmartScreen が表示されたら「詳細情報 → 実行」をクリックします。
+3. **自分のAPIキーを入力して使います。** EVERYAI の設定 › AIサービスを開き、DeepSeek のAPIキーを貼り付けて「保存」をクリックします。あとはトラックパッドに5本指を置いて回してモードを選び、押しながら話して離すと、結果が入力欄に書き込まれます。
+
+**デモと説明：** デモ動画：[英語版](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [中国語版](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — インストールガイド（PDF）：[英語](../docs/install/install-guide-en.pdf) · [簡体字中国語](../docs/install/install-guide-zh-Hans.pdf) · [ポルトガル語](../docs/install/guia-de-instalacao-pt.pdf)
+
+<!-- quick-start:end -->
+
 ## 機能
 
 - **5本指ダイヤル**でモードを選択：スマート提案、カスタム3種、自由。

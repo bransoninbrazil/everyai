@@ -6,6 +6,29 @@
 
 EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotate five fingers on the trackpad to pick a mode, press and hold to speak, release, and the result is written straight back into the box you were typing in.
 
+<!-- quick-start:start -->
+## Quick start
+
+**Download** (latest release):
+
+- 🍎 **Mac:** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows:** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+
+**System requirements**
+
+- **Mac:** Apple silicon (M-series), macOS 14 or later.
+- **Windows:** Windows 10 / 11, 64-bit, with a Precision Touchpad.
+
+**3 steps to get going**
+
+1. **Download** the installer for your system using the links above.
+2. **Install and open it the first time.** Mac: open the `.dmg` and drag EVERYAI into *Applications*. If macOS says it can't verify the developer, Control-click (right-click) EVERYAI in Applications and choose **Open**, or go to *System Settings › Privacy & Security* and click **Open Anyway**. Then grant the *Accessibility*, *Microphone* and *Speech Recognition* permissions. Windows: unzip and run `EVERYAI.exe`. If SmartScreen appears, click **More info → Run anyway**.
+3. **Enter your own API key and use it.** Open EVERYAI Settings › AI Service, paste your DeepSeek API key, click Save. Then put five fingers on the trackpad and rotate to pick a mode, press and hold to talk, and release: the result is written into the text field.
+
+**Watch and read more:** Demo video: [English](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — Install guide (PDF): [English](docs/install/install-guide-en.pdf) · [简体中文](docs/install/install-guide-zh-Hans.pdf) · [Português](docs/install/guia-de-instalacao-pt.pdf)
+
+<!-- quick-start:end -->
+
 ## Features
 
 - **Five-finger dial** to pick a mode: Smart pick, 3 custom modes, or Free.

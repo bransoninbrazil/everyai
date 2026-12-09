@@ -6,6 +6,29 @@
 
 EVERYAI vous permet de parler à l'IA depuis n'importe quel champ de texte sur votre Mac ou votre PC Windows. Tournez cinq doigts sur le trackpad pour choisir un mode, maintenez pour parler, relâchez : le résultat s'écrit directement dans la zone où vous tapiez.
 
+<!-- quick-start:start -->
+## Démarrage rapide
+
+**Téléchargement** (dernière version) :
+
+- 🍎 **Mac :** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows :** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+
+**Configuration requise**
+
+- **Mac :** Apple silicon (série M), macOS 14 ou ultérieur.
+- **Windows :** Windows 10 / 11, 64 bits, avec un pavé tactile de précision.
+
+**3 étapes pour commencer**
+
+1. **Téléchargez** l'installateur de votre système avec les liens ci-dessus.
+2. **Installez et ouvrez-le la première fois.** Mac : ouvrez le `.dmg` et glissez EVERYAI dans *Applications*. Si macOS indique qu'il ne peut pas vérifier le développeur, faites un Control-clic (clic droit) sur EVERYAI dans Applications et choisissez **Ouvrir**, ou allez dans *Réglages Système › Confidentialité et sécurité* et cliquez sur **Ouvrir quand même**. Accordez ensuite les autorisations *Accessibilité*, *Microphone* et *Reconnaissance vocale*. Windows : décompressez et lancez `EVERYAI.exe`. Si SmartScreen s'affiche, cliquez sur **Informations complémentaires → Exécuter quand même**.
+3. **Saisissez votre propre clé d'API et utilisez-le.** Ouvrez Réglages EVERYAI › Service d'IA, collez votre clé d'API DeepSeek et cliquez sur Enregistrer. Puis posez cinq doigts sur le trackpad et tournez pour choisir un mode, maintenez pour parler et relâchez : le résultat s'écrit dans le champ de texte.
+
+**Voir et lire plus :** Vidéo de démonstration : [anglais](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [chinois](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — Guide d'installation (PDF) : [anglais](../docs/install/install-guide-en.pdf) · [chinois simplifié](../docs/install/install-guide-zh-Hans.pdf) · [portugais](../docs/install/guia-de-instalacao-pt.pdf)
+
+<!-- quick-start:end -->
+
 ## Fonctionnalités
 
 - **Molette à cinq doigts** pour choisir un mode : Recommandation intelligente, 3 modes personnalisés ou Libre.

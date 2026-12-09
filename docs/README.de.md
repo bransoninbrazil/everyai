@@ -6,6 +6,29 @@
 
 Mit EVERYAI sprichst du aus jedem Textfeld auf deinem Mac oder Windows-PC mit der KI. Drehe fünf Finger auf dem Trackpad, um einen Modus zu wählen, halte zum Sprechen gedrückt, lass los – und das Ergebnis wird direkt in das Feld geschrieben, in dem du gerade getippt hast.
 
+<!-- quick-start:start -->
+## Schnellstart
+
+**Download** (neueste Version):
+
+- 🍎 **Mac:** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows:** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+
+**Systemanforderungen**
+
+- **Mac:** Apple Silicon (M-Serie), macOS 14 oder neuer.
+- **Windows:** Windows 10 / 11, 64 Bit, mit Präzisions-Touchpad.
+
+**In 3 Schritten loslegen**
+
+1. **Lade** den Installer für dein System über die Links oben herunter.
+2. **Installiere ihn und öffne ihn zum ersten Mal.** Mac: Öffne die `.dmg` und ziehe EVERYAI in *Programme*. Meldet macOS, dass der Entwickler nicht verifiziert werden kann, klicke in Programme mit gedrückter Control-Taste (Rechtsklick) auf EVERYAI und wähle **Öffnen**, oder gehe zu *Systemeinstellungen › Datenschutz & Sicherheit* und klicke auf **Trotzdem öffnen**. Erteile dann die Berechtigungen *Bedienungshilfen*, *Mikrofon* und *Spracherkennung*. Windows: Entpacke das Archiv und starte `EVERYAI.exe`. Erscheint SmartScreen, klicke auf **Weitere Informationen → Trotzdem ausführen**.
+3. **Trage deinen eigenen API-Key ein und leg los.** Öffne EVERYAI Einstellungen › KI-Dienst, füge deinen DeepSeek-API-Key ein und klicke auf Speichern. Lege dann fünf Finger auf das Trackpad und drehe sie, um einen Modus zu wählen, halte zum Sprechen gedrückt und lass los: Das Ergebnis wird in das Textfeld geschrieben.
+
+**Mehr ansehen und lesen:** Demo-Video: [Englisch](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [Chinesisch](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — Installationsanleitung (PDF): [Englisch](../docs/install/install-guide-en.pdf) · [Chinesisch (vereinfacht)](../docs/install/install-guide-zh-Hans.pdf) · [Portugiesisch](../docs/install/guia-de-instalacao-pt.pdf)
+
+<!-- quick-start:end -->
+
 ## Funktionen
 
 - **Fünf-Finger-Drehrad** zur Modusauswahl: Intelligente Auswahl, 3 eigene Modi oder Frei.
