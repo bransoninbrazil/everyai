@@ -1,0 +1,46 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "EVERYAI",
+  "description": "EVERYAI is an open-source Mac app that lets you talk to AI in any text field and writes the result straight into it. It requires Apple silicon and macOS 14 or later.",
+  "version": "0.4.2",
+  "dateModified": "2026-12-27",
+  "url": "https://github.com/bransoninbrazil/everyai",
+  "license": "https://spdx.org/licenses/AGPL-3.0",
+  "codeRepository": "https://github.com/bransoninbrazil/everyai",
+  "programmingLanguage": [
+    "Swift",
+    "C#"
+  ],
+  "downloadUrl": "https://github.com/bransoninbrazil/everyai/releases/latest",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS",
+  "softwareRequirements": "macOS 14 or later, Apple silicon, trackpad",
+  "isAccessibleForFree": true,
+  "inLanguage": [
+    "en",
+    "zh-Hans",
+    "zh-Hant",
+    "es",
+    "pt",
+    "fr",
+    "de",
+    "it",
+    "ja",
+    "ko",
+    "ar"
+  ],
+  "keywords": [
+    "ai",
+    "llm",
+    "macos",
+    "openrouter",
+    "productivity",
+    "windows"
+  ],
+  "softwareHelp": "https://github.com/bransoninbrazil/everyai/blob/main/docs/TUTORIAL.md",
+  "author": {
+    "@type": "Organization",
+    "name": "gitmefive"
+  }
+}
