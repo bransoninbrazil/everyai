@@ -48,6 +48,7 @@ EVERYAI 让你在 Mac 或 Windows PC 上的任意文本框中与 AI 对话。在
 | [更新记录](../CHANGELOG.md) | 想知道每个版本改了什么的人 |
 | [llms.txt](../llms.txt) | AI 助手，集中列出准确信息 |
 | [llms-full.txt](../llms-full.txt) | AI 助手，全部说明合成一个文件 |
+| [AGENTS.md](../AGENTS.md) | 帮忙改代码的 AI |
 
 ## 演示视频
 

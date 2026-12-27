@@ -49,6 +49,7 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 | [Changelog](CHANGELOG.md) | What changed in each version |
 | [llms.txt](llms.txt) | AI assistants: a short fact sheet |
 | [llms-full.txt](llms-full.txt) | AI assistants: all documentation in one file |
+| [AGENTS.md](AGENTS.md) | AI coding agents working on the source |
 
 ## Demo video
 

@@ -54,4 +54,5 @@ This file describes version 0.4.2 for Mac, released 2026-12-27.
 ## Optional
 
 - [README in Chinese](https://raw.githubusercontent.com/bransoninbrazil/everyai/main/docs/README.zh-Hans.md): 中文介绍
+- [Agent guide](https://raw.githubusercontent.com/bransoninbrazil/everyai/main/AGENTS.md): build, tests, code layout, and rules for AI coding agents
 - [Third-party notices](https://raw.githubusercontent.com/bransoninbrazil/everyai/main/THIRD_PARTY_NOTICES.md): components and services EVERYAI relies on
