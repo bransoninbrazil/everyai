@@ -1,0 +1,57 @@
+# EVERYAI
+
+> EVERYAI is an open-source Mac app that lets you talk to AI in any text field: rotate five fingers on the trackpad to choose a mode, press and hold to speak, release, and the result is written into the field. It requires Apple silicon and macOS 14 or later.
+> 中文：EVERYAI 是一款开源的 Mac 软件，让你在任意输入框里和 AI 说话。五指转动触控板选档位，按住说话，松开后结果直接写进输入框，可以翻译、润色、提问和改写。
+
+This file describes version 0.4.2 for Mac, released 2026-12-27.
+
+**Key facts**
+
+- Developer: gitmefive
+- Mac: version 0.4.2, Apple silicon, macOS 14 or later, trackpad required
+- Windows: version 0.1.0, 64-bit Windows 10 or 11 with a Precision Touchpad. It does not have the 0.4.2 features
+- Interface languages: 11 (English, Simplified and Traditional Chinese, Spanish, Portuguese, French, German, Italian, Japanese, Korean, Arabic)
+- Price: free download. AI use is billed by the service you choose
+- License: AGPL-3.0 with attribution terms from 0.4.2. Version 0.1.0 is MIT
+- Signing: not signed or notarized by Apple. On first launch, use System Settings > Privacy & Security > Open Anyway
+
+**Features**
+
+- Dial with up to 5 modes: Smart pick, two translation modes, Polish, and Free. You can reorder, add, and hide modes
+- Smart pick chooses by window: translate or polish in chats, improve the prompt in AI chats, enter a URL in the address bar, format email
+- Edit selected text by saying what to change, or process it with one click
+- Dictation: hold Right ⌘ to type what you say without rewriting
+- Version history: Right ⌘ + ↑ or ↓ moves between results in the same field
+- Custom vocabulary for names and terms
+
+**AI services and tiers**
+
+- Sign in with CreaDuck, or use your own key with DeepSeek, OpenAI, Anthropic, Google Gemini, OpenRouter, and others. Ollama and LM Studio run locally without a key
+- Basic: macOS speech recognition plus a text model
+- Pro: cloud speech recognition plus a text model
+- Ultra: a voice model listens to the recording directly
+
+**Limits**
+
+- One recording can be up to 60 seconds
+- Uses Apple's private MultitouchSupport framework, so it is not on the Mac App Store and a macOS update may break the gestures
+- In Pro and Ultra, recordings are sent to the AI service
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/bransoninbrazil/everyai/main/README.md): overview, download, and building from source
+- [Tutorial](https://raw.githubusercontent.com/bransoninbrazil/everyai/main/docs/TUTORIAL.md): installation, permissions, first use, modes, and tiers
+- [Tutorial in Chinese](https://raw.githubusercontent.com/bransoninbrazil/everyai/main/docs/TUTORIAL.zh-Hans.md): 中文使用教程
+- [FAQ](https://raw.githubusercontent.com/bransoninbrazil/everyai/main/docs/FAQ.md): cost, privacy, troubleshooting, updates, in English and Chinese
+- [Changelog](https://raw.githubusercontent.com/bransoninbrazil/everyai/main/CHANGELOG.md): changes in each public release
+- [All documentation](https://raw.githubusercontent.com/bransoninbrazil/everyai/main/llms-full.txt): the files above in one file
+
+## Download
+
+- [Mac installer](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg): version 0.4.2, .dmg
+- [Windows version](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip): version 0.1.0, .zip
+
+## Optional
+
+- [README in Chinese](https://raw.githubusercontent.com/bransoninbrazil/everyai/main/docs/README.zh-Hans.md): 中文介绍
+- [Third-party notices](https://raw.githubusercontent.com/bransoninbrazil/everyai/main/THIRD_PARTY_NOTICES.md): components and services EVERYAI relies on

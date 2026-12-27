@@ -25,7 +25,7 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 2. **Install and open it the first time.** Mac: open the `.dmg` and drag EVERYAI into *Applications*. If macOS says it can't verify the developer, Control-click (right-click) EVERYAI in Applications and choose **Open**, or go to *System Settings › Privacy & Security* and click **Open Anyway**. The first time it opens, read and accept the legal documents, then grant the *Accessibility*, *Microphone* and *Speech Recognition* permissions. Windows: unzip and run `EVERYAI.exe`. If SmartScreen appears, click **More info → Run anyway**.
 3. **Sign in and use it.** Open EVERYAI Settings › AI Service and click **Sign in with CreaDuck** (one account for all models, no keys to copy). You can also choose *Other providers* and paste your own API key. Then put five fingers on the trackpad and rotate to pick a mode, press and hold to talk, and release: the result is written into the text field.
 
-**Watch and read more:** Demo video: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — Install guide (PDF): [English](docs/install/install-guide-en.pdf) · [简体中文](docs/install/install-guide-zh-Hans.pdf) · [Português](docs/install/guia-de-instalacao-pt.pdf)
+**Watch and read more:** Demo video: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — Install guide for 0.1.0 and Windows (PDF): [English](docs/install/install-guide-en.pdf) · [简体中文](docs/install/install-guide-zh-Hans.pdf) · [Português](docs/install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
@@ -40,6 +40,16 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 - **Pure dictation:** hold Right ⌘ (Mac) / Right Ctrl (Windows) to type exactly what you say, no AI involved.
 - **11 interface languages.**
 
+## Documentation
+
+| File | For |
+|---|---|
+| [Tutorial](docs/TUTORIAL.md) ([中文](docs/TUTORIAL.zh-Hans.md)) | First-time users, step by step |
+| [FAQ](docs/FAQ.md) | Cost, privacy, and troubleshooting |
+| [Changelog](CHANGELOG.md) | What changed in each version |
+| [llms.txt](llms.txt) | AI assistants: a short fact sheet |
+| [llms-full.txt](llms-full.txt) | AI assistants: all documentation in one file |
+
 ## Demo video
 
 Demo videos can be downloaded from this repository's **Releases** page: English version (`EVERYAI-demo-en.mp4`) and Chinese version (`EVERYAI-demo-zh.mp4`).
@@ -52,7 +62,7 @@ Download the latest installer from this repository's **Releases** page: a `.dmg`
 
 - **Mac:** open the `.dmg` and drag EVERYAI into *Applications*. The first time, open *System Settings › Privacy & Security* and click **Open Anyway**. Grant the *Accessibility*, *Microphone* and *Speech Recognition* permissions.
 - **Windows:** unzip and run `EVERYAI.exe`. If SmartScreen appears, click **More info → Run anyway**. A Precision Touchpad is required.
-- Installation guide (PDF): [Installation guide (English)](docs/install/install-guide-en.pdf)
+- Installation guide for 0.1.0 and Windows (PDF): [Installation guide (English)](docs/install/install-guide-en.pdf)
 
 ## AI service
 
