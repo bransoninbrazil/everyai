@@ -1,85 +1,81 @@
 [English](../README.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [العربية](README.ar.md)
-
-<div dir="rtl">
-
 # EVERYAI
 
 **حوّل كل مربع نص إلى محادثة مع الذكاء الاصطناعي.**
 
-يتيح لك EVERYAI التحدث مع الذكاء الاصطناعي من أي حقل نصي على جهاز Mac أو حاسوب Windows. أدِر خمسة أصابع على لوحة اللمس لاختيار وضع، ثم اضغط مطولًا وتحدّث، وعند الإفلات تُكتب النتيجة مباشرة في المربع الذي كنت تكتب فيه.
+يتيح لك EVERYAI التحدث مع الذكاء الاصطناعي من أي حقل نصي على جهاز Mac أو Windows. حرّك خمسة أصابع على لوحة التتبع لاختيار الوضع، ثم اضغط مع الاستمرار للتحدث، وارفع إصبعك، وتُكتب النتيجة مباشرةً في المربع الذي كنت تكتب فيه.
 
 <!-- quick-start:start -->
 ## البدء السريع
 
-**التنزيل** (أحدث إصدار):
+**تنزيل** (أحدث إصدار):
 
-- 🍎 **Mac:** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
-- 🪟 **Windows:** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+- 🍎 **Mac (0.4.2):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows (0.1.0، إصدار أقدم):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
 **متطلبات النظام**
 
-- **Mac:** معالج Apple (سلسلة M)، macOS 14 أو أحدث.
-- **Windows:** Windows 10 / 11، 64 بت، مع لوحة لمس دقيقة.
+- **Mac:** شريحة Apple silicon (سلسلة M)، نظام macOS 14 أو أحدث.
+- **Windows:** نظام Windows 10 / 11، 64 بت، مع لوحة تتبع Precision Touchpad.
 
 **3 خطوات للبدء**
 
-1. **نزّل** المثبّت الخاص بنظامك من الروابط أعلاه.
-2. **ثبّته وافتحه لأول مرة.** Mac: افتح ملف `.dmg` واسحب EVERYAI إلى «التطبيقات». إذا ظهرت رسالة تفيد بأن macOS لا يمكنه التحقق من المطوّر، فانقر مع الضغط على Control (النقر بزر الفأرة الأيمن) على EVERYAI في «التطبيقات» واختر **فتح**، أو افتح «إعدادات النظام › الخصوصية والأمان» وانقر **فتح على أي حال**. ثم امنح أذونات «تسهيلات الاستخدام» و«الميكروفون» و«التعرف على الصوت». Windows: فك الضغط وشغّل `EVERYAI.exe`. إذا ظهرت SmartScreen فانقر **مزيد من المعلومات ← تشغيل على أي حال**.
-3. **أدخل مفتاح API الخاص بك واستخدمه.** افتح إعدادات EVERYAI › خدمة الذكاء الاصطناعي، والصق مفتاح API الخاص بـ DeepSeek، ثم انقر حفظ. بعد ذلك ضع خمسة أصابع على لوحة اللمس وأدِرها لاختيار وضع، واضغط مطولًا وتحدّث ثم أفلت: تُكتب النتيجة في الحقل النصي.
+1. **نزّل** المثبّت المناسب لنظامك باستخدام الروابط أعلاه.
+2. **ثبّته وافتحه لأول مرة.** على Mac: افتح ملف `.dmg` واسحب EVERYAI إلى *Applications*. إذا أظهر macOS أنه لا يمكنه التحقق من المطوّر، فاضغط مع الاستمرار على Control (أو انقر بزر الفأرة الأيمن) على EVERYAI في Applications واختر **Open**، أو انتقل إلى *System Settings › Privacy & Security* وانقر على **Open Anyway**. عند فتحه لأول مرة، اقرأ المستندات القانونية ووافق عليها، ثم امنح أذونات *Accessibility* و*Microphone* و*Speech Recognition*. على Windows: فك ضغط الملف وشغّل `EVERYAI.exe`. إذا ظهر SmartScreen، فانقر على **More info → Run anyway**.
+3. **سجّل الدخول وابدأ الاستخدام.** افتح إعدادات EVERYAI › AI Service وانقر على **Sign in with CreaDuck** (حساب واحد لجميع النماذج، دون نسخ أي مفاتيح). يمكنك أيضًا اختيار *Other providers* ولصق مفتاح API الخاص بك. ثم ضع خمسة أصابع على لوحة التتبع وحرّكها لاختيار الوضع، واضغط مع الاستمرار للتحدث، ثم ارفع إصبعك: تُكتب النتيجة في الحقل النصي.
 
-**شاهد واقرأ المزيد:** فيديو توضيحي: [الإنجليزية](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [الصينية](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — دليل التثبيت (PDF): [الإنجليزية](../docs/install/install-guide-en.pdf) · [الصينية المبسطة](../docs/install/install-guide-zh-Hans.pdf) · [البرتغالية](../docs/install/guia-de-instalacao-pt.pdf)
+**شاهد واقرأ المزيد:** فيديو العرض التوضيحي: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — دليل التثبيت (PDF): [English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
 ## الميزات
 
-- **قرص بخمسة أصابع** لاختيار الوضع: اختيار ذكي، 3 أوضاع مخصصة، أو حر.
-- **اضغط مطولًا للتحدث وأفلت للكتابة** في الحقل النصي الحالي.
-- **النص المحدد:** نقرة واحدة تعالجه فورًا، أو انطق تعليمة لتعديله (مثل «حوّله إلى اليابانية»).
-- **توصية تلقائية حسب النافذة:** في تطبيقات الدردشة يترجم إلى لغة الطرف الآخر؛ وفي محادثات الذكاء الاصطناعي يحسّن الـ prompt؛ وفي شريط العناوين يكتب الرابط؛ وفي البريد الإلكتروني ينسّق الصيغة.
-- **تتكيف نبرة الترجمة** تلقائيًا مع السياق.
-- **سجل الإصدارات:** تنقّل بين إصدارات الذكاء الاصطناعي باستخدام ⌘ الأيمن / Ctrl الأيمن + ↑ ↓.
-- **إملاء خالص:** اضغط مطولًا على ⌘ الأيمن (Mac) / Ctrl الأيمن (Windows) لكتابة ما تقوله بالضبط دون ذكاء اصطناعي.
+- **قرص بخمسة أصابع** لاختيار الوضع. أعد ترتيب الأوضاع بالسحب، أو أضف أوضاعك الخاصة، أو أخفِ ما لا تستخدمه (حتى 5 على القرص).
+- **اضغط مع الاستمرار للتحدث، وارفع إصبعك للكتابة** في الحقل النصي الحالي.
+- **النص المحدد:** انقر مرة واحدة لمعالجته فورًا، أو انطق تعليمات لتغييره (مثل «اجعله باليابانية»).
+- **اقتراح تلقائي حسب النافذة:** في تطبيقات المحادثة يترجم إلى لغة الطرف الآخر؛ وفي محادثات الذكاء الاصطناعي يحسّن طلبك؛ وفي شريط العنوان يكتب عنوان URL؛ وفي البريد الإلكتروني يرتّب التنسيق.
+- **نبرة الترجمة تتبع السياق** تلقائيًا.
+- **سجل الإصدارات:** تنقّل ذهابًا وإيابًا بين إصدارات الذكاء الاصطناعي باستخدام Right ⌘ / Right Ctrl + ↑ ↓.
+- **إملاء خالص:** اضغط مع الاستمرار على Right ⌘ (Mac) / Right Ctrl (Windows) لكتابة ما تقوله بالضبط، دون تدخل الذكاء الاصطناعي.
 - **11 لغة للواجهة.**
 
-## فيديو توضيحي
+## فيديو العرض التوضيحي
 
 يمكن تنزيل فيديوهات العرض التوضيحي من صفحة **Releases** في هذا المستودع: النسخة الإنجليزية (`EVERYAI-demo-en.mp4`) والنسخة الصينية (`EVERYAI-demo-zh.mp4`).
 
 ## التنزيل
 
-نزّل أحدث مثبّت من صفحة **Releases** في هذا المستودع: ملف `.dmg` لنظام Mac (معالج Apple، macOS 14 فأحدث) وملف `.zip` لنظام Windows (10/11، 64 بت).
+نزّل أحدث مثبّت من صفحة **Releases** في هذا المستودع: ملف `.dmg` لنظام Mac (Apple silicon، macOS 14+) وملف `.zip` لنظام Windows (10/11، 64 بت).
 
 ## التثبيت
 
-- **Mac:** افتح ملف `.dmg` واسحب EVERYAI إلى «التطبيقات». في المرة الأولى افتح «إعدادات النظام › الخصوصية والأمان» وانقر **فتح على أي حال**. امنح أذونات «تسهيلات الاستخدام» و«الميكروفون» و«التعرف على الصوت».
-- **Windows:** فك الضغط وشغّل `EVERYAI.exe`. إذا ظهرت SmartScreen فانقر **مزيد من المعلومات ← تشغيل على أي حال**. يلزم وجود لوحة لمس دقيقة (Precision Touchpad).
-- دليل التثبيت (PDF): [دليل التثبيت (الإنجليزية)](../docs/install/install-guide-en.pdf)
+- **Mac:** افتح ملف `.dmg` واسحب EVERYAI إلى *Applications*. في المرة الأولى، افتح *System Settings › Privacy & Security* وانقر على **Open Anyway**. امنح أذونات *Accessibility* و*Microphone* و*Speech Recognition*.
+- **Windows:** فك ضغط الملف وشغّل `EVERYAI.exe`. إذا ظهر SmartScreen، فانقر على **More info → Run anyway**. يلزم وجود لوحة تتبع Precision Touchpad.
+- دليل التثبيت (PDF): [Installation guide (English)](install/install-guide-en.pdf)
 
-## مفاتيح API المطلوبة
+## خدمة الذكاء الاصطناعي
 
-- **DeepSeek** (مطلوب): لمعالجة النص.
-- **SiliconFlow** (موصى به على Windows): للتعرف على الصوت.
-- **OpenRouter** (اختياري): نماذج مجانية مع العودة تلقائيًا إلى DeepSeek.
+- **Mac 0.4.2:** سجّل الدخول بحساب CreaDuck من Settings › AI Service. ثلاث فئات: *Basic* (تعرّف على الكلام على الجهاز + نموذج نصي)، و*Pro* (تعرّف على الكلام عبر السحابة + نموذج نصي)، و*Ultra* (نموذج صوتي يستمع مباشرةً). أو اختر *Other providers* (DeepSeek، OpenRouter، Zhipu، خادم محلي، …) والصق مفتاحك الخاص.
+- **Windows 0.1.0:** أحضر مفاتيحك الخاصة: DeepSeek (مطلوب)، SiliconFlow (موصى به، لتعرّف الكلام)، OpenRouter (اختياري).
 
-لا يتضمن هذا المستودع أي مفتاح. استخدم مفاتيحك الخاصة.
+لا يتضمن هذا المستودع أي مفتاح.
 
 ## البناء من المصدر
 
-- **Mac:** ثبّت أدوات سطر أوامر Xcode ثم شغّل `mac/install.sh` (يبني ويثبّت في /Applications) أو `mac/make_dmg.sh` (ينشئ ملف `.dmg`).
-- **Windows:** ثبّت .NET 10 SDK ثم شغّل `windows/build.sh` (ترجمة متقاطعة على Mac/Linux) أو `dotnet publish -c Release` على Windows.
+- **Mac:** ثبّت أدوات سطر أوامر Xcode، ثم شغّل `cd mac && ./install.sh` (يبني ويثبّت في /Applications) أو `cd mac && ./make_dmg.sh` (يبني ملف `.dmg` في `mac/dist/`).
+- **Windows:** ثبّت .NET 10 SDK، ثم شغّل `windows/build.sh` (على Mac/Linux، ترجمة متقاطعة) أو `dotnet publish -c Release` على Windows.
 
 ## الخصوصية
 
-تُخزَّن مفاتيحك على جهازك فقط. يُتعرَّف على الصوت على جهازك أو على الخدمة التي تختارها. لا يُرسَل إلى خدمة الذكاء الاصطناعي التي تختارها سوى النص المراد معالجته.
+تُخزَّن مفاتيحك على جهازك فقط. في فئة Basic يُتعرَّف على الكلام على جهاز Mac الخاص بك؛ وفي Pro وUltra يُرسَل التسجيل إلى خدمة الذكاء الاصطناعي التي اخترتها. لا يُرسَل سوى النص (أو التسجيل) المطلوب معالجته. التفاصيل الكاملة في سياسة الخصوصية المعروضة داخل التطبيق (`mac/legal/privacy.html`).
 
 ## القيود المعروفة
 
-- يقرأ إصدار Mac لوحة اللمس عبر إطار Apple الخاص *MultitouchSupport* (يُحمَّل بـ `dlopen`). وهو ليس واجهة برمجية عامة، لذا لا يمكن نشره في Mac App Store وقد يتوقف عن العمل بعد تحديث النظام.
-- التطبيقات غير موقّعة ولا موثّقة من Apple أو Microsoft، لذا سيعرض النظام تحذيرًا عند الفتح لأول مرة.
+- يقرأ إصدار Mac لوحة التتبع عبر إطار العمل الخاص *MultitouchSupport* من Apple (يُحمَّل باستخدام `dlopen`). وهو ليس واجهة برمجية عامة، لذا لا يمكن نشره على Mac App Store وقد يتعطل بعد تحديث النظام.
+- التطبيقات غير موقّعة أو موثّقة من Apple أو Microsoft، لذا سيحذّرك النظام عند فتحها لأول مرة.
 
 ## الترخيص
 
-MIT. راجع [LICENSE](../LICENSE) و[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+بدءًا من Mac 0.4.2، يُرخَّص EVERYAI بموجب **GNU Affero General Public License v3.0 (AGPL-3.0)**، مع شروط إسناد إضافية وفقًا للقسم 7. راجع [LICENSE](../LICENSE) و[NOTICE](../NOTICE) و[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
-</div>
+تظل الإصدارات الصادرة سابقًا (v0.1.0، بما في ذلك إصدار Windows) متاحة بموجب ترخيص MIT الذي نُشرت به.

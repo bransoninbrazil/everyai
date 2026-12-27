@@ -19,23 +19,65 @@ final class Knob {
     typealias Register = @convention(c) (MTDeviceRef?, MTContactCallback?) -> Void
     typealias Start = @convention(c) (MTDeviceRef?, Int32) -> Void
 
+    typealias Stop = @convention(c) (MTDeviceRef?) -> Void
+    private var devices: CFArray?        // 必须一直持有，否则设备被释放后回调就停了（「用一阵就失灵」的原因之一）
+    private var fnRegister: Register?, fnUnregister: Register?, fnStart: Start?, fnStop: Stop?
+
     @discardableResult
     func start() -> Int {
         guard let h = dlopen("/System/Library/PrivateFrameworks/MultitouchSupport.framework/MultitouchSupport", RTLD_NOW),
               let pList = dlsym(h, "MTDeviceCreateList"),
               let pReg = dlsym(h, "MTRegisterContactFrameCallback"),
               let pStart = dlsym(h, "MTDeviceStart") else { return 0 }
+        fnRegister = unsafeBitCast(pReg, to: Register.self)
+        fnStart = unsafeBitCast(pStart, to: Start.self)
+        if let p = dlsym(h, "MTUnregisterContactFrameCallback") { fnUnregister = unsafeBitCast(p, to: Register.self) }
+        if let p = dlsym(h, "MTDeviceStop") { fnStop = unsafeBitCast(p, to: Stop.self) }
         let createList = unsafeBitCast(pList, to: CreateList.self)
-        let register = unsafeBitCast(pReg, to: Register.self)
-        let startDev = unsafeBitCast(pStart, to: Start.self)
-        guard let arr = createList()?.takeUnretainedValue() else { return 0 }
+        stopAll()
+        guard let arr = createList()?.takeRetainedValue() else { return 0 }
+        devices = arr
         let n = CFArrayGetCount(arr)
         for i in 0..<n {
-            let dev = CFArrayGetValueAtIndex(arr, i)
-            register(UnsafeMutableRawPointer(mutating: dev), knobCallback)
-            startDev(UnsafeMutableRawPointer(mutating: dev), 0)
+            let dev = UnsafeMutableRawPointer(mutating: CFArrayGetValueAtIndex(arr, i))
+            fnRegister?(dev, knobCallback)
+            fnStart?(dev, 0)
         }
+        lock.withLock { inSession = false; lastAngles.removeAll() }
         return n
+    }
+
+    private func stopAll() {
+        guard let arr = devices else { return }
+        for i in 0..<CFArrayGetCount(arr) {
+            let dev = UnsafeMutableRawPointer(mutating: CFArrayGetValueAtIndex(arr, i))
+            fnUnregister?(dev, knobCallback)
+            fnStop?(dev)
+        }
+        devices = nil
+    }
+
+    /// 睡眠唤醒、触控板重新连接后调用：重新接上触控板。连续几个唤醒通知合并成一次，避免反复拆装把回调弄丢
+    private var pendingRestart: DispatchWorkItem?
+    private var lastRestart: CFAbsoluteTime = 0
+    func restart(_ why: String, delay: Double = 2) {
+        pendingRestart?.cancel()
+        let w = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            self.lastRestart = CFAbsoluteTimeGetCurrent()
+            let n = self.start()
+            Log.w("重新接上触控板（\(why)）：\(n) 个")
+        }
+        pendingRestart = w
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: w)
+    }
+
+    /// 自愈：点了触控板却好几秒没收到任何触点，说明触点回调断了（常见于睡眠唤醒后），重新接上
+    func checkAlive() {
+        let stale = lock.withLock { CFAbsoluteTimeGetCurrent() - lastFrame > 5 }
+        guard stale, CFAbsoluteTimeGetCurrent() - lastRestart > 30 else { return }
+        lastRestart = CFAbsoluteTimeGetCurrent()
+        restart("点按时没有触点数据", delay: 0)
     }
 
     // 触点回调线程
@@ -91,10 +133,10 @@ final class Knob {
 
         let per = Store.shared.degreesPerSlot
         var slot = startSlot + Int((cumulative / per).rounded())
-        slot = min(max(slot, 0), Store.slotCount - 1)
+        slot = min(max(slot, 0), Store.shared.slotCount - 1)
         // 撞到两端时把累计角度夹住，反向转马上就能回来
         let lo = Double(0 - startSlot) * per - per * 0.49
-        let hi = Double(Store.slotCount - 1 - startSlot) * per + per * 0.49
+        let hi = Double(Store.shared.slotCount - 1 - startSlot) * per + per * 0.49
         cumulative = min(max(cumulative, lo), hi)
         let changed = slot != currentSlot
         currentSlot = slot
@@ -106,13 +148,13 @@ final class Knob {
 
     var fingersDown: Bool {
         lock.lock(); defer { lock.unlock() }
-        return inSession && CFAbsoluteTimeGetCurrent() - lastFrame < 0.3
+        return inSession && CFAbsoluteTimeGetCurrent() - lastFrame < 4
     }
 
     /// 事件 tap 用：五指在板上时吞掉点按 / 拖动 / 移动
     func shouldSwallow(_ isDown: Bool, _ isUp: Bool) -> Bool {
         lock.lock(); defer { lock.unlock() }
-        let live = inSession && CFAbsoluteTimeGetCurrent() - lastFrame < 0.3
+        let live = inSession && CFAbsoluteTimeGetCurrent() - lastFrame < 4
         if isDown { swallowing = live; return live }
         if isUp { let s = swallowing; swallowing = false; return s || live }
         return live || swallowing
@@ -134,6 +176,13 @@ final class InputTap {
     fileprivate var rightCmd = false
 
     var active: Bool { tap != nil }
+
+    /// 定时检查：tap 被系统关掉了就重新打开
+    func ensureEnabled() {
+        guard let t = tap, !CGEvent.tapIsEnabled(tap: t) else { return }
+        CGEvent.tapEnable(tap: t, enable: true)
+        Log.w("事件 tap 被关掉了，已重新打开")
+    }
 
     private(set) var keyboard = false
     private var loggedFail = false
@@ -172,6 +221,7 @@ private let tapCallback: CGEventTapCallBack = { _, type, event, _ in
     let me = InputTap.shared
     if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
         if let t = me.tap { CGEvent.tapEnable(tap: t, enable: true) }
+        Log.w("事件 tap 被系统暂停（\(type == .tapDisabledByTimeout ? "超时" : "用户输入")），已重新打开")
         return Unmanaged.passUnretained(event)
     }
     // 我们自己模拟的 ⌘C / ⌘V 不处理
@@ -211,6 +261,7 @@ private let tapCallback: CGEventTapCallBack = { _, type, event, _ in
         if me.hotkeyDown && isDown { me.hotkeyDown = false; Engine.shared.cancel(.hotkey) }
         let swallow = Knob.shared.shouldSwallow(isDown, isUp)
         if isDown { Log.w("鼠标按下，五指在板上=\(swallow)") }
+        if isDown && !swallow { DispatchQueue.main.async { Knob.shared.checkAlive() } }
         if isDown && swallow && type == .leftMouseDown {
             me.gesturePress = true
             Engine.shared.pressBegan(.gesture)

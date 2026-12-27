@@ -11,8 +11,8 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 
 **Download** (latest release):
 
-- 🍎 **Mac:** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
-- 🪟 **Windows:** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+- 🍎 **Mac (0.4.2):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows (0.1.0, older version):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
 **System requirements**
 
@@ -22,16 +22,16 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 **3 steps to get going**
 
 1. **Download** the installer for your system using the links above.
-2. **Install and open it the first time.** Mac: open the `.dmg` and drag EVERYAI into *Applications*. If macOS says it can't verify the developer, Control-click (right-click) EVERYAI in Applications and choose **Open**, or go to *System Settings › Privacy & Security* and click **Open Anyway**. Then grant the *Accessibility*, *Microphone* and *Speech Recognition* permissions. Windows: unzip and run `EVERYAI.exe`. If SmartScreen appears, click **More info → Run anyway**.
-3. **Enter your own API key and use it.** Open EVERYAI Settings › AI Service, paste your DeepSeek API key, click Save. Then put five fingers on the trackpad and rotate to pick a mode, press and hold to talk, and release: the result is written into the text field.
+2. **Install and open it the first time.** Mac: open the `.dmg` and drag EVERYAI into *Applications*. If macOS says it can't verify the developer, Control-click (right-click) EVERYAI in Applications and choose **Open**, or go to *System Settings › Privacy & Security* and click **Open Anyway**. The first time it opens, read and accept the legal documents, then grant the *Accessibility*, *Microphone* and *Speech Recognition* permissions. Windows: unzip and run `EVERYAI.exe`. If SmartScreen appears, click **More info → Run anyway**.
+3. **Sign in and use it.** Open EVERYAI Settings › AI Service and click **Sign in with CreaDuck** (one account for all models, no keys to copy). You can also choose *Other providers* and paste your own API key. Then put five fingers on the trackpad and rotate to pick a mode, press and hold to talk, and release: the result is written into the text field.
 
-**Watch and read more:** Demo video: [English](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — Install guide (PDF): [English](docs/install/install-guide-en.pdf) · [简体中文](docs/install/install-guide-zh-Hans.pdf) · [Português](docs/install/guia-de-instalacao-pt.pdf)
+**Watch and read more:** Demo video: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — Install guide (PDF): [English](docs/install/install-guide-en.pdf) · [简体中文](docs/install/install-guide-zh-Hans.pdf) · [Português](docs/install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
 ## Features
 
-- **Five-finger dial** to pick a mode: Smart pick, 3 custom modes, or Free.
+- **Five-finger dial** to pick a mode. Reorder modes by dragging, add your own, or hide the ones you don't use (up to 5 on the dial).
 - **Press and hold to talk, release to write back** into the current text field.
 - **Selected text:** click once to process it instantly, or speak an instruction to change it (e.g. “make it Japanese”).
 - **Auto-recommend by window:** in chat apps it translates into the other person's language; in AI chat it optimizes your prompt; in an address bar it types the URL; in email it tidies the format.
@@ -54,22 +54,21 @@ Download the latest installer from this repository's **Releases** page: a `.dmg`
 - **Windows:** unzip and run `EVERYAI.exe`. If SmartScreen appears, click **More info → Run anyway**. A Precision Touchpad is required.
 - Installation guide (PDF): [Installation guide (English)](docs/install/install-guide-en.pdf)
 
-## API keys you need
+## AI service
 
-- **DeepSeek** (required): used to process your text.
-- **SiliconFlow** (recommended on Windows): used for speech recognition.
-- **OpenRouter** (optional): free models, with automatic fallback to DeepSeek.
+- **Mac 0.4.2:** sign in with a CreaDuck account in Settings › AI Service. Three tiers: *Basic* (on-device speech recognition + text model), *Pro* (cloud speech recognition + text model) and *Ultra* (a voice model that listens directly). Or pick *Other providers* (DeepSeek, OpenRouter, Zhipu, a local server, …) and paste your own key.
+- **Windows 0.1.0:** bring your own keys: DeepSeek (required), SiliconFlow (recommended, speech recognition), OpenRouter (optional).
 
-No key is included in this repository. Bring your own.
+No key is included in this repository.
 
 ## Build from source
 
-- **Mac:** install the Xcode command line tools, then run `mac/install.sh` (builds and installs to /Applications) or `mac/make_dmg.sh` (builds a `.dmg`).
+- **Mac:** install the Xcode command line tools, then run `cd mac && ./install.sh` (builds and installs to /Applications) or `cd mac && ./make_dmg.sh` (builds a `.dmg` in `mac/dist/`).
 - **Windows:** install the .NET 10 SDK, then run `windows/build.sh` (on Mac/Linux, cross-compiles) or `dotnet publish -c Release` on Windows.
 
 ## Privacy
 
-Your keys are stored only on your machine. Speech is recognized on your machine or on the service you choose. Only the text to be processed is sent to the AI service you choose.
+Your keys are stored only on your machine. In the Basic tier speech is recognized on your Mac; in Pro and Ultra the recording is sent to the AI service you chose. Only the text (or recording) to be processed is sent. Full details are in the privacy policy shown in the app (`mac/legal/privacy.html`).
 
 ## Known limitations
 
@@ -78,4 +77,6 @@ Your keys are stored only on your machine. Speech is recognized on your machine 
 
 ## License
 
-MIT. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Starting with Mac 0.4.2, EVERYAI is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**, with additional attribution terms under Section 7. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Versions released earlier (v0.1.0, including the Windows version) remain available under the MIT License they were published with.

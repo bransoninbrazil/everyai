@@ -36,6 +36,9 @@ final class Engine: ObservableObject {
         return phase == .recording
     }
 
+    /// 正在录音或处理：广告模块用来判断现在能不能打扰
+    var isBusy: Bool { busy }
+
     // MARK: 五指手势
 
     func gestureBegan() {
@@ -114,12 +117,25 @@ final class Engine: ObservableObject {
         pressTrigger = nil
         phase = .processing(T("正在识别…"))
         Task { @MainActor in
-            let raw = await self.recorder.stop()
+            var raw = await self.recorder.stop()
+            let wav = self.recorder.lastWAV
+            let st = Store.shared, cd = CreaDuck.shared
+            // 这次用哪个版本：快捷键听写用默认版本（Ultra 当 Pro 用）；用不了就降级
+            var tier = t == .hotkey ? st.tierDefault : st.tier(for: self.slot)
+            if t == .hotkey && tier == .ultra { tier = .pro }
+            if tier != .basic && wav == nil { tier = .basic }
+            if tier == .ultra && !st.ready(.ultra) { tier = .pro }
+            if tier == .pro && !st.ready(.pro) { tier = .basic }
+            if tier == .pro, let w = wav {
+                self.phase = .processing(T("云端识别中…"))
+                do { let c = try await cd.transcribe(w, language: st.speechLocale, via: st.selection(.pro, .sttFile)); if !c.isEmpty { raw = c } }
+                catch { Log.w("云端识别失败，用本机结果：\(error.localizedDescription)") }
+            }
             let said = Vocab.shared.autocorrect(raw)
-            Log.w("识别结果：「\(raw)」" + (said == raw ? "" : " → 「\(said)」"))
+            Log.w("识别结果（\(tier.rawValue)）：「\(raw)」" + (said == raw ? "" : " → 「\(said)」"))
             let ctx = await self.contextTask?.value ?? FieldContext()
             self.context = ctx
-            await self.run(said: said, ctx: ctx)
+            await self.run(said: said, ctx: ctx, audio: tier == .ultra ? wav : nil, tier: tier)
         }
     }
 
@@ -133,20 +149,22 @@ final class Engine: ObservableObject {
     // MARK: 规则
 
     private func functionPrompt(_ slot: Int, _ ctx: FieldContext) -> (name: String, prompt: String)? {
-        switch slot {
-        case 0: return withTone(ctx.pick.name, ctx.pick.prompt, ctx)
-        case 1...3: let m = Store.shared.modes[slot - 1]; return withTone(m.name, m.prompt, ctx)
-        default: return nil
+        guard let item = Store.shared.slotItem(slot) else { return nil }
+        switch item.kind {
+        case .smart: return withTone(ctx.pick.name, ctx.pick.prompt, ctx)
+        case .custom: return withTone(item.name, item.prompt, ctx, translation: item.preset.map { $0 < 2 })
+        case .free: return nil
         }
     }
 
-    private func withTone(_ name: String, _ prompt: String, _ ctx: FieldContext) -> (name: String, prompt: String) {
-        guard Prompts.isTranslation(name, prompt) else { return (name, prompt) }
+    private func withTone(_ name: String, _ prompt: String, _ ctx: FieldContext, translation: Bool? = nil) -> (name: String, prompt: String) {
+        guard translation ?? Prompts.isTranslation(name, prompt) else { return (name, prompt) }
         return (name, prompt + Prompts.tone(Store.shared.tone, scene: ctx.scene))
     }
 
     @MainActor
-    private func run(said: String, ctx: FieldContext) async {
+    private func run(said: String, ctx: FieldContext, audio: Data? = nil, tier: Tier = .basic) async {
+        let textTier: Tier = tier == .ultra ? .basic : tier
         if trigger == .hotkey {
             // 右 ⌘ / 右 ⌥：纯听写，原话直接写进输入框
             guard !said.isEmpty else { fail(T("没听到内容")); return }
@@ -163,10 +181,12 @@ final class Engine: ObservableObject {
         // 先记下输入框现在的样子；没选中且上一版 AI 文字还在框里，这次结果就替换它
         let pid = ctx.pid
         let hasSel = !sel.isEmpty
-        let fieldBefore = await Task.detached(priority: .userInitiated) { ContextReader.readField(keepSelection: hasSel) }.value
+        let fieldBefore = await Task.detached(priority: .userInitiated) { ContextReader.readField(keepSelection: true) }.value
         let prev = Versions.shared.before(pid: pid, field: fieldBefore, hasSelection: hasSel)
+        Log.w("读输入框：\(ctx.appName) 无障碍可读=\(fieldBefore != nil)")
         let system: String, label: String
         var user: String
+        var ultraText: String? = nil   // Ultra：录音之外附带的文字说明
 
         if !sel.isEmpty {
             if said.isEmpty {
@@ -178,28 +198,42 @@ final class Engine: ObservableObject {
                 system = Prompts.edit
                 user = "指令：\(said)\n\n<text>\n\(sel)\n</text>"
                 label = T("按你说的改")
+                ultraText = "我的修改指令就在这段语音里。\n\n<text>\n\(sel)\n</text>"
             }
         } else {
-            guard !said.isEmpty else { fail(T("没听到内容")); return }
+            guard !said.isEmpty || audio != nil else { fail(T("没听到内容")); return }
             if let f = functionPrompt(slot, ctx) {
                 // 功能档：说的整句话都是要处理的内容
                 system = f.prompt + Prompts.outputRule; user = "<text>\n\(said)\n</text>"; label = f.name
+                ultraText = "要处理的素材就是这段语音里说的话：先准确听清原话，再按上面的要求处理它，不要回答它。"
             } else {
                 // 自由档：说的话就是给 AI 的指令
                 system = Prompts.free(app: ctx.appName, scene: ctx.scene); user = said; label = T("自由")
+                ultraText = "我的问题或要求就在这段语音里。"
                 if let p = prev {
                     user = "输入框里现在是上一版内容：\n<text>\n\(p)\n</text>\n\n我的新指令：\(said)\n\n如果新指令是在改上一版，就输出改好后的完整内容；如果是个新问题，就只回答新问题。"
                 }
             }
         }
 
-        guard Store.shared.canChat else { fail(T("还没填 API Key")); AppDelegate.openSettings(); return }
+        guard Store.shared.ready(textTier) || audio != nil else { fail(T("还没填 API Key")); AppDelegate.openSettings(); return }
         phase = .processing(T("{0} 处理中…", label))
         do {
             Log.w("档位 \(slot)「\(label)」选中 \(sel.count) 字")
             let hint = Vocab.shared.hint(for: said) ?? ""
             if !hint.isEmpty { Log.w("词库提示：\(hint.suffix(120))") }
-            let out = try await LLM.chat(system: system + hint, user: user)
+            var out: String
+            if let w = audio, let ut = ultraText {
+                do {
+                    out = try await CreaDuck.shared.chatAudio(system: system + hint, text: ut, wav: w, via: Store.shared.selection(.ultra, .omni))
+                    LLM.lastVia = "Ultra"
+                } catch {
+                    Log.w("语音大模型失败，改用文本模型：\(error.localizedDescription)")
+                    out = try await LLM.chat(system: system + hint, user: user, tier: textTier)
+                }
+            } else {
+                out = try await LLM.chat(system: system + hint, user: user, tier: textTier)
+            }
             Log.w("输出（\(LLM.lastVia)）：\(out.prefix(80))")
             if !sel.isEmpty && out.trimmingCharacters(in: .whitespacesAndNewlines) == sel {
                 fail(T("AI 没改动选中的文字，换个说法再试试")); return
@@ -215,14 +249,15 @@ final class Engine: ObservableObject {
                     ContextReader.insert(out)   // 有选中就覆盖选中，没有就插在光标处
                 }
                 usleep(250_000)
-                return ContextReader.readField()
+                return ContextReader.readField(keepSelection: true) ?? ((fieldBefore ?? "").isEmpty ? out : nil)
             }.value
             if let f = fieldAfter { Versions.shared.after(pid: pid, field: f, piece: out) }
             History.add(mode: label, said: said, selection: sel, output: out, app: ctx.appName)
             finish(.done(T("已写入 · {0} · {1}", label, LLM.lastVia)), after: 1.2)
         } catch {
+            if CreaDuck.isCancelled(error) { phase = .idle; return }   // 取消不算出错
             Log.w("AI 出错：\(error)")
-            fail(error.localizedDescription)
+            fail(CreaDuck.message(error))
         }
     }
 

@@ -27,7 +27,11 @@ enum L10n {
 
     /// 系统语言里第一个我们支持的
     static var systemLanguage: String {
-        for p in Locale.preferredLanguages {
+        // 每次现读系统偏好，系统语言改了不用重启也能跟上
+        CFPreferencesAppSynchronize(kCFPreferencesAnyApplication)
+        CFPreferencesAppSynchronize(kCFPreferencesCurrentApplication)
+        let prefs = (CFPreferencesCopyAppValue("AppleLanguages" as CFString, kCFPreferencesCurrentApplication) as? [String]) ?? Locale.preferredLanguages
+        for p in prefs {
             let l = p.lowercased()
             if l.hasPrefix("zh") {
                 return (l.contains("hant") || l.contains("-tw") || l.contains("-hk") || l.contains("-mo")) ? "zh-Hant" : "zh-Hans"

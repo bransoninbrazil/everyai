@@ -1,6 +1,6 @@
 # Third-party notices
 
-EVERYAI itself is released under the MIT License (see [LICENSE](LICENSE)).
+EVERYAI itself is released under the AGPL-3.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)); v0.1.0 was released under the MIT License.
 It relies on the following third-party components and services.
 
 ## Libraries bundled in the Windows build

@@ -1,43 +1,42 @@
 [English](../README.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [العربية](README.ar.md)
-
 # EVERYAI
 
-**Transformez chaque zone de texte en conversation avec l'IA.**
+**Transformez chaque champ de texte en conversation avec l'IA.**
 
-EVERYAI vous permet de parler à l'IA depuis n'importe quel champ de texte sur votre Mac ou votre PC Windows. Tournez cinq doigts sur le trackpad pour choisir un mode, maintenez pour parler, relâchez : le résultat s'écrit directement dans la zone où vous tapiez.
+EVERYAI vous permet de parler à l'IA depuis n'importe quel champ de texte sur votre Mac ou votre PC Windows. Faites tourner cinq doigts sur le trackpad pour choisir un mode, maintenez enfoncé pour parler, relâchez, et le résultat est écrit directement dans le champ où vous tapiez.
 
 <!-- quick-start:start -->
 ## Démarrage rapide
 
-**Téléchargement** (dernière version) :
+**Télécharger** (dernière version) :
 
-- 🍎 **Mac :** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
-- 🪟 **Windows :** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+- 🍎 **Mac (0.4.2) :** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows (0.1.0, version antérieure) :** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
 **Configuration requise**
 
 - **Mac :** Apple silicon (série M), macOS 14 ou ultérieur.
-- **Windows :** Windows 10 / 11, 64 bits, avec un pavé tactile de précision.
+- **Windows :** Windows 10 / 11, 64 bits, avec un trackpad de précision (Precision Touchpad).
 
 **3 étapes pour commencer**
 
-1. **Téléchargez** l'installateur de votre système avec les liens ci-dessus.
-2. **Installez et ouvrez-le la première fois.** Mac : ouvrez le `.dmg` et glissez EVERYAI dans *Applications*. Si macOS indique qu'il ne peut pas vérifier le développeur, faites un Control-clic (clic droit) sur EVERYAI dans Applications et choisissez **Ouvrir**, ou allez dans *Réglages Système › Confidentialité et sécurité* et cliquez sur **Ouvrir quand même**. Accordez ensuite les autorisations *Accessibilité*, *Microphone* et *Reconnaissance vocale*. Windows : décompressez et lancez `EVERYAI.exe`. Si SmartScreen s'affiche, cliquez sur **Informations complémentaires → Exécuter quand même**.
-3. **Saisissez votre propre clé d'API et utilisez-le.** Ouvrez Réglages EVERYAI › Service d'IA, collez votre clé d'API DeepSeek et cliquez sur Enregistrer. Puis posez cinq doigts sur le trackpad et tournez pour choisir un mode, maintenez pour parler et relâchez : le résultat s'écrit dans le champ de texte.
+1. **Téléchargez** l'installateur correspondant à votre système à l'aide des liens ci-dessus.
+2. **Installez et ouvrez-le pour la première fois.** Mac : ouvrez le `.dmg` et glissez EVERYAI dans *Applications*. Si macOS indique qu'il ne peut pas vérifier le développeur, faites un Control-clic (clic droit) sur EVERYAI dans Applications et choisissez **Ouvrir**, ou allez dans *Réglages Système › Confidentialité et sécurité* et cliquez sur **Ouvrir quand même**. À la première ouverture, lisez et acceptez les documents juridiques, puis accordez les autorisations *Accessibilité*, *Microphone* et *Reconnaissance vocale*. Windows : décompressez et exécutez `EVERYAI.exe`. Si SmartScreen apparaît, cliquez sur **Plus d'infos → Exécuter quand même**.
+3. **Connectez-vous et utilisez-le.** Ouvrez Réglages EVERYAI › Service IA et cliquez sur **Se connecter avec CreaDuck** (un seul compte pour tous les modèles, aucune clé à copier). Vous pouvez aussi choisir *Autres fournisseurs* et coller votre propre clé API. Posez ensuite cinq doigts sur le trackpad et faites-les tourner pour choisir un mode, maintenez enfoncé pour parler, puis relâchez : le résultat est écrit dans le champ de texte.
 
-**Voir et lire plus :** Vidéo de démonstration : [anglais](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [chinois](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — Guide d'installation (PDF) : [anglais](../docs/install/install-guide-en.pdf) · [chinois simplifié](../docs/install/install-guide-zh-Hans.pdf) · [portugais](../docs/install/guia-de-instalacao-pt.pdf)
+**Regarder et lire davantage :** Vidéo de démonstration : [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — Guide d'installation (PDF) : [English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
 ## Fonctionnalités
 
-- **Molette à cinq doigts** pour choisir un mode : Recommandation intelligente, 3 modes personnalisés ou Libre.
-- **Maintenez pour parler, relâchez pour écrire** dans le champ de texte actif.
-- **Texte sélectionné :** un clic le traite aussitôt, ou dictez une consigne pour le modifier (par ex. « mets-le en japonais »).
-- **Recommandation automatique selon la fenêtre :** dans une messagerie, traduit dans la langue de l'interlocuteur ; dans un chat IA, optimise votre prompt ; dans la barre d'adresse, saisit l'URL ; dans un e-mail, met en forme.
-- **Le ton de la traduction s'adapte** automatiquement à la situation.
-- **Historique des versions :** naviguez entre les versions de l'IA avec ⌘ droite / Ctrl droite + ↑ ↓.
-- **Dictée pure :** maintenez ⌘ droite (Mac) / Ctrl droite (Windows) pour écrire exactement ce que vous dites, sans IA.
+- **Cadran à cinq doigts** pour choisir un mode. Réorganisez les modes par glisser-déposer, ajoutez les vôtres ou masquez ceux que vous n'utilisez pas (jusqu'à 5 sur le cadran).
+- **Maintenez enfoncé pour parler, relâchez pour écrire** dans le champ de texte actuel.
+- **Texte sélectionné :** cliquez une fois pour le traiter instantanément, ou dictez une instruction pour le modifier (par ex. « mets-le en japonais »).
+- **Recommandation automatique selon la fenêtre :** dans les applications de messagerie, il traduit dans la langue de votre interlocuteur ; dans un chat IA, il optimise votre prompt ; dans une barre d'adresse, il saisit l'URL ; dans un e-mail, il soigne la mise en forme.
+- **Le ton de la traduction suit automatiquement le contexte.**
+- **Historique des versions :** naviguez entre les versions de l'IA avec ⌘ droit / Ctrl droit + ↑ ↓.
+- **Dictée pure :** maintenez ⌘ droit (Mac) / Ctrl droit (Windows) pour saisir exactement ce que vous dites, sans IA.
 - **11 langues d'interface.**
 
 ## Vidéo de démonstration
@@ -51,31 +50,32 @@ Téléchargez le dernier installateur depuis la page **Releases** de ce dépôt 
 ## Installation
 
 - **Mac :** ouvrez le `.dmg` et glissez EVERYAI dans *Applications*. À la première ouverture, allez dans *Réglages Système › Confidentialité et sécurité* et cliquez sur **Ouvrir quand même**. Accordez les autorisations *Accessibilité*, *Microphone* et *Reconnaissance vocale*.
-- **Windows :** décompressez et lancez `EVERYAI.exe`. Si SmartScreen s'affiche, cliquez sur **Informations complémentaires → Exécuter quand même**. Un pavé tactile de précision est requis.
-- Guide d'installation (PDF) : [Installation guide (anglais)](../docs/install/install-guide-en.pdf)
+- **Windows :** décompressez et exécutez `EVERYAI.exe`. Si SmartScreen apparaît, cliquez sur **Plus d'infos → Exécuter quand même**. Un trackpad de précision (Precision Touchpad) est requis.
+- Guide d'installation (PDF) : [Guide d'installation (English)](install/install-guide-en.pdf)
 
-## Clés d'API nécessaires
+## Service IA
 
-- **DeepSeek** (obligatoire) : traite votre texte.
-- **SiliconFlow** (recommandée sous Windows) : reconnaissance vocale.
-- **OpenRouter** (facultative) : modèles gratuits, avec repli automatique sur DeepSeek.
+- **Mac 0.4.2 :** connectez-vous avec un compte CreaDuck dans Réglages › Service IA. Trois niveaux : *Basic* (reconnaissance vocale sur l'appareil + modèle de texte), *Pro* (reconnaissance vocale dans le cloud + modèle de texte) et *Ultra* (un modèle vocal qui écoute directement). Ou choisissez *Autres fournisseurs* (DeepSeek, OpenRouter, Zhipu, un serveur local, …) et collez votre propre clé.
+- **Windows 0.1.0 :** apportez vos propres clés : DeepSeek (obligatoire), SiliconFlow (recommandé, reconnaissance vocale), OpenRouter (facultatif).
 
-Ce dépôt ne contient aucune clé. Utilisez les vôtres.
+Aucune clé n'est incluse dans ce dépôt.
 
 ## Compiler depuis les sources
 
-- **Mac :** installez les outils en ligne de commande de Xcode, puis lancez `mac/install.sh` (compile et installe dans /Applications) ou `mac/make_dmg.sh` (génère un `.dmg`).
-- **Windows :** installez le SDK .NET 10, puis lancez `windows/build.sh` (compilation croisée sous Mac/Linux) ou `dotnet publish -c Release` sous Windows.
+- **Mac :** installez les outils en ligne de commande Xcode, puis exécutez `cd mac && ./install.sh` (compile et installe dans /Applications) ou `cd mac && ./make_dmg.sh` (génère un `.dmg` dans `mac/dist/`).
+- **Windows :** installez le SDK .NET 10, puis exécutez `windows/build.sh` (sur Mac/Linux, compilation croisée) ou `dotnet publish -c Release` sous Windows.
 
 ## Confidentialité
 
-Vos clés restent uniquement sur votre machine. La voix est reconnue sur votre machine ou sur le service que vous choisissez. Seul le texte à traiter est envoyé au service d'IA que vous choisissez.
+Vos clés sont stockées uniquement sur votre machine. Dans le niveau Basic, la parole est reconnue sur votre Mac ; dans Pro et Ultra, l'enregistrement est envoyé au service IA que vous avez choisi. Seul le texte (ou l'enregistrement) à traiter est envoyé. Tous les détails figurent dans la politique de confidentialité affichée dans l'application (`mac/legal/privacy.html`).
 
 ## Limitations connues
 
-- La version Mac lit le trackpad via le framework privé d'Apple *MultitouchSupport* (chargé avec `dlopen`). Ce n'est pas une API publique : l'app ne peut pas être publiée sur le Mac App Store et peut cesser de fonctionner après une mise à jour du système.
-- Les apps ne sont ni signées ni notarisées par Apple ou Microsoft : le système affichera un avertissement à la première ouverture.
+- La version Mac lit le trackpad via le framework privé d'Apple *MultitouchSupport* (chargé avec `dlopen`). Ce n'est pas une API publique : elle ne peut donc pas être sur le Mac App Store et peut cesser de fonctionner après une mise à jour du système.
+- Les applications ne sont ni signées ni notariées par Apple ou Microsoft, le système vous avertira donc à la première ouverture.
 
 ## Licence
 
-MIT. Voir [LICENSE](../LICENSE) et [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+À compter de Mac 0.4.2, EVERYAI est distribué sous la **GNU Affero General Public License v3.0 (AGPL-3.0)**, avec des conditions d'attribution supplémentaires au titre de la Section 7. Voir [LICENSE](../LICENSE), [NOTICE](../NOTICE) et [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+
+Les versions publiées antérieurement (v0.1.0, y compris la version Windows) restent disponibles sous la licence MIT avec laquelle elles ont été publiées.

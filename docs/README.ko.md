@@ -1,81 +1,81 @@
 [English](../README.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [العربية](README.ar.md)
-
 # EVERYAI
 
-**모든 입력창을 AI와의 대화로 바꿔 보세요.**
+**모든 텍스트 상자를 AI와의 대화로 바꿔 보세요.**
 
-EVERYAI는 Mac 또는 Windows PC의 어떤 입력창에서든 AI와 대화할 수 있게 해 줍니다. 트랙패드에서 다섯 손가락을 돌려 모드를 고르고, 누른 채 말한 뒤 손을 떼면 결과가 입력 중이던 곳에 그대로 적힙니다.
+EVERYAI를 사용하면 Mac 또는 Windows PC의 어떤 텍스트 필드에서든 AI와 대화할 수 있습니다. 트랙패드에서 다섯 손가락을 회전시켜 모드를 선택하고, 길게 눌러 말한 뒤 손을 떼면 결과가 입력 중이던 상자에 바로 작성됩니다.
 
 <!-- quick-start:start -->
 ## 빠른 시작
 
-**다운로드**(최신 버전):
+**다운로드** (최신 릴리스):
 
-- 🍎 **Mac:** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
-- 🪟 **Windows:** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-windows-x64.zip)
+- 🍎 **Mac (0.4.2):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🪟 **Windows (0.1.0, 이전 버전):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
 **시스템 요구 사항**
 
-- **Mac:** Apple 실리콘(M 시리즈), macOS 14 이상.
-- **Windows:** Windows 10 / 11, 64비트, 정밀 터치패드 필요.
+- **Mac:** Apple silicon (M 시리즈), macOS 14 이상.
+- **Windows:** Windows 10 / 11, 64비트, Precision Touchpad 필요.
 
-**3단계로 시작하기**
+**시작하기 위한 3단계**
 
-1. 위 링크에서 사용 중인 시스템용 설치 파일을 **다운로드**합니다.
-2. **설치하고 처음 실행합니다.** Mac: `.dmg`를 열고 EVERYAI를 「응용 프로그램」으로 끌어다 놓습니다. 개발자를 확인할 수 없다는 메시지가 나오면 「응용 프로그램」에서 EVERYAI를 Control 키를 누른 채 클릭(오른쪽 클릭)하고 「열기」를 선택하거나, 「시스템 설정 › 개인정보 보호 및 보안」에서 「그래도 열기」를 누르세요. 그런 다음 「손쉬운 사용」「마이크」「음성 인식」 권한을 허용합니다. Windows: 압축을 풀고 `EVERYAI.exe`를 실행합니다. SmartScreen이 나타나면 「추가 정보 → 실행」을 누르세요.
-3. **내 API 키를 입력하고 사용합니다.** EVERYAI 설정 › AI 서비스를 열고 DeepSeek API 키를 붙여 넣은 뒤 「저장」을 누르세요. 그런 다음 트랙패드에 다섯 손가락을 올려 돌려 모드를 고르고, 누른 채 말한 뒤 손을 떼면 결과가 입력창에 써집니다.
+1. 위 링크를 사용해 시스템에 맞는 설치 프로그램을 **다운로드**하세요.
+2. **설치하고 처음으로 실행하세요.** Mac: `.dmg`를 열고 EVERYAI를 *Applications*로 드래그하세요. macOS에서 개발자를 확인할 수 없다고 표시되면 Applications에서 EVERYAI를 Control-클릭(우클릭)하고 **열기**를 선택하거나, *시스템 설정 › 개인정보 보호 및 보안*으로 이동해 **확인 없이 열기**를 클릭하세요. 처음 실행할 때 법적 문서를 읽고 동의한 다음 *손쉬운 사용*, *마이크*, *음성 인식* 권한을 부여하세요. Windows: 압축을 풀고 `EVERYAI.exe`를 실행하세요. SmartScreen이 나타나면 **추가 정보 → 실행**을 클릭하세요.
+3. **로그인하고 사용하세요.** EVERYAI 설정 › AI 서비스를 열고 **CreaDuck으로 로그인**을 클릭하세요(모든 모델에 하나의 계정, 복사할 키 없음). *기타 제공자*를 선택해 직접 API 키를 붙여넣을 수도 있습니다. 그런 다음 트랙패드에 다섯 손가락을 올리고 회전시켜 모드를 선택하고, 길게 눌러 말한 뒤 손을 떼면 결과가 텍스트 필드에 작성됩니다.
 
-**데모와 설명:** 데모 영상: [영어판](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-en.mp4) · [중국어판](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-demo-zh.mp4) — 설치 가이드(PDF): [영어](../docs/install/install-guide-en.pdf) · [중국어 간체](../docs/install/install-guide-zh-Hans.pdf) · [포르투갈어](../docs/install/guia-de-instalacao-pt.pdf)
+**더 보고 읽어 보기:** 데모 영상: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — 설치 가이드 (PDF): [English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
 ## 기능
 
-- **다섯 손가락 다이얼**로 모드 선택: 스마트 추천, 사용자 지정 3개, 자유.
-- **누르고 말하고, 떼면 입력**: 현재 입력창에 바로 써 줍니다.
-- **선택한 텍스트**: 한 번 클릭하면 즉시 처리하고, 지시를 말하면 그대로 수정합니다(예: “일본어로 바꿔 줘”).
-- **창에 따른 자동 추천**: 채팅에서는 상대방 언어로 번역, AI 대화에서는 프롬프트 최적화, 주소창에서는 URL 입력, 이메일에서는 서식 정리.
-- **번역 말투**가 상황에 맞게 자동으로 바뀝니다.
-- **버전 기록**: 오른쪽 ⌘ / 오른쪽 Ctrl + ↑ ↓ 로 AI가 만든 여러 버전을 오갈 수 있습니다.
-- **순수 받아쓰기**: 오른쪽 ⌘(Mac) / 오른쪽 Ctrl(Windows)을 누르고 있으면 말한 그대로 입력합니다(AI 미사용).
-- **11개 인터페이스 언어** 지원.
+- **다섯 손가락 다이얼**로 모드를 선택합니다. 드래그하여 모드 순서를 바꾸거나, 직접 추가하거나, 사용하지 않는 모드를 숨길 수 있습니다(다이얼에 최대 5개).
+- **길게 눌러 말하고, 손을 떼면 현재 텍스트 필드에 작성**됩니다.
+- **선택한 텍스트:** 한 번 클릭하면 즉시 처리하거나, 지시 사항을 말해 변경할 수 있습니다(예: “일본어로 바꿔”).
+- **창에 따른 자동 추천:** 채팅 앱에서는 상대방의 언어로 번역하고, AI 채팅에서는 프롬프트를 최적화하며, 주소 표시줄에서는 URL을 입력하고, 이메일에서는 형식을 정리합니다.
+- **번역 어조가 시나리오에 따라** 자동으로 조정됩니다.
+- **버전 기록:** Right ⌘ / Right Ctrl + ↑ ↓로 AI 버전 사이를 오갈 수 있습니다.
+- **순수 받아쓰기:** Right ⌘(Mac) / Right Ctrl(Windows)을 길게 눌러 말한 내용을 그대로 입력합니다. AI는 개입하지 않습니다.
+- **11개 인터페이스 언어.**
 
 ## 데모 영상
 
-데모 영상은 이 저장소의 **Releases** 페이지에서 받을 수 있습니다. 영어판(`EVERYAI-demo-en.mp4`)과 중국어판(`EVERYAI-demo-zh.mp4`)이 있습니다.
+데모 영상은 이 저장소의 **Releases** 페이지에서 다운로드할 수 있습니다: 영어 버전(`EVERYAI-demo-en.mp4`)과 중국어 버전(`EVERYAI-demo-zh.mp4`).
 
 ## 다운로드
 
-최신 설치 파일은 이 저장소의 **Releases** 페이지에서 받으세요. Mac용 `.dmg`(Apple 실리콘, macOS 14 이상), Windows용 `.zip`(Windows 10/11, 64비트)입니다.
+이 저장소의 **Releases** 페이지에서 최신 설치 프로그램을 다운로드하세요: Mac용 `.dmg`(Apple silicon, macOS 14+)와 Windows용 `.zip`(10/11, 64비트).
 
 ## 설치
 
-- **Mac:** `.dmg`를 열고 EVERYAI를 「응용 프로그램」으로 끌어다 놓습니다. 처음 실행할 때는 「시스템 설정 › 개인정보 보호 및 보안」에서 「그래도 열기」를 누르고, 「손쉬운 사용」「마이크」「음성 인식」 권한을 허용하세요.
-- **Windows:** 압축을 풀고 `EVERYAI.exe`를 실행합니다. SmartScreen이 나타나면 「추가 정보 → 실행」을 누르세요. 정밀 터치패드가 필요합니다.
-- 설치 가이드(PDF): [설치 가이드(영어)](../docs/install/install-guide-en.pdf)
+- **Mac:** `.dmg`를 열고 EVERYAI를 *Applications*로 드래그하세요. 처음에는 *시스템 설정 › 개인정보 보호 및 보안*을 열고 **확인 없이 열기**를 클릭하세요. *손쉬운 사용*, *마이크*, *음성 인식* 권한을 부여하세요.
+- **Windows:** 압축을 풀고 `EVERYAI.exe`를 실행하세요. SmartScreen이 나타나면 **추가 정보 → 실행**을 클릭하세요. Precision Touchpad가 필요합니다.
+- 설치 가이드 (PDF): [설치 가이드 (English)](install/install-guide-en.pdf)
 
-## 필요한 API 키
+## AI 서비스
 
-- **DeepSeek**(필수): 텍스트 처리에 사용됩니다.
-- **SiliconFlow**(Windows 권장): 음성 인식에 사용됩니다.
-- **OpenRouter**(선택): 무료 모델이며, 실패하면 자동으로 DeepSeek로 전환됩니다.
+- **Mac 0.4.2:** 설정 › AI 서비스에서 CreaDuck 계정으로 로그인하세요. 세 가지 등급: *Basic*(온디바이스 음성 인식 + 텍스트 모델), *Pro*(클라우드 음성 인식 + 텍스트 모델), *Ultra*(직접 듣는 음성 모델). 또는 *기타 제공자*(DeepSeek, OpenRouter, Zhipu, 로컬 서버, …)를 선택하고 직접 키를 붙여넣으세요.
+- **Windows 0.1.0:** 직접 키를 준비하세요: DeepSeek(필수), SiliconFlow(권장, 음성 인식), OpenRouter(선택).
 
-이 저장소에는 어떤 키도 포함되어 있지 않습니다. 직접 준비해 주세요.
+이 저장소에는 어떤 키도 포함되어 있지 않습니다.
 
-## 소스에서 빌드하기
+## 소스에서 빌드
 
-- **Mac:** Xcode 명령줄 도구를 설치한 뒤 `mac/install.sh`(빌드 후 /Applications에 설치) 또는 `mac/make_dmg.sh`(`.dmg` 생성)를 실행하세요.
-- **Windows:** .NET 10 SDK를 설치한 뒤 `windows/build.sh`(Mac/Linux에서 크로스 컴파일)를 실행하거나, Windows에서 `dotnet publish -c Release`를 실행하세요.
+- **Mac:** Xcode 명령줄 도구를 설치한 다음 `cd mac && ./install.sh`(빌드 후 /Applications에 설치) 또는 `cd mac && ./make_dmg.sh`(mac/dist/에 `.dmg` 빌드)를 실행하세요.
+- **Windows:** .NET 10 SDK를 설치한 다음 `windows/build.sh`(Mac/Linux에서 크로스 컴파일) 또는 Windows에서 `dotnet publish -c Release`를 실행하세요.
 
 ## 개인정보 보호
 
-키는 내 기기에만 저장됩니다. 음성은 내 기기 또는 선택한 서비스에서 인식됩니다. 처리할 텍스트만 선택한 AI 서비스로 전송됩니다.
+키는 사용자의 컴퓨터에만 저장됩니다. Basic 등급에서는 음성이 Mac에서 인식됩니다. Pro와 Ultra에서는 녹음이 선택한 AI 서비스로 전송됩니다. 처리할 텍스트(또는 녹음)만 전송됩니다. 자세한 내용은 앱에 표시되는 개인정보 처리방침(`mac/legal/privacy.html`)에 있습니다.
 
 ## 알려진 제한 사항
 
-- Mac 버전은 Apple의 비공개 프레임워크 *MultitouchSupport*(`dlopen`으로 로드)를 사용해 트랙패드를 읽습니다. 공개 API가 아니므로 Mac App Store에 올릴 수 없고, 시스템 업데이트 후 동작하지 않을 수 있습니다.
-- 앱은 Apple이나 Microsoft의 서명·공증을 받지 않았으므로 처음 열 때 시스템 경고가 표시됩니다.
+- Mac 버전은 Apple의 비공개 *MultitouchSupport* 프레임워크(`dlopen`으로 로드)를 통해 트랙패드를 읽습니다. 공개 API가 아니므로 Mac App Store에 등록할 수 없으며 시스템 업데이트 후 작동이 중단될 수 있습니다.
+- 앱은 Apple 또는 Microsoft의 서명이나 공증을 받지 않았으므로 처음 실행할 때 시스템 경고가 표시됩니다.
 
 ## 라이선스
 
-MIT. [LICENSE](../LICENSE) 및 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)를 참고하세요.
+Mac 0.4.2부터 EVERYAI는 **GNU Affero General Public License v3.0 (AGPL-3.0)**에 따라 라이선스가 부여되며, 제7조에 따른 추가 저작자 표시 조건이 적용됩니다. [LICENSE](../LICENSE), [NOTICE](../NOTICE) 및 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)를 참조하세요.
+
+이전에 릴리스된 버전(v0.1.0, Windows 버전 포함)은 게시 당시의 MIT License에 따라 계속 제공됩니다.

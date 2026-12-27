@@ -1,0 +1,38 @@
+{
+  "charter": "1.1.0",
+  "app": {
+    "id": "local.everyai",
+    "name": "EVERYAI",
+    "version": "0.4.2"
+  },
+  "channel": "gitmefive",
+  "roles": {
+    "original_author": {
+      "name": "gitmefive"
+    },
+    "cd_developer": {
+      "name": "gitmefive"
+    },
+    "modified_by": []
+  },
+  "copyright": "© 2026 gitmefive",
+  "distributor": "gitmefive",
+  "access": "subscription",
+  "open_source": true,
+  "openness": "open",
+  "license": {
+    "spdx": "AGPL-3.0"
+  },
+  "source_url": "https://github.com/gitmefive/everyai",
+  "upstream": null,
+  "modifications": [],
+  "legal": {
+    "ai": true
+  },
+  "third_party": [
+    {
+      "name": "MultitouchSupport（苹果私有框架，仅调用）",
+      "license": "Apple-Proprietary"
+    }
+  ]
+}

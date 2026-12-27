@@ -2,6 +2,9 @@
 # 编译 EVERYAI 并安装到 /Applications
 set -e
 cd "$(dirname "$0")"
+# 模块文件不在这里自动同步：从 creaduck-cdk 仓库的定版复制到 Sources/，再改下面 Info.plist 的版本标记
+# 出厂检查（只在官方工作区里跑，要用到旁边的 CREADUCK-API 法律文件和 CDK）；公开源码里 legal/ 和 NOTICE 已经是生成好的
+if [ -d ../CreaDuckAPI/Resources/legal ] || [ -n "$LEGAL_DIR" ]; then node tools/charter-check.js; else echo "跳过出厂检查（公开源码构建）"; fi
 APP="/Applications/EVERYAI.app"
 rm -rf "$HOME/Applications/EVERYAI.app"  # 旧位置不留副本
 BUILD="$(mktemp -d)"
@@ -17,8 +20,10 @@ iconutil -c icns "$BUILD/AppIcon.iconset" -o "$BUILD/AppIcon.icns"
 pkill -x EVERYAI 2>/dev/null || true
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BUILD/EVERYAI" "$APP/Contents/MacOS/EVERYAI"
-cp "$BUILD/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
+cp Resources/UI/EveryAI.icns "$APP/Contents/Resources/AppIcon.icns"   # 设计稿 1.0 的图标
+cp -R Resources/UI "$APP/Contents/Resources/UI"
 cp Resources/l10n.json "$APP/Contents/Resources/l10n.json"
+cp -R charter.json LICENSE NOTICE legal "$APP/Contents/Resources/"   # 章程、许可证、署名、法律文件
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -28,9 +33,20 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleName</key><string>EVERYAI</string>
   <key>CFBundleDisplayName</key><string>EVERYAI</string>
   <key>CFBundleExecutable</key><string>EVERYAI</string>
+  <key>CFBundleURLTypes</key><array><dict>
+    <key>CFBundleURLName</key><string>local.everyai</string>
+    <key>CFBundleURLSchemes</key><array><string>everyai</string></array>
+  </dict></array>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.1</string>
+  <key>CFBundleShortVersionString</key><string>0.4.2</string>
+  <key>CFBundleVersion</key><string>0.4.2</string>
+  <key>CreaDuckKit</key><string>1.13.0</string>
+  <key>CreaDuckInduction</key><string>1.1.2</string>
+  <key>CreaDuckCharter</key><string>1.2.2</string>
+  <key>CreaDuckCharterSHA256</key><string>33b9c169910cc7b28712824ce432f681f48504cbabaa874b27cbe7e889353b7d</string>
+  <key>CreaDuckAdslot</key><string>1.2.2</string>
+  <key>LSUIElement</key><true/>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSMicrophoneUsageDescription</key><string>EVERYAI 需要听你说话，把语音变成给 AI 的指令。</string>

@@ -1,36 +1,19 @@
-# EVERYAI v0.1.0
-
-First public release: Turn every text box into a conversation with AI.
+# EVERYAI v0.4.2 (Mac)
 
 ## Downloads
 
-- **Mac:** `EVERYAI-mac-arm64.dmg`
-- **Windows:** `EVERYAI-windows-x64.zip`
+- **Mac:** `EVERYAI-mac-arm64.dmg` — Apple silicon, macOS 14 or later
+- **Windows:** no new version this time. The Windows build stays at [v0.1.0](https://github.com/bransoninbrazil/everyai/releases/tag/v0.1.0).
 
-## Supported systems
+## What's new since 0.1.0
 
-| Platform | Requirements |
-|---|---|
-| Mac | Apple silicon (arm64), macOS 14 or later |
-| Windows | Windows 10 / 11, 64-bit, with a Precision Touchpad |
+- **Sign in with CreaDuck:** one account for every model, credits shown in Settings, no keys to copy. Your own keys from other providers still work.
+- **Three tiers:** Basic (on-device speech recognition), Pro (cloud speech recognition) and Ultra (a voice model that listens directly). Each dial mode can use its own tier.
+- **Editable dial:** drag to reorder, add your own modes, hide the ones you don't use (up to 5 on the dial). Built-in modes follow the interface language.
+- **New look:** redesigned overlay and a settings home page with sub-pages.
+- **More reliable:** the trackpad reconnects by itself after sleep, the microphone is released right after recording (AirPods no longer stay in call mode), and network errors are shown in your language.
+- **Legal documents and license:** the first launch asks you to accept the terms; the license changes from MIT to AGPL-3.0.
 
 ## First launch
 
-The apps are not signed or notarized by Apple or Microsoft, so your system will warn you the first time.
-
-- **Mac:** drag EVERYAI into *Applications*, open it, then go to *System Settings › Privacy & Security* and click **Open Anyway**. Grant the *Accessibility*, *Microphone* and *Speech Recognition* permissions.
-- **Windows:** unzip and run `EVERYAI.exe`. When SmartScreen appears, click **More info → Run anyway**.
-
-## API keys you need
-
-- **DeepSeek** (required)
-- **SiliconFlow** (recommended on Windows, for speech recognition)
-- **OpenRouter** (optional, free models with automatic fallback to DeepSeek)
-
-No keys are bundled. Add your own in the app's Settings.
-
-## Notes
-
-- This is the first public version.
-- The Mac version uses Apple's private MultitouchSupport framework; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
-- Documentation is available in 11 languages; see the language links at the top of the README.
+The app is not notarized by Apple. The first time, Control-click EVERYAI in Applications and choose **Open**, or go to *System Settings › Privacy & Security* and click **Open Anyway**.
