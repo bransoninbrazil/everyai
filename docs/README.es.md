@@ -10,6 +10,8 @@ EVERYAI te permite hablar con la IA desde cualquier campo de texto de tu Mac o P
 
 **Descarga** (última versión):
 
+🛍️ **Consigue EVERYAI para Mac en la [tienda gitmefive](https://store.creaduck.com/app/?id=com.creaduck.everyai)** (gratis). También puedes descargarlo aquí, desde GitHub:
+
 - 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
 - 🪟 **Windows (0.1.0, versión anterior):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 

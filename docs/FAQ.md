@@ -57,7 +57,7 @@ Open **Settings** and turn on **Full-screen interface mode**, below **My vocabul
 
 ### How do I update EVERYAI?
 
-Download the new .dmg from [Releases](https://github.com/bransoninbrazil/everyai/releases/latest), quit EVERYAI, and replace it in Applications. Your settings and keys are kept. When you update from 0.4.2 or earlier, grant Accessibility, Microphone, and Speech Recognition again, because the app identifier changed in 0.4.3. If the gestures stop working after an update, remove EVERYAI from the Accessibility list and add it again. **Check for Updates…** in the menu opens the store in CREADUCK-API if you have it installed.
+Download the new .dmg from the [gitmefive store](https://store.creaduck.com/app/?id=com.creaduck.everyai) or [GitHub Releases](https://github.com/bransoninbrazil/everyai/releases/latest), quit EVERYAI, and replace it in Applications. Your settings and keys are kept. When you update from 0.4.2 or earlier, grant Accessibility, Microphone, and Speech Recognition again, because the app identifier changed in 0.4.3. If the gestures stop working after an update, remove EVERYAI from the Accessibility list and add it again. **Check for Updates…** in the menu opens the store in CREADUCK-API if you have it installed.
 
 ### How do I uninstall EVERYAI?
 
@@ -120,7 +120,7 @@ API 密钥和导入的词库在 `~/Library/Application Support/EVERYAI/`。`~/Li
 
 ### 怎么更新 EVERYAI？
 
-到 [Releases](https://github.com/bransoninbrazil/everyai/releases/latest) 下载新的安装包，退出 EVERYAI，在“应用程序”里替换它。设置和密钥会保留。从 0.4.2 或更早的版本更新时，因为 0.4.3 换了软件标识，辅助功能、麦克风和语音识别要重新允许一次。更新后手势没反应的话，在辅助功能列表里删掉 EVERYAI 再加回来。装了 CREADUCK-API 时，菜单里的“检查更新…”会打开它的商城。
+到 [gitmefive 商城](https://store.creaduck.com/app/?id=com.creaduck.everyai)或 [GitHub Releases](https://github.com/bransoninbrazil/everyai/releases/latest) 下载新的安装包，退出 EVERYAI，在“应用程序”里替换它。设置和密钥会保留。从 0.4.2 或更早的版本更新时，因为 0.4.3 换了软件标识，辅助功能、麦克风和语音识别要重新允许一次。更新后手势没反应的话，在辅助功能列表里删掉 EVERYAI 再加回来。装了 CREADUCK-API 时，菜单里的“检查更新…”会打开它的商城。
 
 ### 怎么卸载 EVERYAI？
 

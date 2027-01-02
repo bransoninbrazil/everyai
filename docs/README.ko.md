@@ -10,6 +10,8 @@ EVERYAI를 사용하면 Mac 또는 Windows PC의 어떤 텍스트 필드에서�
 
 **다운로드** (최신 릴리스):
 
+🛍️ **Mac 버전은 [gitmefive 스토어](https://store.creaduck.com/app/?id=com.creaduck.everyai)에서 받을 수 있습니다**(무료). GitHub에서 바로 다운로드할 수도 있습니다:
+
 - 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
 - 🪟 **Windows (0.1.0, 이전 버전):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 

@@ -10,6 +10,8 @@ EVERYAI 讓你可以在 Mac 或 Windows PC 上的任何文字欄位中與 AI 對
 
 **下載**（最新版本）：
 
+🛍️ **Mac 版推薦從 [gitmefive 商城](https://store.creaduck.com/app/?id=com.creaduck.everyai)取得**（免費）。也可以直接從 GitHub 下載：
+
 - 🍎 **Mac (0.4.4)：** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
 - 🪟 **Windows (0.1.0，較舊版本)：** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 

@@ -10,6 +10,8 @@
 
 **تنزيل** (أحدث إصدار):
 
+🛍️ **احصل على EVERYAI لأجهزة Mac من [متجر gitmefive](https://store.creaduck.com/app/?id=com.creaduck.everyai)** (مجانًا). يمكنك أيضًا تنزيله من GitHub هنا:
+
 - 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
 - 🪟 **Windows (0.1.0، إصدار أقدم):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 

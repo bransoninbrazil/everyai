@@ -52,6 +52,7 @@ This file describes version 0.4.4 for Mac.
 
 ## Download
 
+- [Store page](https://store.creaduck.com/app/?id=com.creaduck.everyai): official page for the Mac version in the gitmefive store, free
 - [Mac installer](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg): version 0.4.4, .dmg, 1,763,862 bytes
 - [Windows version](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip): version 0.1.0, .zip
 

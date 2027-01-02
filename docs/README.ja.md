@@ -10,6 +10,8 @@ EVERYAI を使えば、Mac や Windows PC のあらゆるテキストフィー�
 
 **ダウンロード**（最新リリース）：
 
+🛍️ **Mac 版は [gitmefive ストア](https://store.creaduck.com/app/?id=com.creaduck.everyai)から入手できます**（無料）。GitHub から直接ダウンロードすることもできます：
+
 - 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
 - 🪟 **Windows (0.1.0、旧バージョン):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 

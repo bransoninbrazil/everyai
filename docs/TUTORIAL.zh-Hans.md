@@ -6,7 +6,7 @@
 
 ## 一、安装
 
-1. [下载安装包](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)，打开后把 EVERYAI 拖进“应用程序”。
+1. 到 [gitmefive 商城](https://store.creaduck.com/app/?id=com.creaduck.everyai)获取安装包，或者[从 GitHub 下载](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)，打开后把 EVERYAI 拖进“应用程序”。
 2. 打开 EVERYAI。如果 macOS 提示无法验证开发者，到“系统设置 > 隐私与安全性”里点“仍要打开”。这一步只做一次。
 3. 看过法律文件后，点“同意并开始”。
 

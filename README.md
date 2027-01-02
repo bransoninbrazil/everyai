@@ -11,6 +11,8 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 
 **Download** (latest release):
 
+🛍️ **Get EVERYAI for Mac from the [gitmefive store](https://store.creaduck.com/app/?id=com.creaduck.everyai)** (free). You can also download it here from GitHub:
+
 - 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg), 1,763,862 bytes, SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
 - 🪟 **Windows (0.1.0, older version):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 

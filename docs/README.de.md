@@ -10,6 +10,8 @@ Mit EVERYAI kannst du von jedem Textfeld auf deinem Mac oder Windows-PC aus mit 
 
 **Herunterladen** (neueste Version):
 
+🛍️ **EVERYAI für Mac gibt es im [gitmefive Store](https://store.creaduck.com/app/?id=com.creaduck.everyai)** (kostenlos). Du kannst es auch hier über GitHub herunterladen:
+
 - 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
 - 🪟 **Windows (0.1.0, ältere Version):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 

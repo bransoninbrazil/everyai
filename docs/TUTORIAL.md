@@ -6,7 +6,7 @@ For EVERYAI 0.4.4 on Mac: Apple silicon, macOS 14 or later, with a trackpad. The
 
 ## 1. Install
 
-1. [Download the .dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg), open it, and drag EVERYAI into **Applications**.
+1. Get the .dmg from the [gitmefive store](https://store.creaduck.com/app/?id=com.creaduck.everyai) or [download it from GitHub](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg), open it, and drag EVERYAI into **Applications**.
 2. Open EVERYAI. If macOS says it can't verify the developer, go to **System Settings > Privacy & Security** and click **Open Anyway**. You only do this once.
 3. Read the legal documents, then click **同意并开始** ("Agree and start"). This first window is in Chinese.
 

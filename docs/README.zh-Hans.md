@@ -10,6 +10,8 @@ EVERYAI 让你在 Mac 或 Windows PC 上的任意文本框中与 AI 对话。在
 
 **下载**（最新版本）：
 
+🛍️ **Mac 版推荐从 [gitmefive 商城](https://store.creaduck.com/app/?id=com.creaduck.everyai)获取**（免费）。也可以直接从 GitHub 下载：
+
 - 🍎 **Mac (0.4.4)：** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)，1,763,862 字节，SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
 - 🪟 **Windows (0.1.0，较旧版本)：** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
