@@ -26,7 +26,7 @@
 2. **ثبّته وافتحه لأول مرة.** على Mac: افتح ملف `.dmg` واسحب EVERYAI إلى *Applications*. إذا أظهر macOS أنه لا يمكنه التحقق من المطوّر، فاضغط مع الاستمرار على Control (أو انقر بزر الفأرة الأيمن) على EVERYAI في Applications واختر **Open**، أو انتقل إلى *System Settings › Privacy & Security* وانقر على **Open Anyway**. عند فتحه لأول مرة، اقرأ المستندات القانونية ووافق عليها، ثم امنح أذونات *Accessibility* و*Microphone* و*Speech Recognition*. على Windows: فك ضغط الملف وشغّل `EVERYAI.exe`. إذا ظهر SmartScreen، فانقر على **More info → Run anyway**.
 3. **سجّل الدخول وابدأ الاستخدام.** افتح إعدادات EVERYAI وانقر في الأعلى على **تسجيل الدخول إلى CreaDuck بنقرة واحدة** (حساب واحد لجميع النماذج، دون نسخ أي مفاتيح). يمكنك أيضًا اختيار *Other providers* ولصق مفتاح API الخاص بك. ثم ضع خمسة أصابع على لوحة التتبع وحرّكها لاختيار الوضع، واضغط مع الاستمرار للتحدث، ثم ارفع إصبعك: تُكتب النتيجة في الحقل النصي.
 
-**شاهد واقرأ المزيد:** فيديو العرض التوضيحي: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) (0.1.0) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — دليل التثبيت (PDF): [English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
+**شاهد واقرأ المزيد:** فيديو العرض التوضيحي: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-en.mp4) (0.4.4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — دليل التثبيت (PDF): [English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 

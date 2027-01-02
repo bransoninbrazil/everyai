@@ -26,7 +26,7 @@ EVERYAI 讓你可以在 Mac 或 Windows PC 上的任何文字欄位中與 AI 對
 2. **安裝並首次開啟。** Mac：開啟 `.dmg` 並將 EVERYAI 拖曳到*應用程式*。如果 macOS 顯示無法驗證開發者，請在「應用程式」中按住 Control 鍵（右鍵）點按 EVERYAI 並選擇**打開**，或前往*系統設定 › 隱私權與安全性*並按一下**仍要打開**。首次開啟時，請閱讀並接受法律文件，然後授予*輔助使用*、*麥克風*與*語音辨識*權限。Windows：解壓縮並執行 `EVERYAI.exe`。如果出現 SmartScreen，請按一下**更多資訊 → 仍要執行**。
 3. **登入並開始使用。** 開啟 EVERYAI 設定，在最上方按一下**一鍵登入 CreaDuck**（一個帳號即可使用所有模型，無需複製金鑰）。你也可以選擇*其他供應商*並貼上自己的 API 金鑰。接著將五指放在觸控板上旋轉以選擇模式，按住說話，然後放開：結果就會寫入文字欄位。
 
-**觀看與閱讀更多：** 示範影片：[English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) (0.1.0) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — 安裝指南（PDF）：[English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
+**觀看與閱讀更多：** 示範影片：[English](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-en.mp4) (0.4.4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — 安裝指南（PDF）：[English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 

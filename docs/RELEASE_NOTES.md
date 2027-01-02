@@ -3,7 +3,7 @@
 ## Downloads
 
 - **Mac:** `EVERYAI-mac-arm64.dmg` — Apple silicon, macOS 14 or later, 1,763,862 bytes, SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
-- **Demo video (Chinese):** `EVERYAI-demo-zh.mp4`
+- **Demo video:** English `EVERYAI-demo-en.mp4`, Chinese `EVERYAI-demo-zh.mp4`
 - **Windows:** no new version this time. The Windows build stays at [v0.1.0](https://github.com/bransoninbrazil/everyai/releases/tag/v0.1.0).
 
 ## What's new since 0.4.2

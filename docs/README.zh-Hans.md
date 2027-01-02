@@ -26,7 +26,7 @@ EVERYAI 让你在 Mac 或 Windows PC 上的任意文本框中与 AI 对话。在
 2. **首次安装并打开。** Mac：打开 `.dmg`，将 EVERYAI 拖入*应用程序*。如果 macOS 提示无法验证开发者，请在*应用程序*中按住 Control 键点按（右键点按）EVERYAI 并选择**打开**，或前往*系统设置 › 隐私与安全性*并点击**仍要打开**。首次打开时，请阅读并接受法律文件，然后授予*辅助功能*、*麦克风*和*语音识别*权限。Windows：解压并运行 `EVERYAI.exe`。如果出现 SmartScreen，请点击**更多信息 → 仍要运行**。
 3. **登录并开始使用。** 打开 EVERYAI 设置，在最上面点击**一键登录 CreaDuck**（一个账号即可使用所有模型，无需复制密钥）。你也可以选择*其他提供商*并粘贴自己的 API 密钥。然后将五指放在触控板上旋转以选择模式，按住说话，松开：结果会写入文本框中。
 
-**观看和阅读更多：** 演示视频：[English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) (0.1.0) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — 0.1.0 和 Windows 版的安装指南（PDF）：[English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
+**观看和阅读更多：** 演示视频：[English](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-en.mp4) (0.4.4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — 0.1.0 和 Windows 版的安装指南（PDF）：[English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
@@ -56,7 +56,7 @@ EVERYAI 让你在 Mac 或 Windows PC 上的任意文本框中与 AI 对话。在
 
 ## 演示视频
 
-演示视频可从本仓库的 **Releases** 页面下载：中文版对应 0.4.4（v0.4.4 里的 `EVERYAI-demo-zh.mp4`），英文版还是 0.1.0 的（v0.1.0 里的 `EVERYAI-demo-en.mp4`）。
+演示视频可从本仓库的 **Releases** 页面下载：英文版（`EVERYAI-demo-en.mp4`）和中文版（`EVERYAI-demo-zh.mp4`）都对应 0.4.4，都在 v0.4.4 里。
 
 ## 下载
 
