@@ -12,8 +12,10 @@ EVERYAI を使えば、Mac や Windows PC のあらゆるテキストフィー�
 
 🛍️ **Mac 版は [gitmefive ストア](https://store.creaduck.com/app/?id=com.creaduck.everyai)から入手できます**（無料）。GitHub から直接ダウンロードすることもできます：
 
-- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)、1,763,862 バイト、SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
 - 🪟 **Windows (0.1.0、旧バージョン):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
+
+**料金：** アプリは無料です。AI の利用料は選んだサービスごとにかかります。CreaDuck ならクレジットを消費し、ほかのプロバイダーなら自分のアカウントに請求されます。Basic プランの音声認識は無料です。
 
 **システム要件**
 
@@ -83,3 +85,5 @@ EVERYAI を使えば、Mac や Windows PC のあらゆるテキストフィー�
 Mac 0.4.2 以降、EVERYAI は **GNU Affero General Public License v3.0 (AGPL-3.0)** の下でライセンスされ、第 7 条に基づく追加の帰属条件が付きます。[LICENSE](../LICENSE)、[NOTICE](../NOTICE)、[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) を参照してください。
 
 それ以前にリリースされたバージョン（v0.1.0、Windows 版を含む）は、公開時の MIT License の下で引き続き利用可能です。
+
+連絡先：business@creaduck.com

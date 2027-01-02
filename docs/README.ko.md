@@ -12,8 +12,10 @@ EVERYAI를 사용하면 Mac 또는 Windows PC의 어떤 텍스트 필드에서�
 
 🛍️ **Mac 버전은 [gitmefive 스토어](https://store.creaduck.com/app/?id=com.creaduck.everyai)에서 받을 수 있습니다**(무료). GitHub에서 바로 다운로드할 수도 있습니다:
 
-- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg), 1,763,862 바이트, SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
 - 🪟 **Windows (0.1.0, 이전 버전):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
+
+**비용:** 앱은 무료입니다. AI 사용 요금은 선택한 서비스에서 부과합니다. CreaDuck은 크레딧을 사용하고, 다른 제공업체는 본인 계정으로 청구됩니다. Basic 등급의 음성 인식은 무료입니다.
 
 **시스템 요구 사항**
 
@@ -83,3 +85,5 @@ EVERYAI를 사용하면 Mac 또는 Windows PC의 어떤 텍스트 필드에서�
 Mac 0.4.2부터 EVERYAI는 **GNU Affero General Public License v3.0 (AGPL-3.0)**에 따라 라이선스가 부여되며, 제7조에 따른 추가 저작자 표시 조건이 적용됩니다. [LICENSE](../LICENSE), [NOTICE](../NOTICE) 및 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)를 참조하세요.
 
 이전에 릴리스된 버전(v0.1.0, Windows 버전 포함)은 게시 당시의 MIT License에 따라 계속 제공됩니다.
+
+문의: business@creaduck.com

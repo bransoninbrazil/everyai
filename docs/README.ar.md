@@ -12,8 +12,10 @@
 
 🛍️ **احصل على EVERYAI لأجهزة Mac من [متجر gitmefive](https://store.creaduck.com/app/?id=com.creaduck.everyai)** (مجانًا). يمكنك أيضًا تنزيله من GitHub هنا:
 
-- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)، 1,763,862 بايت، SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
 - 🪟 **Windows (0.1.0، إصدار أقدم):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
+
+**التكلفة:** التطبيق مجاني. يُحتسب استخدام الذكاء الاصطناعي لدى الخدمة التي تختارها: برصيد CreaDuck أو من حسابك لدى مزوّد آخر. التعرف على الكلام في فئة Basic مجاني.
 
 **متطلبات النظام**
 
@@ -83,3 +85,5 @@
 بدءًا من Mac 0.4.2، يُرخَّص EVERYAI بموجب **GNU Affero General Public License v3.0 (AGPL-3.0)**، مع شروط إسناد إضافية وفقًا للقسم 7. راجع [LICENSE](../LICENSE) و[NOTICE](../NOTICE) و[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 تظل الإصدارات الصادرة سابقًا (v0.1.0، بما في ذلك إصدار Windows) متاحة بموجب ترخيص MIT الذي نُشرت به.
+
+للتواصل: business@creaduck.com

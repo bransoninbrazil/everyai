@@ -15,6 +15,8 @@ EVERYAI 让你在 Mac 或 Windows PC 上的任意文本框中与 AI 对话。在
 - 🍎 **Mac (0.4.4)：** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)，1,763,862 字节，SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
 - 🪟 **Windows (0.1.0，较旧版本)：** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
+**费用：** 软件免费。AI 用量由你选的服务收费：用 CreaDuck 扣积分，用其他服务商按你自己的账户计费。基础版（Basic）的语音识别免费。
+
 **系统要求**
 
 - **Mac：** Apple 芯片（M 系列），macOS 14 或更高版本。
@@ -94,3 +96,5 @@ EVERYAI 让你在 Mac 或 Windows PC 上的任意文本框中与 AI 对话。在
 从 Mac 0.4.2 开始，EVERYAI 采用 **GNU Affero General Public License v3.0 (AGPL-3.0)** 许可，并附带第 7 条下的额外署名条款。参见 [LICENSE](../LICENSE)、[NOTICE](../NOTICE) 和 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
 
 更早发布的版本（v0.1.0，包括 Windows 版本）仍按其发布时采用的 MIT 许可证提供。
+
+联系：business@creaduck.com

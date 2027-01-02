@@ -12,8 +12,10 @@ Mit EVERYAI kannst du von jedem Textfeld auf deinem Mac oder Windows-PC aus mit 
 
 🛍️ **EVERYAI für Mac gibt es im [gitmefive Store](https://store.creaduck.com/app/?id=com.creaduck.everyai)** (kostenlos). Du kannst es auch hier über GitHub herunterladen:
 
-- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg), 1,763,862 Bytes, SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
 - 🪟 **Windows (0.1.0, ältere Version):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
+
+**Kosten:** Die App ist kostenlos. Die KI-Nutzung rechnet der gewählte Dienst ab: über CreaDuck-Credits oder dein eigenes Konto bei einem anderen Anbieter. Die Spracherkennung im Tarif Basic ist kostenlos.
 
 **Systemanforderungen**
 
@@ -83,3 +85,5 @@ Deine Schlüssel werden nur auf deinem Gerät gespeichert. Im Tarif Basic wird S
 Ab Mac 0.4.2 steht EVERYAI unter der **GNU Affero General Public License v3.0 (AGPL-3.0)** mit zusätzlichen Namensnennungsbedingungen gemäß Abschnitt 7. Siehe [LICENSE](../LICENSE), [NOTICE](../NOTICE) und [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 Früher veröffentlichte Versionen (v0.1.0, einschließlich der Windows-Version) bleiben unter der MIT-Lizenz verfügbar, unter der sie veröffentlicht wurden.
+
+Kontakt: business@creaduck.com

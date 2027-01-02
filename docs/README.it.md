@@ -12,8 +12,10 @@ EVERYAI ti permette di parlare con l'IA da qualsiasi campo di testo sul tuo Mac 
 
 🛍️ **Scarica EVERYAI per Mac dallo [store gitmefive](https://store.creaduck.com/app/?id=com.creaduck.everyai)** (gratis). Puoi anche scaricarlo qui da GitHub:
 
-- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg), 1,763,862 byte, SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
 - 🪟 **Windows (0.1.0, versione precedente):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
+
+**Costo:** l'app è gratuita. L'uso dell'IA è addebitato dal servizio che scegli: crediti CreaDuck o il tuo account presso un altro fornitore. Il riconoscimento vocale del livello Basic è gratuito.
 
 **Requisiti di sistema**
 
@@ -83,3 +85,5 @@ Le tue chiavi sono archiviate solo sulla tua macchina. Nel livello Basic il parl
 A partire da Mac 0.4.2, EVERYAI è distribuito con la **GNU Affero General Public License v3.0 (AGPL-3.0)**, con termini aggiuntivi di attribuzione ai sensi della Sezione 7. Vedi [LICENSE](../LICENSE), [NOTICE](../NOTICE) e [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 Le versioni rilasciate in precedenza (v0.1.0, inclusa la versione per Windows) restano disponibili con la licenza MIT con cui sono state pubblicate.
+
+Contatto: business@creaduck.com

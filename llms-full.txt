@@ -27,6 +27,8 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 - 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg), 1,763,862 bytes, SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
 - 🪟 **Windows (0.1.0, older version):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
+**Cost:** the app is free. AI use is billed by the service you choose: CreaDuck credits, or your own account with another provider. Speech recognition in the Basic tier is free.
+
 **System requirements**
 
 - **Mac:** Apple silicon (M-series), macOS 14 or later.
@@ -106,6 +108,8 @@ Your keys are stored only on your machine. In the Basic tier speech is recognize
 Starting with Mac 0.4.2, EVERYAI is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**, with additional attribution terms under Section 7. See [LICENSE](https://github.com/bransoninbrazil/everyai/blob/main/LICENSE), [NOTICE](https://github.com/bransoninbrazil/everyai/blob/main/NOTICE) and [THIRD_PARTY_NOTICES.md](https://github.com/bransoninbrazil/everyai/blob/main/THIRD_PARTY_NOTICES.md).
 
 Versions released earlier (v0.1.0, including the Windows version) remain available under the MIT License they were published with.
+
+Contact: business@creaduck.com
 
 ---
 
