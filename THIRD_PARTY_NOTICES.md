@@ -21,9 +21,9 @@ The Mac version reads the trackpad through Apple's private **MultitouchSupport**
 
 No Apple code is included in this repository.
 
-## Third-party services you bring yourself
+## AI services
 
-EVERYAI sends text (and, depending on your settings, audio) to AI services that you choose and configure with **your own API keys**:
+EVERYAI sends text (and, depending on your settings, audio) to the AI service you choose. On Mac that is CreaDuck after you sign in, or another provider with **your own API key**. Examples:
 
 - **DeepSeek**
 - **OpenRouter**

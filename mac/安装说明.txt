@@ -14,7 +14,7 @@ EVERYAI —— 让每一个输入框，都能和 AI 对话
 3. 给完权限后，从菜单栏或程序坞退出 EVERYAI 再重新打开一次。
 
 三、连接 AI
-打开 EVERYAI 设置 › AI 服务：
+打开 EVERYAI 设置，最上面就是「CreaDuck 账号与 AI 模型」：
 - 点登录，在浏览器里用 CreaDuck 账号授权，回来就能用，不用自己找 Key。
 - 装了 CREADUCK-API 的话，在那里登录一次，这里会自动同步。
 - 也可以选「其他服务商」，填你自己的 Key。

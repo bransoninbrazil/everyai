@@ -1,4 +1,4 @@
-// CreaDuckKit 1.13.0 设置页组件（SwiftUI，macOS 14+ / iOS 17+）
+// CreaDuckKit 1.15.2 设置页组件（SwiftUI，macOS 14+ / iOS 17+）
 // 统一排版（所有接 CreaDuck 的软件都按这个来）：
 //   ① CreaDuck 账号（最上面，先引导一键登录）
 //   ② 版本（实现方式）分段选择，下面一句说明
@@ -539,7 +539,7 @@ public struct CDKBalanceBubble: View {
 // 1.8.0 起程序坞 / ⌘Tab 归纳由同目录的 Induction.swift（Induction 模块，1.8.1 起为 1.0.1）负责，新接入直接用：
 //   Induction.adopt(summary: "…", category: "效率", capabilities: ["对话"], fallback: { 软件自己的设置 ? .regular : .accessory })
 // CreaDuckHub.adopt 保留为兼容包装：登记 + 归纳都转调 Induction.adopt；本来不在程序坞的软件（菜单栏软件）仍只登记、不受归纳影响。
-// 另在 Info.plist 加 <key>CreaDuckKit</key><string>1.13.0</string>、<key>CreaDuckInduction</key><string>1.1.1</string>
+// 另在 Info.plist 加 <key>CreaDuckKit</key><string>1.15.2</string>、<key>CreaDuckInduction</key><string>1.1.1</string>
 // 和 <key>LSUIElement</key><true/>（以后台身份启动，由 Induction 按档位放出；否则归纳状态下再次 open 会被提回程序坞）。
 // 约定：登记文件 ~/Library/Application Support/CreaDuck/apps/<bundle id>.json；hub.json 的 induction.default / induction.apps
 // （旧字段 collectDock 兼容），变化时 CREADUCK-API 发分布式通知 com.creaduck.api.hub。CREADUCK-API 的 bundle id 是 com.creaduck.api。

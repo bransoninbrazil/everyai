@@ -1,9 +1,9 @@
 {
   "charter": "1.1.0",
   "app": {
-    "id": "local.everyai",
+    "id": "com.creaduck.everyai",
     "name": "EVERYAI",
-    "version": "0.4.2"
+    "version": "0.4.4"
   },
   "channel": "gitmefive",
   "roles": {
@@ -23,7 +23,7 @@
   "license": {
     "spdx": "AGPL-3.0"
   },
-  "source_url": "https://github.com/gitmefive/everyai",
+  "source_url": "https://github.com/bransoninbrazil/everyai",
   "upstream": null,
   "modifications": [],
   "legal": {

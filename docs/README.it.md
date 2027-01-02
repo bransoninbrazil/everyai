@@ -10,7 +10,7 @@ EVERYAI ti permette di parlare con l'IA da qualsiasi campo di testo sul tuo Mac 
 
 **Download** (ultima versione):
 
-- 🍎 **Mac (0.4.2):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
 - 🪟 **Windows (0.1.0, versione precedente):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
 **Requisiti di sistema**
@@ -22,9 +22,9 @@ EVERYAI ti permette di parlare con l'IA da qualsiasi campo di testo sul tuo Mac 
 
 1. **Scarica** l'installer per il tuo sistema usando i link qui sopra.
 2. **Installalo e aprilo la prima volta.** Mac: apri il file `.dmg` e trascina EVERYAI in *Applicazioni*. Se macOS segnala che non è possibile verificare lo sviluppatore, fai clic con il tasto destro (Control-click) su EVERYAI in Applicazioni e scegli **Apri**, oppure vai su *Impostazioni di Sistema › Privacy e sicurezza* e fai clic su **Apri comunque**. La prima volta che si apre, leggi e accetta i documenti legali, poi concedi i permessi di *Accessibilità*, *Microfono* e *Riconoscimento vocale*. Windows: decomprimi ed esegui `EVERYAI.exe`. Se compare SmartScreen, fai clic su **Ulteriori informazioni → Esegui comunque**.
-3. **Accedi e usalo.** Apri Impostazioni di EVERYAI › Servizio IA e fai clic su **Accedi con CreaDuck** (un solo account per tutti i modelli, nessuna chiave da copiare). Puoi anche scegliere *Altri provider* e incollare la tua chiave API. Poi metti cinque dita sul trackpad e ruota per scegliere una modalità, tieni premuto per parlare e rilascia: il risultato viene scritto nel campo di testo.
+3. **Accedi e usalo.** Apri Impostazioni di EVERYAI e fai clic su **Accedi a CreaDuck con un clic** in alto (un solo account per tutti i modelli, nessuna chiave da copiare). Puoi anche scegliere *Altri provider* e incollare la tua chiave API. Poi metti cinque dita sul trackpad e ruota per scegliere una modalità, tieni premuto per parlare e rilascia: il risultato viene scritto nel campo di testo.
 
-**Guarda e leggi di più:** Video dimostrativo: [Inglese](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — Guida all'installazione (PDF): [Inglese](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
+**Guarda e leggi di più:** Video dimostrativo: [Inglese](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) (0.1.0) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — Guida all'installazione (PDF): [Inglese](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
@@ -34,6 +34,8 @@ EVERYAI ti permette di parlare con l'IA da qualsiasi campo di testo sul tuo Mac 
 - **Tieni premuto per parlare, rilascia per scrivere** nel campo di testo corrente.
 - **Testo selezionato:** fai clic una volta per elaborarlo istantaneamente, oppure pronuncia un'istruzione per modificarlo (ad es. “rendilo giapponese”).
 - **Suggerimento automatico in base alla finestra:** nelle app di chat traduce nella lingua dell'altra persona; nella chat con l'IA ottimizza il tuo prompt; nella barra degli indirizzi digita l'URL; nelle email sistema la formattazione.
+- **Formato email (Mac):** in una finestra email, Scelta intelligente, Rifinisci, la traduzione, Libera e le tue modalità restituiscono un'email completa: saluto, paragrafi, chiusura e firma. Imposta la firma in Impostazioni › Posizioni della manopola › Scrivi email.
+- **Modalità interfaccia a schermo intero (Mac):** uno stile facoltativo che divide tutto lo schermo in strisce verticali. Disattivata per impostazione predefinita; attivala nelle Impostazioni, sotto Il mio vocabolario.
 - **Il tono della traduzione segue automaticamente lo scenario.**
 - **Cronologia delle versioni:** passa avanti e indietro tra le versioni dell'IA con ⌘ destro / Ctrl destro + ↑ ↓.
 - **Dettatura pura:** tieni premuto ⌘ destro (Mac) / Ctrl destro (Windows) per digitare esattamente ciò che dici, senza IA.
@@ -55,7 +57,7 @@ Scarica l'ultimo installer dalla pagina **Releases** di questo repository: un `.
 
 ## Servizio IA
 
-- **Mac 0.4.2:** accedi con un account CreaDuck in Impostazioni › Servizio IA. Tre livelli: *Basic* (riconoscimento vocale sul dispositivo + modello di testo), *Pro* (riconoscimento vocale cloud + modello di testo) e *Ultra* (un modello vocale che ascolta direttamente). Oppure scegli *Altri provider* (DeepSeek, OpenRouter, Zhipu, un server locale, …) e incolla la tua chiave.
+- **Mac 0.4.4:** accedi con un account CreaDuck in alto nelle Impostazioni. Tre livelli: *Basic* (riconoscimento vocale sul dispositivo + modello di testo), *Pro* (riconoscimento vocale cloud + modello di testo) e *Ultra* (un modello vocale che ascolta direttamente). Oppure scegli *Altri provider* (DeepSeek, OpenRouter, Zhipu, un server locale, …) e incolla la tua chiave. Scegli il livello e il modello di ogni passaggio in Impostazioni › *Piano tecnologico IA e selezione dei modelli*. Per cambiare account, fai clic su *Accedi con un altro account*.
 - **Windows 0.1.0:** usa le tue chiavi: DeepSeek (obbligatoria), SiliconFlow (consigliata, riconoscimento vocale), OpenRouter (facoltativa).
 
 Nessuna chiave è inclusa in questo repository.

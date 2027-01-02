@@ -10,7 +10,7 @@ EVERYAI를 사용하면 Mac 또는 Windows PC의 어떤 텍스트 필드에서�
 
 **다운로드** (최신 릴리스):
 
-- 🍎 **Mac (0.4.2):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
 - 🪟 **Windows (0.1.0, 이전 버전):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
 **시스템 요구 사항**
@@ -22,9 +22,9 @@ EVERYAI를 사용하면 Mac 또는 Windows PC의 어떤 텍스트 필드에서�
 
 1. 위 링크를 사용해 시스템에 맞는 설치 프로그램을 **다운로드**하세요.
 2. **설치하고 처음으로 실행하세요.** Mac: `.dmg`를 열고 EVERYAI를 *Applications*로 드래그하세요. macOS에서 개발자를 확인할 수 없다고 표시되면 Applications에서 EVERYAI를 Control-클릭(우클릭)하고 **열기**를 선택하거나, *시스템 설정 › 개인정보 보호 및 보안*으로 이동해 **확인 없이 열기**를 클릭하세요. 처음 실행할 때 법적 문서를 읽고 동의한 다음 *손쉬운 사용*, *마이크*, *음성 인식* 권한을 부여하세요. Windows: 압축을 풀고 `EVERYAI.exe`를 실행하세요. SmartScreen이 나타나면 **추가 정보 → 실행**을 클릭하세요.
-3. **로그인하고 사용하세요.** EVERYAI 설정 › AI 서비스를 열고 **CreaDuck으로 로그인**을 클릭하세요(모든 모델에 하나의 계정, 복사할 키 없음). *기타 제공자*를 선택해 직접 API 키를 붙여넣을 수도 있습니다. 그런 다음 트랙패드에 다섯 손가락을 올리고 회전시켜 모드를 선택하고, 길게 눌러 말한 뒤 손을 떼면 결과가 텍스트 필드에 작성됩니다.
+3. **로그인하고 사용하세요.** EVERYAI 설정을 열고 맨 위의 **원클릭으로 CreaDuck 로그인**을 클릭하세요(모든 모델에 하나의 계정, 복사할 키 없음). *기타 제공자*를 선택해 직접 API 키를 붙여넣을 수도 있습니다. 그런 다음 트랙패드에 다섯 손가락을 올리고 회전시켜 모드를 선택하고, 길게 눌러 말한 뒤 손을 떼면 결과가 텍스트 필드에 작성됩니다.
 
-**더 보고 읽어 보기:** 데모 영상: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — 설치 가이드 (PDF): [English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
+**더 보고 읽어 보기:** 데모 영상: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) (0.1.0) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — 설치 가이드 (PDF): [English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
@@ -34,6 +34,8 @@ EVERYAI를 사용하면 Mac 또는 Windows PC의 어떤 텍스트 필드에서�
 - **길게 눌러 말하고, 손을 떼면 현재 텍스트 필드에 작성**됩니다.
 - **선택한 텍스트:** 한 번 클릭하면 즉시 처리하거나, 지시 사항을 말해 변경할 수 있습니다(예: “일본어로 바꿔”).
 - **창에 따른 자동 추천:** 채팅 앱에서는 상대방의 언어로 번역하고, AI 채팅에서는 프롬프트를 최적화하며, 주소 표시줄에서는 URL을 입력하고, 이메일에서는 형식을 정리합니다.
+- **이메일 형식(Mac):** 이메일 창에서 스마트 추천, 다듬기, 번역, 자유 또는 직접 만든 모드를 쓰면 인사말, 단락, 맺음말, 서명을 갖춘 이메일로 정리됩니다. 서명은 설정 › 노브 모드 › 이메일 작성에서 입력합니다.
+- **인터페이스 전체 화면 모드(Mac):** 화면 전체를 세로 띠로 나누는 선택형 다이얼 화면입니다. 기본값은 꺼짐이며, 설정의 내 단어장 아래에서 켤 수 있습니다.
 - **번역 어조가 시나리오에 따라** 자동으로 조정됩니다.
 - **버전 기록:** Right ⌘ / Right Ctrl + ↑ ↓로 AI 버전 사이를 오갈 수 있습니다.
 - **순수 받아쓰기:** Right ⌘(Mac) / Right Ctrl(Windows)을 길게 눌러 말한 내용을 그대로 입력합니다. AI는 개입하지 않습니다.
@@ -55,7 +57,7 @@ EVERYAI를 사용하면 Mac 또는 Windows PC의 어떤 텍스트 필드에서�
 
 ## AI 서비스
 
-- **Mac 0.4.2:** 설정 › AI 서비스에서 CreaDuck 계정으로 로그인하세요. 세 가지 등급: *Basic*(온디바이스 음성 인식 + 텍스트 모델), *Pro*(클라우드 음성 인식 + 텍스트 모델), *Ultra*(직접 듣는 음성 모델). 또는 *기타 제공자*(DeepSeek, OpenRouter, Zhipu, 로컬 서버, …)를 선택하고 직접 키를 붙여넣으세요.
+- **Mac 0.4.4:** 설정 맨 위에서 CreaDuck 계정으로 로그인하세요. 세 가지 등급: *Basic*(온디바이스 음성 인식 + 텍스트 모델), *Pro*(클라우드 음성 인식 + 텍스트 모델), *Ultra*(직접 듣는 음성 모델). 또는 *기타 제공자*(DeepSeek, OpenRouter, Zhipu, 로컬 서버, …)를 선택하고 직접 키를 붙여넣으세요. 등급과 단계별 모델은 설정 › *AI 기술 방안 및 모델 선택*에서 고릅니다. 계정을 바꾸려면 *다른 계정으로 로그인*을 클릭하세요.
 - **Windows 0.1.0:** 직접 키를 준비하세요: DeepSeek(필수), SiliconFlow(권장, 음성 인식), OpenRouter(선택).
 
 이 저장소에는 어떤 키도 포함되어 있지 않습니다.

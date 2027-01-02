@@ -11,7 +11,7 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 
 **Download** (latest release):
 
-- 🍎 **Mac (0.4.2):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg), 1,763,862 bytes, SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
 - 🪟 **Windows (0.1.0, older version):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
 **System requirements**
@@ -23,9 +23,9 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 
 1. **Download** the installer for your system using the links above.
 2. **Install and open it the first time.** Mac: open the `.dmg` and drag EVERYAI into *Applications*. If macOS says it can't verify the developer, Control-click (right-click) EVERYAI in Applications and choose **Open**, or go to *System Settings › Privacy & Security* and click **Open Anyway**. The first time it opens, read and accept the legal documents, then grant the *Accessibility*, *Microphone* and *Speech Recognition* permissions. Windows: unzip and run `EVERYAI.exe`. If SmartScreen appears, click **More info → Run anyway**.
-3. **Sign in and use it.** Open EVERYAI Settings › AI Service and click **Sign in with CreaDuck** (one account for all models, no keys to copy). You can also choose *Other providers* and paste your own API key. Then put five fingers on the trackpad and rotate to pick a mode, press and hold to talk, and release: the result is written into the text field.
+3. **Sign in and use it.** Open EVERYAI Settings and click **One-click sign-in to CreaDuck** at the top (one account for all models, no keys to copy). You can also choose *Other providers* and paste your own API key. Then put five fingers on the trackpad and rotate to pick a mode, press and hold to talk, and release: the result is written into the text field.
 
-**Watch and read more:** Demo video: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — Install guide for 0.1.0 and Windows (PDF): [English](docs/install/install-guide-en.pdf) · [简体中文](docs/install/install-guide-zh-Hans.pdf) · [Português](docs/install/guia-de-instalacao-pt.pdf)
+**Watch and read more:** Demo video: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) (0.1.0) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — Install guide for 0.1.0 and Windows (PDF): [English](docs/install/install-guide-en.pdf) · [简体中文](docs/install/install-guide-zh-Hans.pdf) · [Português](docs/install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
@@ -35,6 +35,8 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 - **Press and hold to talk, release to write back** into the current text field.
 - **Selected text:** click once to process it instantly, or speak an instruction to change it (e.g. “make it Japanese”).
 - **Auto-recommend by window:** in chat apps it translates into the other person's language; in AI chat it optimizes your prompt; in an address bar it types the URL; in email it tidies the format.
+- **Email format (Mac):** in an email window, Smart pick, Polish, translation, Free, and your own modes return a finished email: greeting, paragraphs, closing line, and signature. Set the signature in Settings › Knob positions › Write Email.
+- **Full-screen interface mode (Mac):** an optional dial that splits the whole screen into vertical strips. Off by default; turn it on in Settings, below My vocabulary.
 - **Translation tone follows the scenario** automatically.
 - **Version history:** go back and forth between AI versions with Right ⌘ / Right Ctrl + ↑ ↓.
 - **Pure dictation:** hold Right ⌘ (Mac) / Right Ctrl (Windows) to type exactly what you say, no AI involved.
@@ -53,7 +55,7 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 
 ## Demo video
 
-Demo videos can be downloaded from this repository's **Releases** page: English version (`EVERYAI-demo-en.mp4`) and Chinese version (`EVERYAI-demo-zh.mp4`).
+Demo videos can be downloaded from this repository's **Releases** page: the Chinese video for 0.4.4 (`EVERYAI-demo-zh.mp4` in v0.4.4) and the older English video for 0.1.0 (`EVERYAI-demo-en.mp4` in v0.1.0).
 
 ## Download
 
@@ -67,7 +69,7 @@ Download the latest installer from this repository's **Releases** page: a `.dmg`
 
 ## AI service
 
-- **Mac 0.4.2:** sign in with a CreaDuck account in Settings › AI Service. Three tiers: *Basic* (on-device speech recognition + text model), *Pro* (cloud speech recognition + text model) and *Ultra* (a voice model that listens directly). Or pick *Other providers* (DeepSeek, OpenRouter, Zhipu, a local server, …) and paste your own key.
+- **Mac 0.4.4:** sign in with a CreaDuck account at the top of Settings. Three tiers: *Basic* (on-device speech recognition + text model), *Pro* (cloud speech recognition + text model) and *Ultra* (a voice model that listens directly). Or pick *Other providers* (DeepSeek, OpenRouter, Zhipu, a local server, …) and paste your own key. Choose the tier and the model for each step in Settings › *AI Technology Plan and Model Selection*. To change accounts, click *Sign in with another account*.
 - **Windows 0.1.0:** bring your own keys: DeepSeek (required), SiliconFlow (recommended, speech recognition), OpenRouter (optional).
 
 No key is included in this repository.

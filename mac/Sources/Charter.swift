@@ -1,4 +1,4 @@
-// Charter 模块 1.2.2（出厂章程）—— 每个 CreaDuck / gitmefive Mac 软件出厂都装
+// Charter 模块 1.2.3A（出厂章程）—— 每个 CreaDuck / gitmefive Mac 软件出厂都装
 // 负责：许可、署名、开源可修改程度，以及每款软件出厂要带的法律文件和首次打开的同意。
 // 规则和设置与 JS 版 charter.js 一致（tests/charter-test.js 会对照两边）。规范见 creaduck-api/出厂前模块-规范.md
 //
@@ -9,7 +9,7 @@
 // 打包前：node charter.js check Resources/charter.json . --legal <法律文件网页版目录>
 //        node charter.js notice Resources/charter.json > NOTICE
 //        node charter.js legal  Resources/charter.json <法律文件网页版目录> Resources/legal
-// Info.plist：CreaDuckCharter = 1.2.2；CreaDuckCharterSHA256 = node charter.js sha Resources/charter.json 的输出
+// Info.plist：CreaDuckCharter = 1.2.3；CreaDuckCharterVariant = A；CreaDuckCharterSHA256 = node charter.js sha Resources/charter.json 的输出
 #if canImport(AppKit)
 import AppKit
 import CryptoKit
@@ -17,7 +17,9 @@ import Security
 
 @MainActor
 public enum Charter {
-    public static let version = "1.2.2"
+    public static let version = "1.2.3"
+    /// 形态：A = Mac 原生版，B = 网页版（charter.js 的 VARIANT）
+    public static let variant = "A"
 
     // MARK: 设置：署名和法律文件只改这一处（和 charter.js 的 SIGNATURE / LEGAL 一致）
 
@@ -87,6 +89,9 @@ public enum Charter {
     /// 最近一次读到的商城记录（没有为 nil）
     public private(set) static var verdict: [String: Any]?
     static var platformWarned = false
+    static var customFirstRun: String?
+    /// 首次同意那句数据说明（软件传了就用软件的）
+    public static var firstRunLine: String { customFirstRun ?? Legal.firstRun }
     public static let termTitles: [String: String] = [
         "attribution": "改版必须原样保留「原作者」「CD 版开发者」署名和项目链接，只能追加「修改者」",
         "mark_changes": "改版必须标明是改过的版本，不得冒充原版",
@@ -113,7 +118,9 @@ public enum Charter {
 
     /// 返回 false 表示用户不同意或副本被改动，软件会自行退出
     @discardableResult
-    public static func adopt(file: URL? = Bundle.main.url(forResource: "charter", withExtension: "json")) -> Bool {
+    /// firstRunText：首次同意那句数据说明，不传用 Legal.firstRun（数据会存到服务器的软件要自己写）
+    public static func adopt(file: URL? = Bundle.main.url(forResource: "charter", withExtension: "json"), firstRunText: String? = nil) -> Bool {
+        if let t = firstRunText?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty { customFirstRun = String(t.prefix(500)) }
         if let f = file, let d = try? Data(contentsOf: f),
            let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any] {
             raw = j
@@ -463,7 +470,7 @@ public enum Charter {
         let a = NSAlert()
         a.messageText = "使用 \(appName) 前请确认"
         let recording = (raw["legal"] as? [String: Any])?["recording"] as? Bool == true ? "\n\n" + Legal.recording : ""
-        a.informativeText = Legal.firstRun + recording + "\n\n" + signatureLine()
+        a.informativeText = firstRunLine + recording + "\n\n" + signatureLine()
         let links = NSMutableAttributedString(string: "继续使用即表示你同意", attributes: [.font: NSFont.systemFont(ofSize: 12)])
         for d in legalDocs() {
             links.append(NSAttributedString(string: "《\(Legal.docs[d]!)》", attributes: [.link: legalURL(d), .font: NSFont.systemFont(ofSize: 12)]))
@@ -473,8 +480,11 @@ public enum Charter {
         field.isSelectable = true
         field.allowsEditingTextAttributes = true      // 让链接能点开
         field.preferredMaxLayoutWidth = 300
-        field.frame = NSRect(x: 0, y: 0, width: 300, height: 44)
         field.cell?.wraps = true
+        field.cell?.lineBreakMode = .byWordWrapping
+        // 高度按内容算：文件多、标题长也能完整显示
+        let fit = field.cell?.cellSize(forBounds: NSRect(x: 0, y: 0, width: 300, height: CGFloat.greatestFiniteMagnitude)).height ?? 44
+        field.frame = NSRect(x: 0, y: 0, width: 300, height: ceil(max(44, fit)) + 4)
         a.accessoryView = field
         a.addButton(withTitle: "同意并开始")
         a.addButton(withTitle: "退出")

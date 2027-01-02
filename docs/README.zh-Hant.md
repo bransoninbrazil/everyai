@@ -10,7 +10,7 @@ EVERYAI 讓你可以在 Mac 或 Windows PC 上的任何文字欄位中與 AI 對
 
 **下載**（最新版本）：
 
-- 🍎 **Mac (0.4.2)：** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4)：** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
 - 🪟 **Windows (0.1.0，較舊版本)：** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
 **系統需求**
@@ -22,9 +22,9 @@ EVERYAI 讓你可以在 Mac 或 Windows PC 上的任何文字欄位中與 AI 對
 
 1. **下載**適用於你系統的安裝程式，使用上方連結。
 2. **安裝並首次開啟。** Mac：開啟 `.dmg` 並將 EVERYAI 拖曳到*應用程式*。如果 macOS 顯示無法驗證開發者，請在「應用程式」中按住 Control 鍵（右鍵）點按 EVERYAI 並選擇**打開**，或前往*系統設定 › 隱私權與安全性*並按一下**仍要打開**。首次開啟時，請閱讀並接受法律文件，然後授予*輔助使用*、*麥克風*與*語音辨識*權限。Windows：解壓縮並執行 `EVERYAI.exe`。如果出現 SmartScreen，請按一下**更多資訊 → 仍要執行**。
-3. **登入並開始使用。** 開啟 EVERYAI 設定 › AI 服務並按一下**使用 CreaDuck 登入**（一個帳號即可使用所有模型，無需複製金鑰）。你也可以選擇*其他供應商*並貼上自己的 API 金鑰。接著將五指放在觸控板上旋轉以選擇模式，按住說話，然後放開：結果就會寫入文字欄位。
+3. **登入並開始使用。** 開啟 EVERYAI 設定，在最上方按一下**一鍵登入 CreaDuck**（一個帳號即可使用所有模型，無需複製金鑰）。你也可以選擇*其他供應商*並貼上自己的 API 金鑰。接著將五指放在觸控板上旋轉以選擇模式，按住說話，然後放開：結果就會寫入文字欄位。
 
-**觀看與閱讀更多：** 示範影片：[English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — 安裝指南（PDF）：[English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
+**觀看與閱讀更多：** 示範影片：[English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) (0.1.0) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — 安裝指南（PDF）：[English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
@@ -34,6 +34,8 @@ EVERYAI 讓你可以在 Mac 或 Windows PC 上的任何文字欄位中與 AI 對
 - **按住說話、放開寫回**目前的文字欄位。
 - **選取文字：** 按一下即可立即處理，或說出指令來修改它（例如「改成日文」）。
 - **依視窗自動推薦：** 在聊天應用程式中會翻譯成對方的語言；在 AI 聊天中會最佳化你的提示詞；在網址列中會輸入 URL；在電子郵件中會整理格式。
+- **郵件格式（Mac）：** 在郵件視窗裡使用智慧推薦、潤飾、翻譯、自由或自訂檔位時，結果會排成完整的郵件：稱呼、分段、祝語和署名。署名在「設定 › 旋鈕檔位 › 寫郵件」中填寫。
+- **介面全螢幕模式（Mac）：** 可選的旋鈕樣式，轉動選檔時整個螢幕分成幾個直條。預設關閉，在設定首頁「我的詞庫」下方開啟。
 - **翻譯語氣會依情境**自動調整。
 - **版本歷史：** 使用 Right ⌘ / Right Ctrl + ↑ ↓ 在 AI 版本之間前後切換。
 - **純聽寫：** 按住 Right ⌘（Mac）/ Right Ctrl（Windows）即可原樣輸入你說的話，不經過 AI。
@@ -55,7 +57,7 @@ EVERYAI 讓你可以在 Mac 或 Windows PC 上的任何文字欄位中與 AI 對
 
 ## AI 服務
 
-- **Mac 0.4.2：** 在設定 › AI 服務中使用 CreaDuck 帳號登入。共有三個等級：*Basic*（裝置端語音辨識 + 文字模型）、*Pro*（雲端語音辨識 + 文字模型）與 *Ultra*（直接聆聽的語音模型）。或選擇*其他供應商*（DeepSeek、OpenRouter、智譜、本機伺服器……）並貼上自己的金鑰。
+- **Mac 0.4.4：** 在設定最上方使用 CreaDuck 帳號登入。共有三個等級：*Basic*（裝置端語音辨識 + 文字模型）、*Pro*（雲端語音辨識 + 文字模型）與 *Ultra*（直接聆聽的語音模型）。或選擇*其他供應商*（DeepSeek、OpenRouter、智譜、本機伺服器……）並貼上自己的金鑰。在「設定 › AI 技術方案與模型選擇」中選擇版本和每一步使用的模型。要換帳號，按「用另一個帳號登入」。
 - **Windows 0.1.0：** 自備金鑰：DeepSeek（必要）、SiliconFlow（建議，用於語音辨識）、OpenRouter（選用）。
 
 本儲存庫不包含任何金鑰。

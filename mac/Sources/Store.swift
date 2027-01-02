@@ -160,7 +160,20 @@ enum Prompts {
     }
     static let prompt = "用户正要在 AI 助手的输入框里发一条消息，素材是他口述的原话。把它优化成更好的一条消息：意思更清楚、要求更具体、条理更好，必要时补上期望的输出形式。直接用用户本人的口吻写给 AI，就像他自己打出来的一样；不要写「请将以下内容改写」这类元指令，不要编造他没提到的事实。原话很短或只是寒暄时，只做轻微润色，不要扩写。用原话的语言写。"
     static let url = "用户正在浏览器地址栏里输入。如果下面这句话指的是某个网站，就只输出这个网站的网址（例如 https://www.bilibili.com）；如果是想搜索什么，就只输出简洁的搜索关键词。只输出一行。"
-    static let email = "把下面的内容整理成一封格式规范的邮件正文：有称呼、分段清楚的正文和结尾敬语与署名占位。语言与原文一致，语气得体专业。不要写主题行。"
+    /// 在邮件里用润色、翻译、自定义档或自由档时，附在要求后面：结果排成邮件格式
+    /// 邮件署名：设置里填了就用；没填用这台 Mac 的用户全名；都没有就留占位
+    static var signature: String {
+        let v = Store.shared.mailSignature.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !v.isEmpty { return v }
+        let n = NSFullUserName().trimmingCharacters(in: .whitespacesAndNewlines)
+        return n.isEmpty ? "[你的名字]" : n
+    }
+    static var emailFormat: String {
+        "\n\n另外，这是在写邮件正文：先完全按上面的要求处理（要翻译的照样翻译成目标语言），再把处理后的结果排成邮件格式，称呼、祝语也都用处理后的语言写：第一行是称呼（原文提到了对方就用对方的称呼，没有就用「您好，」这类问候，英文用 Hi/Dear，其他语言用对应的问候）；正文按意思自动分成两三段，段和段之间空一行；正文后面单独一行结尾祝语（中文如「祝好」，英文如 Best regards，其他语言用对应的结尾敬语）；最后单独一行署名：\(signature)。内容只来自原文，不添加原文没有的事实。原文里已经有的称呼、祝语、署名保留，不要重复。不要写主题行。"
+    }
+    static var email: String {
+        "把下面的内容整理成一封格式规范的邮件正文：第一行是称呼，正文按意思分成两三段、段和段之间空一行，正文后面单独一行结尾祝语，最后单独一行署名：\(signature)。内容只来自原文，不添加原文没有的事实。语言与原文一致，语气得体专业。不要写主题行。"
+    }
 
     static func free(app: String, scene: String) -> String {
         "你是用户随叫随到的 AI 助手。用户正在「\(app)」里（场景：\(scene)），对你口述了一个问题或要求。请直接执行它：问问题就给出答案，要你写东西就写好，要你查资料就凭你的知识回答。你的回复会被直接插入到他光标所在的输入框里，所以只输出可以直接发出去的最终内容本身，就像他自己打出来的回复：不要任何铺垫、解释、出处、确认或复述（例如问歌词就只输出那句歌词，问数字就只给数字和单位，让你写祝福就只给祝福语），不要加引号或 markdown 代码块。用他说话所用的语言回答，除非他要求别的语言。"
@@ -208,6 +221,10 @@ final class Store: ObservableObject {
         }
     }
     @Published var showInDock: Bool { didSet { d.set(showInDock, forKey: "showInDock"); AppDelegate.applyDockPolicy() } }
+    /// 界面全屏模式：是 = 改版前的样式（五指时整块屏幕分成几个竖条档位区）；否 = 现在的卡片样式（默认）
+    @Published var fullScreenOverlay: Bool { didSet { d.set(fullScreenOverlay, forKey: "fullScreenOverlay") } }
+    /// 邮件结尾的署名；空着就用这台 Mac 的用户全名
+    @Published var mailSignature: String { didSet { d.set(mailSignature, forKey: "mailSignature") } }
     @Published var provider: Provider { didSet { d.set(provider.rawValue, forKey: "provider") } }
     @Published var orModel: String { didSet { d.set(orModel, forKey: "orModel") } }
     @Published var hasORKey: Bool = false
@@ -241,6 +258,8 @@ final class Store: ObservableObject {
         hotkey = Hotkey(rawValue: d.string(forKey: "hotkey") ?? "") ?? .rightCommand
         tone = Tone(rawValue: d.string(forKey: "tone") ?? "") ?? .auto
         showInDock = d.object(forKey: "showInDock") as? Bool ?? true
+        fullScreenOverlay = d.bool(forKey: "fullScreenOverlay")
+        mailSignature = d.string(forKey: "mailSignature") ?? ""
         uiLanguage = d.string(forKey: "uiLanguage") ?? "system"
         manualWords = d.string(forKey: "manualWords") ?? ""
                 // 旧版的 deepseek / openrouter 选项并进「其他服务商」

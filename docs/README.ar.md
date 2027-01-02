@@ -10,7 +10,7 @@
 
 **تنزيل** (أحدث إصدار):
 
-- 🍎 **Mac (0.4.2):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
 - 🪟 **Windows (0.1.0، إصدار أقدم):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
 **متطلبات النظام**
@@ -22,9 +22,9 @@
 
 1. **نزّل** المثبّت المناسب لنظامك باستخدام الروابط أعلاه.
 2. **ثبّته وافتحه لأول مرة.** على Mac: افتح ملف `.dmg` واسحب EVERYAI إلى *Applications*. إذا أظهر macOS أنه لا يمكنه التحقق من المطوّر، فاضغط مع الاستمرار على Control (أو انقر بزر الفأرة الأيمن) على EVERYAI في Applications واختر **Open**، أو انتقل إلى *System Settings › Privacy & Security* وانقر على **Open Anyway**. عند فتحه لأول مرة، اقرأ المستندات القانونية ووافق عليها، ثم امنح أذونات *Accessibility* و*Microphone* و*Speech Recognition*. على Windows: فك ضغط الملف وشغّل `EVERYAI.exe`. إذا ظهر SmartScreen، فانقر على **More info → Run anyway**.
-3. **سجّل الدخول وابدأ الاستخدام.** افتح إعدادات EVERYAI › AI Service وانقر على **Sign in with CreaDuck** (حساب واحد لجميع النماذج، دون نسخ أي مفاتيح). يمكنك أيضًا اختيار *Other providers* ولصق مفتاح API الخاص بك. ثم ضع خمسة أصابع على لوحة التتبع وحرّكها لاختيار الوضع، واضغط مع الاستمرار للتحدث، ثم ارفع إصبعك: تُكتب النتيجة في الحقل النصي.
+3. **سجّل الدخول وابدأ الاستخدام.** افتح إعدادات EVERYAI وانقر في الأعلى على **تسجيل الدخول إلى CreaDuck بنقرة واحدة** (حساب واحد لجميع النماذج، دون نسخ أي مفاتيح). يمكنك أيضًا اختيار *Other providers* ولصق مفتاح API الخاص بك. ثم ضع خمسة أصابع على لوحة التتبع وحرّكها لاختيار الوضع، واضغط مع الاستمرار للتحدث، ثم ارفع إصبعك: تُكتب النتيجة في الحقل النصي.
 
-**شاهد واقرأ المزيد:** فيديو العرض التوضيحي: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — دليل التثبيت (PDF): [English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
+**شاهد واقرأ المزيد:** فيديو العرض التوضيحي: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) (0.1.0) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — دليل التثبيت (PDF): [English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
@@ -34,6 +34,8 @@
 - **اضغط مع الاستمرار للتحدث، وارفع إصبعك للكتابة** في الحقل النصي الحالي.
 - **النص المحدد:** انقر مرة واحدة لمعالجته فورًا، أو انطق تعليمات لتغييره (مثل «اجعله باليابانية»).
 - **اقتراح تلقائي حسب النافذة:** في تطبيقات المحادثة يترجم إلى لغة الطرف الآخر؛ وفي محادثات الذكاء الاصطناعي يحسّن طلبك؛ وفي شريط العنوان يكتب عنوان URL؛ وفي البريد الإلكتروني يرتّب التنسيق.
+- **تنسيق البريد الإلكتروني (Mac):** في نافذة البريد، تُخرج أوضاع «اختيار ذكي» و«صقل» والترجمة و«حر» وأوضاعك الخاصة رسالة كاملة: تحية وفقرات وعبارة ختام وتوقيع. اضبط التوقيع من الإعدادات › مواضع القرص الدوار › كتابة بريد إلكتروني.
+- **وضع واجهة ملء الشاشة (Mac):** نمط اختياري يقسم الشاشة كلها إلى أشرطة عمودية. متوقف افتراضيًا، ويمكن تشغيله من الإعدادات أسفل «قاموسي».
 - **نبرة الترجمة تتبع السياق** تلقائيًا.
 - **سجل الإصدارات:** تنقّل ذهابًا وإيابًا بين إصدارات الذكاء الاصطناعي باستخدام Right ⌘ / Right Ctrl + ↑ ↓.
 - **إملاء خالص:** اضغط مع الاستمرار على Right ⌘ (Mac) / Right Ctrl (Windows) لكتابة ما تقوله بالضبط، دون تدخل الذكاء الاصطناعي.
@@ -55,7 +57,7 @@
 
 ## خدمة الذكاء الاصطناعي
 
-- **Mac 0.4.2:** سجّل الدخول بحساب CreaDuck من Settings › AI Service. ثلاث فئات: *Basic* (تعرّف على الكلام على الجهاز + نموذج نصي)، و*Pro* (تعرّف على الكلام عبر السحابة + نموذج نصي)، و*Ultra* (نموذج صوتي يستمع مباشرةً). أو اختر *Other providers* (DeepSeek، OpenRouter، Zhipu، خادم محلي، …) والصق مفتاحك الخاص.
+- **Mac 0.4.4:** سجّل الدخول بحساب CreaDuck من أعلى الإعدادات. ثلاث فئات: *Basic* (تعرّف على الكلام على الجهاز + نموذج نصي)، و*Pro* (تعرّف على الكلام عبر السحابة + نموذج نصي)، و*Ultra* (نموذج صوتي يستمع مباشرةً). أو اختر *Other providers* (DeepSeek، OpenRouter، Zhipu، خادم محلي، …) والصق مفتاحك الخاص. اختر الفئة ونموذج كل خطوة من الإعدادات › *خطة تقنية الذكاء الاصطناعي واختيار النماذج*. ولتغيير الحساب انقر على *تسجيل الدخول بحساب آخر*.
 - **Windows 0.1.0:** أحضر مفاتيحك الخاصة: DeepSeek (مطلوب)، SiliconFlow (موصى به، لتعرّف الكلام)، OpenRouter (اختياري).
 
 لا يتضمن هذا المستودع أي مفتاح.

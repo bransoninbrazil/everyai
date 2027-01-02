@@ -10,7 +10,7 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack(path: $m.path) {
-            HomePage(s: s, perms: m.perms, vocabCount: v.importedCount + v.manualWords.count, connected: cd.email)
+            HomePage(s: s, perms: m.perms, vocabCount: v.importedCount + v.manualWords.count, ai: { aiSection })
                 .navigationDestination(for: SettingsPage.self) { page in
                     Form { pageContent(page) }
                         .formStyle(.grouped)
@@ -26,10 +26,10 @@ struct SettingsView: View {
 
     @ViewBuilder private func pageContent(_ p: SettingsPage) -> some View {
         switch p {
-        case .modes: modesSection; toneSection
+        case .modes: modesSection; toneSection; mailSection
+        case .ai: techSection
         case .trigger: triggerSection
         case .vocab: vocabSection
-        case .ai: aiSection
         case .perms: permSection
         case .lang: langSection; displaySection
         case .help: usageSection
@@ -69,17 +69,48 @@ struct SettingsView: View {
                               refresh: { Task { await cd.refresh() } }, disconnect: { cd.disconnect() },
                               hub: cd.hub, openHub: { CreaDuckHub.openCreaDuckAPI(login: $0) },
                               subscription: cd.subscription) {
-                DisclosureGroup(s.hasRelayKey ? T("高级") : T("已有密钥？手动填写")) {
-                    keyRow(T("中转站 Key"), has: s.hasRelayKey, current: s.relayKey, editing: $m.editRelay, input: $m.relayKeyInput,
-                           placeholder: T("粘贴中转站的 Key（sk-creaduck…）")) { k in cd.useKey(k) }
-                    TextField(T("中转站接口地址"), text: $s.relayBase)
+                // 已登录时：用另一个账号登录。装了 CREADUCK-API 就到它那里换（所有软件跟着换），没装就退出后重新登录
+                if s.hasRelayKey && !cd.email.isEmpty {
+                    HStack {
+                        Button(T("用另一个账号登录")) {
+                            if cd.hub != nil { CreaDuckHub.openCreaDuckAPI(login: true) } else { cd.disconnect(); cd.connect() }
+                        }
+                        Spacer()
+                        if cd.hub != nil {
+                            Text(T("在 CREADUCK-API 里换，其他软件也会一起换")).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
                 }
             }
 
-            // ② 选版本，出这一版的模型搭配
+            // ②③ 版本和每一步的模型整块可以收起来；展开后像以前一样全部直接摊开，不再一层层折叠
+            // ②③ 首页只放一行，和「旋钮档位」一个样子；点进去是完整的版本和每一步模型选择
+            Section {
+                Button { m.path.append(SettingsPage.ai) } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: SettingsPage.ai.icon).font(.system(size: 15, weight: .medium))
+                            .foregroundStyle(Theme.slot(0))
+                            .frame(width: 34, height: 34)
+                            .background(RoundedRectangle(cornerRadius: 10).fill(Theme.slotSoft(0)))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(SettingsPage.ai.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
+                            Text(T("选版本，再选每一步用哪个模型")).font(.system(size: 12)).foregroundStyle(Theme.muted).lineLimit(1)
+                        }
+                        Spacer()
+                        Text(s.tierDefault.label).font(.system(size: 13)).foregroundStyle(Theme.muted)
+                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.muted)
+                    }
+                    .padding(.vertical, 3)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+    }
+
+    /// 「AI 技术方案与模型选择」页：选版本，下面每一步的各家模型和推荐直接摊开（CDK 原样组件）
+    @ViewBuilder var techSection: some View {
             CDKPlanSection(plans: Tier.allCases.map(\.plan), plan: Binding(get: { s.tierDefault.rawValue }, set: { s.tierDefault = Tier(rawValue: $0) ?? .basic }),
                            note: s.tierDefault.blurb + " " + T("每个档位也可以单独选版本（在「旋钮档位」里）。"), t: { T($0) })
-            // ③ 每一步直接展开：推荐和全部模型在同一块里
             ForEach(Array(s.tierDefault.steps.enumerated()), id: \.offset) { i, step in
                 StepCard(index: i, tier: s.tierDefault, step: step)
             }
@@ -92,7 +123,6 @@ struct SettingsView: View {
             Spacer()
             Text(s.summary(tier, step)).foregroundStyle(s.ready(tier, step) ? Color.secondary : Color.orange).lineLimit(1).truncationMode(.middle)
         }
-        .id(cd.available ?? 0)
     }
 
     @ViewBuilder var modesSection: some View {
@@ -217,6 +247,14 @@ struct SettingsView: View {
                     Toggle(T("在 Dock 和「强制退出」列表里显示 EVERYAI"), isOn: $s.showInDock)
                     Text(T("关掉后只在菜单栏显示对话气泡图标。")).font(.caption).foregroundStyle(.secondary)
                 }
+            }
+    }
+
+    @ViewBuilder var mailSection: some View {
+            Section(T("写邮件")) {
+                TextField(T("邮件署名"), text: $s.mailSignature, prompt: Text(NSFullUserName().isEmpty ? T("你的名字") : NSFullUserName()))
+                Text(T("在邮件里用润色、翻译或智能推荐时，结果会排成邮件格式：称呼、分段、祝语，最后一行是这个署名。空着就用这台 Mac 的用户名。"))
+                    .font(.caption).foregroundStyle(.secondary)
             }
     }
 
@@ -377,31 +415,6 @@ struct SettingsView: View {
         }
     }
 
-    /// Key 一行：已填好时显示打码的 Key 和「修改 / 清除」；修改时是一个明显的输入框
-    private func keyRow(_ title: String, has: Bool, current: String?, editing: Binding<Bool>, input: Binding<String>,
-                        placeholder: String, save: @escaping (String) -> Void) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.callout.weight(.medium))
-            if has && !editing.wrappedValue {
-                HStack {
-                    Image(systemName: "checkmark.seal.fill").foregroundStyle(.green)
-                    Text(Self.mask(current)).font(.system(.body, design: .monospaced)).foregroundStyle(.secondary)
-                    Spacer()
-                    Button(T("修改")) { input.wrappedValue = ""; editing.wrappedValue = true }
-                    Button(T("清除"), role: .destructive) { save("") }
-                }
-            } else {
-                HStack {
-                    SecureField(placeholder, text: input)
-                        .textFieldStyle(.roundedBorder)
-                    Button(T("保存")) { save(input.wrappedValue); input.wrappedValue = ""; editing.wrappedValue = false }
-                        .keyboardShortcut(.defaultAction)
-                        .disabled(input.wrappedValue.trimmingCharacters(in: .whitespaces).isEmpty)
-                    if has { Button(T("取消")) { input.wrappedValue = ""; editing.wrappedValue = false } }
-                }
-            }
-        }
-    }
 
     static func mask(_ k: String?) -> String {
         guard let k, k.count > 8 else { return "••••••••" }
@@ -438,10 +451,7 @@ final class SettingsModel: ObservableObject {
     @Published var orKeyInput = ""
     @Published var editDS = false
     @Published var editOR = false
-    @Published var editRelay = false
-    @Published var relayKeyInput = ""
     @Published var relayNote = ""
-    @Published var manualRelay = false
     @Published var testResult = ""
     @Published var testing = false
     @Published var perms = Perms.now()

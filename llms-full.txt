@@ -3,7 +3,7 @@
 > EVERYAI 是一款开源的 Mac 软件，让你在任意输入框里和 AI 说话，结果直接写进输入框。需要 Apple 芯片和 macOS 14 或更新版本。
 > English: EVERYAI is an open-source Mac app that lets you talk to AI in any text field and writes the result straight into it. It requires Apple silicon and macOS 14 or later.
 
-本文件把 README、使用教程、常见问题和更新记录合在一起，方便 AI 一次读完。对应 0.4.2 版，更新于 2026-12-27。
+本文件把 README、使用教程、常见问题和更新记录合在一起，方便 AI 一次读完。对应 0.4.4 版，更新于 2027-01-02。
 
 ---
 
@@ -22,7 +22,7 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 
 **Download** (latest release):
 
-- 🍎 **Mac (0.4.2):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg), 1,763,862 bytes, SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
 - 🪟 **Windows (0.1.0, older version):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
 **System requirements**
@@ -34,9 +34,9 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 
 1. **Download** the installer for your system using the links above.
 2. **Install and open it the first time.** Mac: open the `.dmg` and drag EVERYAI into *Applications*. If macOS says it can't verify the developer, Control-click (right-click) EVERYAI in Applications and choose **Open**, or go to *System Settings › Privacy & Security* and click **Open Anyway**. The first time it opens, read and accept the legal documents, then grant the *Accessibility*, *Microphone* and *Speech Recognition* permissions. Windows: unzip and run `EVERYAI.exe`. If SmartScreen appears, click **More info → Run anyway**.
-3. **Sign in and use it.** Open EVERYAI Settings › AI Service and click **Sign in with CreaDuck** (one account for all models, no keys to copy). You can also choose *Other providers* and paste your own API key. Then put five fingers on the trackpad and rotate to pick a mode, press and hold to talk, and release: the result is written into the text field.
+3. **Sign in and use it.** Open EVERYAI Settings and click **One-click sign-in to CreaDuck** at the top (one account for all models, no keys to copy). You can also choose *Other providers* and paste your own API key. Then put five fingers on the trackpad and rotate to pick a mode, press and hold to talk, and release: the result is written into the text field.
 
-**Watch and read more:** Demo video: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — Install guide for 0.1.0 and Windows (PDF): [English](https://github.com/bransoninbrazil/everyai/blob/main/docs/install/install-guide-en.pdf) · [简体中文](https://github.com/bransoninbrazil/everyai/blob/main/docs/install/install-guide-zh-Hans.pdf) · [Português](https://github.com/bransoninbrazil/everyai/blob/main/docs/install/guia-de-instalacao-pt.pdf)
+**Watch and read more:** Demo video: [English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) (0.1.0) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — Install guide for 0.1.0 and Windows (PDF): [English](https://github.com/bransoninbrazil/everyai/blob/main/docs/install/install-guide-en.pdf) · [简体中文](https://github.com/bransoninbrazil/everyai/blob/main/docs/install/install-guide-zh-Hans.pdf) · [Português](https://github.com/bransoninbrazil/everyai/blob/main/docs/install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
@@ -46,6 +46,8 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 - **Press and hold to talk, release to write back** into the current text field.
 - **Selected text:** click once to process it instantly, or speak an instruction to change it (e.g. “make it Japanese”).
 - **Auto-recommend by window:** in chat apps it translates into the other person's language; in AI chat it optimizes your prompt; in an address bar it types the URL; in email it tidies the format.
+- **Email format (Mac):** in an email window, Smart pick, Polish, translation, Free, and your own modes return a finished email: greeting, paragraphs, closing line, and signature. Set the signature in Settings › Knob positions › Write Email.
+- **Full-screen interface mode (Mac):** an optional dial that splits the whole screen into vertical strips. Off by default; turn it on in Settings, below My vocabulary.
 - **Translation tone follows the scenario** automatically.
 - **Version history:** go back and forth between AI versions with Right ⌘ / Right Ctrl + ↑ ↓.
 - **Pure dictation:** hold Right ⌘ (Mac) / Right Ctrl (Windows) to type exactly what you say, no AI involved.
@@ -64,7 +66,7 @@ EVERYAI lets you talk to AI from any text field on your Mac or Windows PC. Rotat
 
 ### Demo video
 
-Demo videos can be downloaded from this repository's **Releases** page: English version (`EVERYAI-demo-en.mp4`) and Chinese version (`EVERYAI-demo-zh.mp4`).
+Demo videos can be downloaded from this repository's **Releases** page: the Chinese video for 0.4.4 (`EVERYAI-demo-zh.mp4` in v0.4.4) and the older English video for 0.1.0 (`EVERYAI-demo-en.mp4` in v0.1.0).
 
 ### Download
 
@@ -78,7 +80,7 @@ Download the latest installer from this repository's **Releases** page: a `.dmg`
 
 ### AI service
 
-- **Mac 0.4.2:** sign in with a CreaDuck account in Settings › AI Service. Three tiers: *Basic* (on-device speech recognition + text model), *Pro* (cloud speech recognition + text model) and *Ultra* (a voice model that listens directly). Or pick *Other providers* (DeepSeek, OpenRouter, Zhipu, a local server, …) and paste your own key.
+- **Mac 0.4.4:** sign in with a CreaDuck account at the top of Settings. Three tiers: *Basic* (on-device speech recognition + text model), *Pro* (cloud speech recognition + text model) and *Ultra* (a voice model that listens directly). Or pick *Other providers* (DeepSeek, OpenRouter, Zhipu, a local server, …) and paste your own key. Choose the tier and the model for each step in Settings › *AI Technology Plan and Model Selection*. To change accounts, click *Sign in with another account*.
 - **Windows 0.1.0:** bring your own keys: DeepSeek (required), SiliconFlow (recommended, speech recognition), OpenRouter (optional).
 
 No key is included in this repository.
@@ -111,7 +113,7 @@ Versions released earlier (v0.1.0, including the Windows version) remain availab
 
 [English](https://github.com/bransoninbrazil/everyai/blob/main/docs/TUTORIAL.md) | [简体中文](https://github.com/bransoninbrazil/everyai/blob/main/docs/TUTORIAL.zh-Hans.md)
 
-For EVERYAI 0.4.2 on Mac: Apple silicon, macOS 14 or later, with a trackpad. The Windows version is still 0.1.0 and works differently; see its [installation guide](https://github.com/bransoninbrazil/everyai/blob/main/docs/install/install-guide-en.pdf).
+For EVERYAI 0.4.4 on Mac: Apple silicon, macOS 14 or later, with a trackpad. The Windows version is still 0.1.0 and works differently; see its [installation guide](https://github.com/bransoninbrazil/everyai/blob/main/docs/install/install-guide-en.pdf).
 
 ### 1. Install
 
@@ -129,14 +131,16 @@ For EVERYAI 0.4.2 on Mac: Apple silicon, macOS 14 or later, with a trackpad. The
 
 Click **Allow** when macOS asks. For Accessibility, turn on EVERYAI in **System Settings > Privacy & Security > Accessibility**. You can check all three in EVERYAI under **Settings > System permissions**.
 
+If you update from 0.4.2 or earlier, grant all three again. Since 0.4.3 EVERYAI has a new app identifier, so macOS treats it as a new app. Your settings move over by themselves. If you update from 0.4.3, remove EVERYAI from the Accessibility list and add it again.
+
 If five-finger gestures clash with macOS gestures, turn off the four- and five-finger ones in **System Settings > Trackpad > More Gestures**.
 
 ### 3. Connect an AI service
 
-Open **Settings > AI Service** and pick one:
+Open EVERYAI **Settings**. The first section, **CreaDuck account and AI models**, is where you connect. Pick one:
 
-- **CreaDuck (simplest):** click **One-click sign-in to CreaDuck** and approve it in your browser. AI use is charged to your CreaDuck credits. If CREADUCK-API is installed, sign in there and EVERYAI follows.
-- **Other providers:** enter your own API key. DeepSeek, OpenAI, Claude, Gemini, OpenRouter, Kimi, Qwen, and others are built in. Ollama and LM Studio on your own Mac work without a key, and you can add any OpenAI- or Anthropic-compatible address.
+- **CreaDuck (simplest):** click **One-click sign-in to CreaDuck** and approve it in your browser. AI use is charged to your CreaDuck credits. If CREADUCK-API is installed, sign in there and EVERYAI follows. To change accounts later, click **Sign in with another account** on the account card. If CREADUCK-API is installed, this opens it, and your other apps change account too.
+- **Other providers:** open **AI Technology Plan and Model Selection** below the account card. Under a model step, switch from CreaDuck to **Other providers** and enter your own API key. DeepSeek, OpenAI, Claude, Gemini, OpenRouter, Kimi, Qwen, and others are built in. Ollama and LM Studio on your own Mac work without a key, and you can add any OpenAI- or Anthropic-compatible address.
 
 ### 4. Say your first sentence
 
@@ -151,13 +155,19 @@ If you don't like the result, do it again. In most apps EVERYAI replaces its las
 
 | Mode | What it does |
 |---|---|
-| Smart pick | Chooses for you. In a chat it translates into the other person's language, or polishes if you share a language. In an AI chat it improves your prompt, in an address bar it enters the URL, and in email it formats a message |
+| Smart pick | Chooses for you. In a chat it translates into the other person's language, or polishes if you share a language. In an AI chat it improves your prompt, in an address bar it enters the URL, and in email it formats a message (see below) |
 | English ↔ Spanish | Translates in both directions |
 | To Chinese | Translates into Chinese |
 | Polish | Turns loose thoughts into a clear message |
 | Free | Treats what you say as an instruction to AI and inserts the answer |
 
 The two translation modes depend on your interface language.
+
+#### In email
+
+When you write in an email window, Smart pick, Polish, the translation modes, Free, and the modes you add all return a finished email: a greeting, the text in paragraphs, a closing line, and your signature. EVERYAI is told to use only what you said and add no new facts. Translation modes translate the greeting and closing too.
+
+Set the signature in **Settings > Knob positions > Write Email**. If you leave it empty, EVERYAI uses the full name of your Mac user account. Read the email before you send it.
 
 ### 6. Change text you already have
 
@@ -183,13 +193,14 @@ You can switch dictation to Right ⌥ or turn it off in **Settings > Trigger & s
 | Pro | Cloud speech recognition, then a text model | More accurate, billed by duration |
 | Ultra | A voice model listens to the recording directly | Best quality, most expensive |
 
-Set the default in **Settings > AI Service**. Each mode can also use its own tier in **Settings > Knob positions**. If a tier isn't available, EVERYAI uses the next lower one.
+Open **AI Technology Plan and Model Selection**, the row below your account in **Settings**. Choose the default tier there, and the model for each step. Each mode can also use its own tier in **Settings > Knob positions**. If a tier isn't available, EVERYAI uses the next lower one.
 
 ### 9. Make it yours
 
 - **Modes:** in **Settings > Knob positions**, drag to reorder, switch modes on or off, or click **Add function** to write your own. The dial holds up to 5.
 - **Translation tone:** automatic, more formal, neutral, or friendlier.
 - **Names and special terms:** add them in **Settings > My vocabulary**, one per line, so they are recognized correctly.
+- **Full-screen interface mode:** in **Settings**, below **My vocabulary**. When it is on, rotating splits the whole screen into vertical strips, one per mode. It is off by default.
 - **Dial sensitivity and spoken language:** in **Settings > Trigger & speech**.
 - **Recent results:** click the EVERYAI icon in the menu bar, then click a result to copy it.
 
@@ -203,7 +214,7 @@ Problems or questions? See the [FAQ](https://github.com/bransoninbrazil/everyai/
 
 [English](https://github.com/bransoninbrazil/everyai/blob/main/docs/TUTORIAL.md) | [简体中文](https://github.com/bransoninbrazil/everyai/blob/main/docs/TUTORIAL.zh-Hans.md)
 
-适用版本：Mac 版 0.4.2。需要 Apple 芯片、macOS 14 或更新版本，以及触控板。Windows 版仍是 0.1.0，用法不同，请看它的[安装指南](https://github.com/bransoninbrazil/everyai/blob/main/docs/install/install-guide-zh-Hans.pdf)。
+适用版本：Mac 版 0.4.4。需要 Apple 芯片、macOS 14 或更新版本，以及触控板。Windows 版仍是 0.1.0，用法不同，请看它的[安装指南](https://github.com/bransoninbrazil/everyai/blob/main/docs/install/install-guide-zh-Hans.pdf)。
 
 ### 一、安装
 
@@ -221,14 +232,16 @@ Problems or questions? See the [FAQ](https://github.com/bransoninbrazil/everyai/
 
 系统弹窗时点“允许”。辅助功能要到“系统设置 > 隐私与安全性 > 辅助功能”里打开 EVERYAI。三项是否都给了，可以在 EVERYAI 的“设置 > 系统权限”里看。
 
+从 0.4.2 或更早的版本更新时，这三项要重新给一次。从 0.4.3 起 EVERYAI 换了软件标识，macOS 会把它当成新软件。原来的设置会自动搬过来。从 0.4.3 更新时，在辅助功能列表里删掉 EVERYAI，再重新加一次。
+
 五指手势和系统手势冲突时，到“系统设置 > 触控板 > 更多手势”里关掉四指和五指的手势。
 
 ### 三、连接 AI
 
-打开“设置 > AI 服务”，选一种：
+打开 EVERYAI 的“设置”，最上面的“CreaDuck 账号与 AI 模型”就是连接 AI 的地方。选一种：
 
-- **CreaDuck（最简单）**：点“一键登录 CreaDuck”，在浏览器里确认。AI 用量从 CreaDuck 积分里扣。装了 CREADUCK-API 的话，在那里登录，这里会自动同步。
-- **其他服务商**：填你自己的 API 密钥。内置 DeepSeek、OpenAI、Claude、Gemini、OpenRouter、Kimi、通义千问等。本机的 Ollama 和 LM Studio 不用密钥，也可以填任何兼容 OpenAI 或 Anthropic 格式的地址。
+- **CreaDuck（最简单）**：点“一键登录 CreaDuck”，在浏览器里确认。AI 用量从 CreaDuck 积分里扣。装了 CREADUCK-API 的话，在那里登录，这里会自动同步。以后想换账号，点账号卡片上的“用另一个账号登录”。装了 CREADUCK-API 时，会打开它来换，其他软件也会一起换。
+- **其他服务商**：点账号卡片下面的“AI 技术方案与模型选择”，在模型那一步从 CreaDuck 切换到“其他服务商”，填你自己的 API 密钥。内置 DeepSeek、OpenAI、Claude、Gemini、OpenRouter、Kimi、通义千问等。本机的 Ollama 和 LM Studio 不用密钥，也可以填任何兼容 OpenAI 或 Anthropic 格式的地址。
 
 ### 四、说第一句话
 
@@ -243,13 +256,19 @@ Problems or questions? See the [FAQ](https://github.com/bransoninbrazil/everyai/
 
 | 档位 | 做什么 |
 |---|---|
-| 智能推荐 | 自动判断。聊天时译成对方的语言，对方和你说同一种语言就润色；和 AI 对话时优化提示词；在地址栏输入网址；写邮件时整理格式 |
+| 智能推荐 | 自动判断。聊天时译成对方的语言，对方和你说同一种语言就润色；和 AI 对话时优化提示词；在地址栏输入网址；写邮件时排成邮件格式（见下面） |
 | 中英互译 | 中文译成英文，英文和其他语言译成中文 |
 | 译成日语 | 译成日语 |
 | 润色 | 把零散的话整理成一段清楚得体的话 |
 | 自由 | 把你说的话当作给 AI 的指令，插入 AI 的回答 |
 
 两个翻译档会随界面语言变化。从旧版升级的中文用户，第二个翻译档可能仍是“译成葡语”。
+
+#### 写邮件时
+
+在邮件窗口里，用智能推荐、润色、翻译、自由或自己加的档位，结果都会排成一封完整的邮件：称呼、按意思分好的段落、祝语，最后一行是署名。EVERYAI 会要求 AI 只用你说的内容，不添新的事实。用翻译档时，称呼和祝语也会一起翻译。
+
+署名在“设置 > 旋钮档位 > 写邮件”里填。空着就用这台 Mac 的用户全名。发出前请自己看一遍。
 
 ### 六、修改已有的文字
 
@@ -275,13 +294,14 @@ Problems or questions? See the [FAQ](https://github.com/bransoninbrazil/everyai/
 | Pro | 云端语音识别，再交给文本模型 | 更准，按时长计费 |
 | Ultra | 语音大模型直接听录音 | 效果最好，最贵 |
 
-在“设置 > AI 服务”里选默认版本，也可以在“设置 > 旋钮档位”里给每个档位单独选。某个版本用不了时，会自动降一级。
+点“设置”首页账号下面的“AI 技术方案与模型选择”，选默认版本和每一步用的模型。也可以在“设置 > 旋钮档位”里给每个档位单独选。某个版本用不了时，会自动降一级。
 
 ### 九、按自己的习惯调整
 
 - **档位**：在“设置 > 旋钮档位”里拖动排序、打开或关闭，或点“添加功能”写一个自己的。旋钮上最多 5 个。
 - **翻译语气**：自动、更商务、正常、更友善。
 - **人名和专有词**：在“设置 > 我的词库”里一行写一个，识别会更准。也可以读取本机的搜狗词库。
+- **界面全屏模式**：在“设置”首页“我的词库”下面。打开后，转动选档时整块屏幕分成几个竖条，一条一个档位。默认是“否”。
 - **转动角度和说话的语言**：在“设置 > 触发与语音”里改。
 - **最近结果**：点菜单栏上的 EVERYAI 图标，点一条就能复制。
 
@@ -293,7 +313,7 @@ Problems or questions? See the [FAQ](https://github.com/bransoninbrazil/everyai/
 
 ## EVERYAI FAQ / 常见问题
 
-Applies to Mac version 0.4.2. 适用版本：Mac 版 0.4.2。
+Applies to Mac version 0.4.4. 适用版本：Mac 版 0.4.4。
 
 [English](#english) | [中文](#中文)
 
@@ -305,7 +325,7 @@ EVERYAI is an open-source Mac app that lets you talk to AI in any text field. Ro
 
 #### Which computers does EVERYAI support?
 
-EVERYAI 0.4.2 needs a Mac with Apple silicon, macOS 14 or later, and a trackpad. The Windows version stays at 0.1.0 and needs 64-bit Windows 10 or 11 with a Precision Touchpad.
+EVERYAI 0.4.4 needs a Mac with Apple silicon, macOS 14 or later, and a trackpad. The Windows version stays at 0.1.0 and needs 64-bit Windows 10 or 11 with a Precision Touchpad.
 
 #### How much does EVERYAI cost?
 
@@ -313,7 +333,7 @@ The installer is a free download from GitHub. AI use is billed by the service yo
 
 #### Do I need an API key?
 
-No. You can sign in with a CreaDuck account instead. If you prefer another provider, enter your own key in **Settings > AI Service**.
+No. You can sign in with a CreaDuck account instead. If you prefer another provider, open **Settings > AI Technology Plan and Model Selection**, switch a model step to **Other providers**, and enter your own key. From 0.4.3, CreaDuck works by sign-in only: there is no field for pasting a CreaDuck key.
 
 #### What does EVERYAI send to the cloud?
 
@@ -336,9 +356,21 @@ API keys and imported vocabulary are in `~/Library/Application Support/EVERYAI/`
 
 It reads the trackpad through MultitouchSupport, a private Apple framework, which the App Store does not allow. A macOS update may break the gestures.
 
+#### Does EVERYAI format emails?
+
+Yes, from version 0.4.4. In an email window, Smart pick, Polish, the translation modes, Free, and your own modes return a greeting, paragraphs, a closing line, and a signature. Set the signature in **Settings > Knob positions > Write Email**. If it is empty, EVERYAI uses the full name of your Mac user account.
+
+#### How do I switch to another CreaDuck account?
+
+Open **Settings** and click **Sign in with another account** on the account card. If CREADUCK-API is installed, EVERYAI opens it, and your other CreaDuck apps change account too. Otherwise EVERYAI signs out and starts a new sign-in.
+
+#### How do I turn on the full-screen dial?
+
+Open **Settings** and turn on **Full-screen interface mode**, below **My vocabulary**. Rotating then splits the whole screen into vertical strips, one per mode. It is off by default.
+
 #### How do I update EVERYAI?
 
-Download the new .dmg from [Releases](https://github.com/bransoninbrazil/everyai/releases/latest), quit EVERYAI, and replace it in Applications. Your settings and keys are kept. If the gestures stop working after an update, remove EVERYAI from the Accessibility list and add it again. **Check for Updates…** in the menu opens the store in CREADUCK-API if you have it installed.
+Download the new .dmg from [Releases](https://github.com/bransoninbrazil/everyai/releases/latest), quit EVERYAI, and replace it in Applications. Your settings and keys are kept. When you update from 0.4.2 or earlier, grant Accessibility, Microphone, and Speech Recognition again, because the app identifier changed in 0.4.3. If the gestures stop working after an update, remove EVERYAI from the Accessibility list and add it again. **Check for Updates…** in the menu opens the store in CREADUCK-API if you have it installed.
 
 #### How do I uninstall EVERYAI?
 
@@ -356,7 +388,7 @@ EVERYAI 是一款开源的 Mac 软件，让你在任意输入框里和 AI 说话
 
 #### 哪些电脑能用 EVERYAI？
 
-EVERYAI 0.4.2 需要 Apple 芯片的 Mac、macOS 14 或更新版本，以及触控板。Windows 版仍是 0.1.0，需要 64 位的 Windows 10 或 11 和精确式触摸板。
+EVERYAI 0.4.4 需要 Apple 芯片的 Mac、macOS 14 或更新版本，以及触控板。Windows 版仍是 0.1.0，需要 64 位的 Windows 10 或 11 和精确式触摸板。
 
 #### EVERYAI 怎么收费？
 
@@ -364,7 +396,7 @@ EVERYAI 0.4.2 需要 Apple 芯片的 Mac、macOS 14 或更新版本，以及触�
 
 #### 一定要有 API 密钥吗？
 
-不用，登录 CreaDuck 账号就能用。想用其他服务商，在“设置 > AI 服务”里填自己的密钥。
+不用，登录 CreaDuck 账号就能用。想用其他服务商，打开“设置 > AI 技术方案与模型选择”，在模型那一步切换到“其他服务商”，填自己的密钥。从 0.4.3 起，CreaDuck 只用登录，不再有粘贴 CreaDuck 密钥的地方。
 
 #### EVERYAI 会把哪些内容发到网上？
 
@@ -387,9 +419,21 @@ API 密钥和导入的词库在 `~/Library/Application Support/EVERYAI/`。`~/Li
 
 它用苹果的私有框架 MultitouchSupport 读取触控板，App Store 不允许这样做。macOS 更新后，手势也可能失效。
 
+#### EVERYAI 能排邮件格式吗？
+
+能，从 0.4.4 起。在邮件窗口里用智能推荐、润色、翻译、自由或自己加的档位，结果会有称呼、分段、祝语和署名。署名在“设置 > 旋钮档位 > 写邮件”里填，空着就用这台 Mac 的用户全名。
+
+#### 怎么换成另一个 CreaDuck 账号？
+
+打开“设置”，点账号卡片上的“用另一个账号登录”。装了 CREADUCK-API 时，EVERYAI 会打开它来换，其他 CreaDuck 软件也会一起换。没装时，EVERYAI 会先退出，再重新登录。
+
+#### 怎么打开全屏的旋钮？
+
+打开“设置”，在“我的词库”下面把“界面全屏模式”打开。之后转动选档时，整块屏幕会分成几个竖条，一条一个档位。默认是“否”。
+
 #### 怎么更新 EVERYAI？
 
-到 [Releases](https://github.com/bransoninbrazil/everyai/releases/latest) 下载新的安装包，退出 EVERYAI，在“应用程序”里替换它。设置和密钥会保留。更新后手势没反应的话，在辅助功能列表里删掉 EVERYAI 再加回来。装了 CREADUCK-API 时，菜单里的“检查更新…”会打开它的商城。
+到 [Releases](https://github.com/bransoninbrazil/everyai/releases/latest) 下载新的安装包，退出 EVERYAI，在“应用程序”里替换它。设置和密钥会保留。从 0.4.2 或更早的版本更新时，因为 0.4.3 换了软件标识，辅助功能、麦克风和语音识别要重新允许一次。更新后手势没反应的话，在辅助功能列表里删掉 EVERYAI 再加回来。装了 CREADUCK-API 时，菜单里的“检查更新…”会打开它的商城。
 
 #### 怎么卸载 EVERYAI？
 
@@ -406,6 +450,28 @@ API 密钥和导入的词库在 `~/Library/Application Support/EVERYAI/`。`~/Li
 ## Changelog / 更新记录
 
 Public releases of EVERYAI, newest first. 公开发布的版本，新版本在最上面。
+
+### 0.4.4 (2027-01-02, Mac)
+
+Includes the changes made in 0.4.3, which was not published on GitHub.
+
+- **Email format:** in an email window, Smart pick, Polish, translation, Free, and your own modes return a greeting, paragraphs, a closing line, and a signature. Set the signature in Settings > Knob positions > Write Email.
+- **Full-screen interface mode:** an optional dial that splits the whole screen into vertical strips. Off by default.
+- **Account on the first settings page:** your CreaDuck account and credits are there, with a button to sign in with another account.
+- **Tiers and models in one place:** the new AI Technology Plan and Model Selection page replaces AI Service.
+- **CreaDuck by sign-in only:** the field for pasting a CreaDuck key was removed. Keys for other providers work as before.
+- **New app identifier** (since 0.4.3): `com.creaduck.everyai` instead of `local.everyai`. Your settings move over on first launch, but macOS asks for Accessibility, Microphone, and Speech Recognition again.
+
+中文：
+
+包含 0.4.3 的改动，0.4.3 没有在 GitHub 上发布。
+
+- **邮件格式**：在邮件窗口里用智能推荐、润色、翻译、自由或自己加的档位，结果会有称呼、分段、祝语和署名。署名在“设置 > 旋钮档位 > 写邮件”里填。
+- **界面全屏模式**：可选的旋钮样式，整块屏幕分成几个竖条。默认是“否”。
+- **账号放到设置首页**：CreaDuck 账号和积分都在首页，可以点“用另一个账号登录”换账号。
+- **版本和模型放在一页**：新的“AI 技术方案与模型选择”代替了原来的“AI 服务”。
+- **CreaDuck 只用登录**：去掉了粘贴 CreaDuck 密钥的输入框，其他服务商的密钥照旧。
+- **新的软件标识**（0.4.3 起）：从 `local.everyai` 改为 `com.creaduck.everyai`。第一次打开时旧设置会自动搬过来，辅助功能、麦克风和语音识别要重新允许一次。
 
 ### 0.4.2 (2026-12-27, Mac)
 

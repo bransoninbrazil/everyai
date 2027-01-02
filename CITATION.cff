@@ -5,8 +5,8 @@ title: "EVERYAI"
 abstract: "EVERYAI is an open-source Mac app that lets you talk to AI in any text field and writes the result straight into it. It requires Apple silicon and macOS 14 or later."
 authors:
   - name: "gitmefive"
-version: "0.4.2"
-date-released: 2026-12-27
+version: "0.4.4"
+date-released: 2027-01-02
 license: AGPL-3.0
 repository-code: "https://github.com/bransoninbrazil/everyai"
 keywords:

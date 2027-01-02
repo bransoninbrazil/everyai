@@ -1,18 +1,18 @@
-// 设置首页（设计稿 1.0 画板 02）：顶部介绍卡 + 「输入偏好」「服务与系统」两组，点进二级页面
+// 设置首页：顶部介绍卡，接着是「CreaDuck 账号与 AI 模型」（CDK 统一组件，整套直接放在这里，不进二级页面），再是「输入偏好」「系统」两组，点进二级页面
 import SwiftUI
 import AppKit
 
 enum SettingsPage: String, Hashable, CaseIterable {
-    case modes, trigger, vocab, ai, perms, lang, help
+    case modes, trigger, vocab, perms, lang, help, ai
     var title: String {
         switch self {
         case .modes: return T("旋钮档位")
         case .trigger: return T("触发与语音")
         case .vocab: return T("我的词库")
-        case .ai: return T("AI 服务")
         case .perms: return T("系统权限")
         case .lang: return T("语言与显示")
         case .help: return T("怎么用")
+        case .ai: return T("AI 技术方案与模型选择")
         }
     }
     var icon: String {
@@ -20,10 +20,10 @@ enum SettingsPage: String, Hashable, CaseIterable {
         case .modes: return "dial.medium"
         case .trigger: return "mic"
         case .vocab: return "book"
-        case .ai: return "cloud"
         case .perms: return "checkmark.shield"
         case .lang: return "slider.horizontal.3"
         case .help: return "questionmark.circle"
+        case .ai: return "cpu"
         }
     }
     /// 图标底色（和档位角色同一套颜色）
@@ -38,50 +38,61 @@ enum SettingsPage: String, Hashable, CaseIterable {
     }
 }
 
-struct HomePage: View {
+struct HomePage<AI: View>: View {
     @ObservedObject var s: Store
     var perms: Perms
     var vocabCount: Int
-    var connected: String
+    @ViewBuilder var ai: () -> AI
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                // 标题
-                HStack(spacing: 12) {
-                    Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 40, height: 40)
-                    Text("EVERYAI").font(.system(size: 24, weight: .heavy)).foregroundStyle(Theme.ink)
-                    Spacer()
-                    NavigationLink(value: SettingsPage.help) {
-                        Image(systemName: "questionmark.circle").font(.system(size: 20)).foregroundStyle(Theme.muted)
-                    }.buttonStyle(.plain).accessibilityLabel(T("怎么用"))
+        Form {
+            // 放在分组标题的位置：那里没有系统的灰底
+            Section {} header: {
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack(spacing: 12) {
+                        Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 40, height: 40)
+                        Text("EVERYAI").font(.system(size: 24, weight: .heavy)).foregroundStyle(Theme.ink)
+                        Spacer()
+                        Button { go(.help) } label: {
+                            Image(systemName: "questionmark.circle").font(.system(size: 20)).foregroundStyle(Theme.muted)
+                        }.buttonStyle(.plain).accessibilityLabel(T("怎么用"))
+                    }
+                    hero
+                    title(T("CreaDuck 账号与 AI 模型"))
                 }
-
-                hero
-
-                Text(T("输入偏好")).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink).padding(.top, 4)
-                group([
-                    row(.modes, T("排顺序、加减功能、上架下架"), s.slotName(s.slot)),
-                    row(.trigger, T("听写快捷键、转动角度和识别语言"), s.hotkey == .off ? T("关闭") : (s.hotkey == .rightCommand ? T("右 ⌘") : T("右 ⌥"))),
-                    row(.vocab, T("专有名词与识别纠正"), T("{0} 个词", vocabCount)),
-                ])
-                group([
-                    row(.ai, nil, aiSummary),
-                    row(.perms, nil, (perms.ax && perms.mic && perms.speech) ? T("已就绪") : T("需处理"), warn: !(perms.ax && perms.mic && perms.speech)),
-                    row(.lang, nil, L10n.languages.first { $0.code == L10n.current }?.name ?? ""),
-                ])
-                // 广告位：设置页最下面。出厂关闭时是空的，不占位置
-                AdSlotView(id: "settings.banner", kind: .banner(.small))
+                .textCase(nil).padding(.horizontal, -10).padding(.bottom, 12)   // 抵掉分组标题自带的缩进，和下面的卡片对齐
             }
-            .padding(.horizontal, 24).padding(.vertical, 20)
+            ai()
+            Section {} header: {
+                VStack(alignment: .leading, spacing: 14) {
+                    title(T("输入偏好"))
+                    group([
+                        row(.modes, T("排顺序、加减功能、上架下架"), s.slotName(s.slot)),
+                        row(.trigger, T("听写快捷键、转动角度和识别语言"), s.hotkey == .off ? T("关闭") : (s.hotkey == .rightCommand ? T("右 ⌘") : T("右 ⌥"))),
+                        row(.vocab, T("专有名词与识别纠正"), T("{0} 个词", vocabCount)),
+                        fullScreenRow,
+                    ])
+                    group([
+                        row(.perms, nil, (perms.ax && perms.mic && perms.speech) ? T("已就绪") : T("需处理"), warn: !(perms.ax && perms.mic && perms.speech)),
+                        row(.lang, nil, L10n.languages.first { $0.code == L10n.current }?.name ?? ""),
+                    ])
+                    // 广告位：设置页最下面。出厂关闭时是空的，不占位置
+                    AdSlotView(id: "settings.banner", kind: .banner(.small))
+                }
+                .textCase(nil).padding(.horizontal, -10)   // 抵掉分组标题自带的缩进，和下面的卡片对齐
+            }
         }
+        .formStyle(.grouped)
+        .scrollContentBackground(.hidden)
         .background(Theme.paper)
         .navigationTitle("EVERYAI")
     }
 
-    private var aiSummary: String {
-        let svc = s.provider == .relay ? "CreaDuck" : Providers.shared.active.name
-        return "\(svc) · \(s.tierDefault.label)"
+    /// 用按钮进二级页面：表单里的 NavigationLink 会多出一个系统箭头
+    private func go(_ p: SettingsPage) { SettingsModel.shared.path.append(p) }
+
+    private func title(_ t: String) -> some View {
+        Text(t).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
     }
 
     private var hero: some View {
@@ -89,7 +100,7 @@ struct HomePage: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(T("五指转动，按下说话")).font(.system(size: 20, weight: .bold)).foregroundStyle(Theme.ink)
                 Text(T("松开后，结果会写进当前输入框。")).font(.system(size: 13)).foregroundStyle(Theme.muted)
-                NavigationLink(value: SettingsPage.help) {
+                Button { go(.help) } label: {
                     Label(T("试一试"), systemImage: "play.fill")
                         .font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
                         .padding(.horizontal, 16).padding(.vertical, 9)
@@ -119,9 +130,30 @@ struct HomePage: View {
         .background(RoundedRectangle(cornerRadius: 17).fill(Theme.soft))
     }
 
+    /// 界面全屏模式：是 = 改版前的全屏竖条样式，否 = 现在的卡片样式
+    private var fullScreenRow: AnyView {
+        AnyView(
+            HStack(spacing: 12) {
+                Image(systemName: "rectangle.split.3x1").font(.system(size: 15, weight: .medium))
+                    .foregroundStyle(Theme.slot(3))
+                    .frame(width: 34, height: 34)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(Theme.slotSoft(3)))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(T("界面全屏模式")).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
+                    Text(T("打开后，转动选档时整块屏幕分成几个竖条（改版前的样式）")).font(.system(size: 12)).foregroundStyle(Theme.muted).lineLimit(1)
+                }
+                Spacer()
+                Text(s.fullScreenOverlay ? T("是") : T("否")).font(.system(size: 13)).foregroundStyle(Theme.muted)
+                Toggle("", isOn: $s.fullScreenOverlay).toggleStyle(.switch).labelsHidden().controlSize(.small)
+                    .accessibilityLabel(T("界面全屏模式"))
+            }
+            .padding(.horizontal, 14).padding(.vertical, 11)
+        )
+    }
+
     private func row(_ p: SettingsPage, _ sub: String?, _ value: String, warn: Bool = false) -> AnyView {
         AnyView(
-            NavigationLink(value: p) {
+            Button { go(p) } label: {
                 HStack(spacing: 12) {
                     Image(systemName: p.icon).font(.system(size: 15, weight: .medium))
                         .foregroundStyle(Theme.slot(p.tint))

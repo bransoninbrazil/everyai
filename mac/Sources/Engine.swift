@@ -152,7 +152,10 @@ final class Engine: ObservableObject {
         guard let item = Store.shared.slotItem(slot) else { return nil }
         switch item.kind {
         case .smart: return withTone(ctx.pick.name, ctx.pick.prompt, ctx)
-        case .custom: return withTone(item.name, item.prompt, ctx, translation: item.preset.map { $0 < 2 })
+        case .custom:
+            let f = withTone(item.name, item.prompt, ctx, translation: item.preset.map { $0 < 2 })
+            // 在写邮件：润色、翻译这些档的结果也排成邮件格式（称呼、分段、祝语、署名）
+            return ctx.scene == "写邮件" ? (f.name, f.prompt + Prompts.emailFormat) : f
         case .free: return nil
         }
     }
@@ -208,7 +211,7 @@ final class Engine: ObservableObject {
                 ultraText = "要处理的素材就是这段语音里说的话：先准确听清原话，再按上面的要求处理它，不要回答它。"
             } else {
                 // 自由档：说的话就是给 AI 的指令
-                system = Prompts.free(app: ctx.appName, scene: ctx.scene); user = said; label = T("自由")
+                system = Prompts.free(app: ctx.appName, scene: ctx.scene) + (ctx.scene == "写邮件" ? Prompts.emailFormat : ""); user = said; label = T("自由")
                 ultraText = "我的问题或要求就在这段语音里。"
                 if let p = prev {
                     user = "输入框里现在是上一版内容：\n<text>\n\(p)\n</text>\n\n我的新指令：\(said)\n\n如果新指令是在改上一版，就输出改好后的完整内容；如果是个新问题，就只回答新问题。"

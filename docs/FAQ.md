@@ -1,6 +1,6 @@
 # EVERYAI FAQ / 常见问题
 
-Applies to Mac version 0.4.2. 适用版本：Mac 版 0.4.2。
+Applies to Mac version 0.4.4. 适用版本：Mac 版 0.4.4。
 
 [English](#english) | [中文](#中文)
 
@@ -12,7 +12,7 @@ EVERYAI is an open-source Mac app that lets you talk to AI in any text field. Ro
 
 ### Which computers does EVERYAI support?
 
-EVERYAI 0.4.2 needs a Mac with Apple silicon, macOS 14 or later, and a trackpad. The Windows version stays at 0.1.0 and needs 64-bit Windows 10 or 11 with a Precision Touchpad.
+EVERYAI 0.4.4 needs a Mac with Apple silicon, macOS 14 or later, and a trackpad. The Windows version stays at 0.1.0 and needs 64-bit Windows 10 or 11 with a Precision Touchpad.
 
 ### How much does EVERYAI cost?
 
@@ -20,7 +20,7 @@ The installer is a free download from GitHub. AI use is billed by the service yo
 
 ### Do I need an API key?
 
-No. You can sign in with a CreaDuck account instead. If you prefer another provider, enter your own key in **Settings > AI Service**.
+No. You can sign in with a CreaDuck account instead. If you prefer another provider, open **Settings > AI Technology Plan and Model Selection**, switch a model step to **Other providers**, and enter your own key. From 0.4.3, CreaDuck works by sign-in only: there is no field for pasting a CreaDuck key.
 
 ### What does EVERYAI send to the cloud?
 
@@ -43,9 +43,21 @@ API keys and imported vocabulary are in `~/Library/Application Support/EVERYAI/`
 
 It reads the trackpad through MultitouchSupport, a private Apple framework, which the App Store does not allow. A macOS update may break the gestures.
 
+### Does EVERYAI format emails?
+
+Yes, from version 0.4.4. In an email window, Smart pick, Polish, the translation modes, Free, and your own modes return a greeting, paragraphs, a closing line, and a signature. Set the signature in **Settings > Knob positions > Write Email**. If it is empty, EVERYAI uses the full name of your Mac user account.
+
+### How do I switch to another CreaDuck account?
+
+Open **Settings** and click **Sign in with another account** on the account card. If CREADUCK-API is installed, EVERYAI opens it, and your other CreaDuck apps change account too. Otherwise EVERYAI signs out and starts a new sign-in.
+
+### How do I turn on the full-screen dial?
+
+Open **Settings** and turn on **Full-screen interface mode**, below **My vocabulary**. Rotating then splits the whole screen into vertical strips, one per mode. It is off by default.
+
 ### How do I update EVERYAI?
 
-Download the new .dmg from [Releases](https://github.com/bransoninbrazil/everyai/releases/latest), quit EVERYAI, and replace it in Applications. Your settings and keys are kept. If the gestures stop working after an update, remove EVERYAI from the Accessibility list and add it again. **Check for Updates…** in the menu opens the store in CREADUCK-API if you have it installed.
+Download the new .dmg from [Releases](https://github.com/bransoninbrazil/everyai/releases/latest), quit EVERYAI, and replace it in Applications. Your settings and keys are kept. When you update from 0.4.2 or earlier, grant Accessibility, Microphone, and Speech Recognition again, because the app identifier changed in 0.4.3. If the gestures stop working after an update, remove EVERYAI from the Accessibility list and add it again. **Check for Updates…** in the menu opens the store in CREADUCK-API if you have it installed.
 
 ### How do I uninstall EVERYAI?
 
@@ -63,7 +75,7 @@ EVERYAI 是一款开源的 Mac 软件，让你在任意输入框里和 AI 说话
 
 ### 哪些电脑能用 EVERYAI？
 
-EVERYAI 0.4.2 需要 Apple 芯片的 Mac、macOS 14 或更新版本，以及触控板。Windows 版仍是 0.1.0，需要 64 位的 Windows 10 或 11 和精确式触摸板。
+EVERYAI 0.4.4 需要 Apple 芯片的 Mac、macOS 14 或更新版本，以及触控板。Windows 版仍是 0.1.0，需要 64 位的 Windows 10 或 11 和精确式触摸板。
 
 ### EVERYAI 怎么收费？
 
@@ -71,7 +83,7 @@ EVERYAI 0.4.2 需要 Apple 芯片的 Mac、macOS 14 或更新版本，以及触�
 
 ### 一定要有 API 密钥吗？
 
-不用，登录 CreaDuck 账号就能用。想用其他服务商，在“设置 > AI 服务”里填自己的密钥。
+不用，登录 CreaDuck 账号就能用。想用其他服务商，打开“设置 > AI 技术方案与模型选择”，在模型那一步切换到“其他服务商”，填自己的密钥。从 0.4.3 起，CreaDuck 只用登录，不再有粘贴 CreaDuck 密钥的地方。
 
 ### EVERYAI 会把哪些内容发到网上？
 
@@ -94,9 +106,21 @@ API 密钥和导入的词库在 `~/Library/Application Support/EVERYAI/`。`~/Li
 
 它用苹果的私有框架 MultitouchSupport 读取触控板，App Store 不允许这样做。macOS 更新后，手势也可能失效。
 
+### EVERYAI 能排邮件格式吗？
+
+能，从 0.4.4 起。在邮件窗口里用智能推荐、润色、翻译、自由或自己加的档位，结果会有称呼、分段、祝语和署名。署名在“设置 > 旋钮档位 > 写邮件”里填，空着就用这台 Mac 的用户全名。
+
+### 怎么换成另一个 CreaDuck 账号？
+
+打开“设置”，点账号卡片上的“用另一个账号登录”。装了 CREADUCK-API 时，EVERYAI 会打开它来换，其他 CreaDuck 软件也会一起换。没装时，EVERYAI 会先退出，再重新登录。
+
+### 怎么打开全屏的旋钮？
+
+打开“设置”，在“我的词库”下面把“界面全屏模式”打开。之后转动选档时，整块屏幕会分成几个竖条，一条一个档位。默认是“否”。
+
 ### 怎么更新 EVERYAI？
 
-到 [Releases](https://github.com/bransoninbrazil/everyai/releases/latest) 下载新的安装包，退出 EVERYAI，在“应用程序”里替换它。设置和密钥会保留。更新后手势没反应的话，在辅助功能列表里删掉 EVERYAI 再加回来。装了 CREADUCK-API 时，菜单里的“检查更新…”会打开它的商城。
+到 [Releases](https://github.com/bransoninbrazil/everyai/releases/latest) 下载新的安装包，退出 EVERYAI，在“应用程序”里替换它。设置和密钥会保留。从 0.4.2 或更早的版本更新时，因为 0.4.3 换了软件标识，辅助功能、麦克风和语音识别要重新允许一次。更新后手势没反应的话，在辅助功能列表里删掉 EVERYAI 再加回来。装了 CREADUCK-API 时，菜单里的“检查更新…”会打开它的商城。
 
 ### 怎么卸载 EVERYAI？
 

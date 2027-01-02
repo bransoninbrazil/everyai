@@ -599,18 +599,6 @@
   "ko": "이 Mac에서 음성을 텍스트로 변환",
   "ar": "تحويل الصوت إلى نص محليًا على الجهاز"
  },
- "AI 服务": {
-  "zh-Hant": "AI 服務",
-  "en": "AI Service",
-  "es": "Servicio de IA",
-  "pt": "Serviço de IA",
-  "fr": "Services IA",
-  "de": "KI-Dienst",
-  "it": "Servizio AI",
-  "ja": "AIサービス",
-  "ko": "AI 서비스",
-  "ar": "خدمة الذكاء الاصطناعي"
- },
  "用哪个": {
   "zh-Hant": "用哪個",
   "en": "Provider",
@@ -1775,42 +1763,6 @@
   "ko": "중계 서버",
   "ar": "خادم وسيط"
  },
- "中转站 Key": {
-  "zh-Hant": "中轉站 Key",
-  "en": "Relay key",
-  "es": "Clave del relé",
-  "pt": "Chave do relay",
-  "fr": "Clé du relais",
-  "de": "Relay-Schlüssel",
-  "it": "Chiave relay",
-  "ja": "中継サーバーのキー",
-  "ko": "중계 서버 키",
-  "ar": "مفتاح الخادم الوسيط"
- },
- "粘贴中转站的 Key（sk-creaduck…）": {
-  "zh-Hant": "貼上中轉站的 Key（sk-creaduck…）",
-  "en": "Paste your relay key (sk-creaduck…)",
-  "es": "Pega tu clave del relé (sk-creaduck…)",
-  "pt": "Cole a chave do relay (sk-creaduck…)",
-  "fr": "Collez votre clé de relais (sk-creaduck…)",
-  "de": "Relay-Schlüssel einfügen (sk-creaduck…)",
-  "it": "Incolla la chiave relay (sk-creaduck…)",
-  "ja": "中継サーバーのキーを貼り付け（sk-creaduck…）",
-  "ko": "중계 서버 키 붙여넣기 (sk-creaduck…)",
-  "ar": "الصق مفتاح الخادم الوسيط (sk-creaduck…)"
- },
- "中转站接口地址": {
-  "zh-Hant": "中轉站介面位址",
-  "en": "Relay endpoint",
-  "es": "Dirección del relé",
-  "pt": "Endereço do relay",
-  "fr": "Adresse du relais",
-  "de": "Relay-Adresse",
-  "it": "Indirizzo relay",
-  "ja": "中継サーバーのアドレス",
-  "ko": "중계 서버 주소",
-  "ar": "عنوان الخادم الوسيط"
- },
  "模型": {
   "zh-Hant": "模型",
   "en": "Model",
@@ -1883,18 +1835,6 @@
   "ko": "✓ 모델 {0}개",
   "ar": "✓ {0} نماذج"
  },
- "还没填中转站的 Key": {
-  "zh-Hant": "還沒填中轉站的 Key",
-  "en": "Relay key not set",
-  "es": "Falta la clave del relé",
-  "pt": "Chave do relay não informada",
-  "fr": "Clé du relais manquante",
-  "de": "Relay-Schlüssel fehlt",
-  "it": "Chiave relay mancante",
-  "ja": "中継サーバーのキーが未設定です",
-  "ko": "중계 서버 키가 없습니다",
-  "ar": "لم يُضبط مفتاح الخادم الوسيط"
- },
  "还没选中转站的模型，去设置里点「获取模型列表」": {
   "zh-Hant": "還沒選中轉站的模型，到設定裡點「取得模型列表」",
   "en": "No relay model selected — click “Fetch models” in Settings",
@@ -1918,18 +1858,6 @@
   "ja": "EVERYAI 入力ボックスアシスタント",
   "ko": "EVERYAI 입력창 도우미",
   "ar": "مساعد مربع الإدخال EVERYAI"
- },
- "服务器还没开通一键获取，先用「手动填写密钥」": {
-  "zh-Hant": "伺服器尚未開通一鍵取得，請先使用「手動填入金鑰」",
-  "en": "One-click retrieval isn't available on the server yet. Use \"Enter key manually\" for now.",
-  "es": "El servidor aún no ha habilitado la obtención con un clic. Use «Introducir clave manualmente» por ahora.",
-  "pt": "O servidor ainda não ativou a obtenção com um clique. Use «Preencher chave manualmente» primeiro.",
-  "fr": "Le serveur n'a pas encore activé la récupération en un clic, utilisez « Saisie manuelle de la clé »",
-  "de": "Der Server hat die Ein-Klick-Abrufung noch nicht aktiviert, bitte verwenden Sie vorerst „API-Key manuell eingeben“.",
-  "it": "Il server non ha ancora attivato l'acquisizione con un clic; usa prima «Inserisci manualmente la chiave»",
-  "ja": "サーバーでワンクリック取得がまだ有効になっていません。まず「手動でキーを入力」を使用してください",
-  "ko": "서버에서 원클릭 획득이 아직 활성화되지 않았습니다. 먼저 「수동으로 키 입력」을 사용하세요.",
-  "ar": "الخادم لم يفعل الاستلام بنقرة واحدة بعد، استخدم «إدخال المفتاح يدويًا» أولاً"
  },
  "服务器没有返回密钥": {
   "zh-Hant": "伺服器未回傳金鑰",
@@ -2015,18 +1943,6 @@
   "ko": "API 키 원클릭 획득",
   "ar": "استلام مفتاح API بنقرة واحدة"
  },
- "已有密钥？手动填写": {
-  "zh-Hant": "已有金鑰？手動填入",
-  "en": "Already have a key? Enter it manually",
-  "es": "¿Ya tiene una clave? Introdúzcala manualmente",
-  "pt": "Já tem uma chave? Preencha manualmente",
-  "fr": "Vous avez déjà une clé ? Saisie manuelle",
-  "de": "Bereits einen API-Key? Manuell eingeben",
-  "it": "Hai già una chiave? Inseriscila manualmente",
-  "ja": "既にキーをお持ちですか？手動で入力",
-  "ko": "이미 키가 있나요? 수동으로 입력",
-  "ar": "لديك مفتاح بالفعل؟ أدخله يدويًا"
- },
  "已连接 CreaDuck": {
   "zh-Hant": "已連線 CreaDuck",
   "en": "Connected to CreaDuck",
@@ -2086,18 +2002,6 @@
   "ja": "切断",
   "ko": "연결 해제",
   "ar": "قطع الاتصال"
- },
- "高级": {
-  "zh-Hant": "進階",
-  "en": "Advanced",
-  "es": "Avanzado",
-  "pt": "Avançado",
-  "fr": "Avancé",
-  "de": "Erweitert",
-  "it": "Avanzate",
-  "ja": "詳細設定",
-  "ko": "고급",
-  "ar": "متقدم"
  },
  "CreaDuck（推荐）": {
   "zh-Hant": "CreaDuck（建議）",
@@ -3526,5 +3430,257 @@
   "ja": "ログインは CREADUCK-API が管理しています。CREADUCK-API でログインすると、ここにも自動で同期されます。",
   "ko": "로그인은 CREADUCK-API에서 관리합니다. CREADUCK-API에서 로그인하면 여기에도 자동으로 동기화됩니다.",
   "ar": "تتم إدارة تسجيل الدخول بواسطة CREADUCK-API. سجّل الدخول هناك وستتم المزامنة هنا تلقائيًا."
+ },
+ "CreaDuck 账号与 AI 模型": {
+  "zh-Hant": "CreaDuck 帳號與 AI 模型",
+  "en": "CreaDuck account and AI models",
+  "es": "Cuenta de CreaDuck y modelos de IA",
+  "pt": "Conta CreaDuck e modelos de IA",
+  "fr": "Compte CreaDuck et modèles IA",
+  "de": "CreaDuck-Konto und KI-Modelle",
+  "it": "Account CreaDuck e modelli AI",
+  "ja": "CreaDuckアカウントとAIモデル",
+  "ko": "CreaDuck 계정 및 AI 모델",
+  "ar": "حساب CreaDuck ونماذج الذكاء الاصطناعي"
+ },
+ "服务器还没开通一键登录，请稍后再试": {
+  "zh-Hant": "伺服器尚未開通一鍵登入，請稍後再試",
+  "en": "One-click sign-in isn't available on the server yet. Please try again later.",
+  "es": "El inicio de sesión con un clic aún no está disponible en el servidor. Inténtelo más tarde.",
+  "pt": "O login com um clique ainda não está disponível no servidor. Tente novamente mais tarde.",
+  "fr": "La connexion en un clic n'est pas encore disponible sur le serveur. Réessayez plus tard.",
+  "de": "Die Ein-Klick-Anmeldung ist auf dem Server noch nicht verfügbar. Bitte später erneut versuchen.",
+  "it": "L'accesso con un clic non è ancora disponibile sul server. Riprova più tardi.",
+  "ja": "サーバーでワンクリックログインがまだ有効になっていません。しばらくしてからお試しください",
+  "ko": "서버에서 원클릭 로그인이 아직 활성화되지 않았습니다. 나중에 다시 시도하세요.",
+  "ar": "تسجيل الدخول بنقرة واحدة غير متاح على الخادم بعد. حاول مرة أخرى لاحقًا."
+ },
+ "请先登录 CreaDuck": {
+  "zh-Hant": "請先登入 CreaDuck",
+  "en": "Sign in to CreaDuck first",
+  "es": "Primero inicie sesión en CreaDuck",
+  "pt": "Faça login no CreaDuck primeiro",
+  "fr": "Connectez-vous d'abord à CreaDuck",
+  "de": "Bitte zuerst bei CreaDuck anmelden",
+  "it": "Accedi prima a CreaDuck",
+  "ja": "先にCreaDuckにログインしてください",
+  "ko": "먼저 CreaDuck에 로그인하세요",
+  "ar": "سجّل الدخول إلى CreaDuck أولاً"
+ },
+ "界面全屏模式": {
+  "zh-Hant": "介面全螢幕模式",
+  "en": "Full-screen interface mode",
+  "es": "Modo de interfaz a pantalla completa",
+  "pt": "Modo de interface em ecrã inteiro",
+  "fr": "Mode d'interface plein écran",
+  "de": "Vollbild-Oberflächenmodus",
+  "it": "Modalità interfaccia a schermo intero",
+  "ja": "インターフェース全画面モード",
+  "ko": "인터페이스 전체 화면 모드",
+  "ar": "وضع واجهة ملء الشاشة"
+ },
+ "打开后，转动选档时整块屏幕分成几个竖条（改版前的样式）": {
+  "zh-Hant": "開啟後，轉動選檔時整塊螢幕分成幾個直條（改版前的樣式）",
+  "en": "When on, the whole screen splits into strips while you pick a mode (the original look)",
+  "es": "Al activarlo, al girar el selector toda la pantalla se divide en varias franjas verticales (el estilo anterior al rediseño)",
+  "pt": "Quando ativado, ao rodar o seletor todo o ecrã se divide em várias faixas verticais (o estilo anterior à reformulação)",
+  "fr": "Une fois activé, lorsque vous tournez le sélecteur, tout l'écran se divise en plusieurs bandes verticales (le style d'avant la refonte)",
+  "de": "Wenn aktiviert, wird beim Drehen des Wahlrads der gesamte Bildschirm in mehrere vertikale Streifen aufgeteilt (der Stil vor der Neugestaltung)",
+  "it": "Se attivato, ruotando il selettore l'intero schermo si divide in diverse strisce verticali (lo stile precedente alla riprogettazione)",
+  "ja": "有効にすると、ダイヤルを回してモードを選ぶとき画面全体がいくつかの縦帯に分かれます（改版前のスタイル）",
+  "ko": "활성화하면 다이얼을 돌려 모드를 선택할 때 화면 전체가 여러 개의 세로 띠로 나뉩니다(개편 전 스타일)",
+  "ar": "عند التفعيل، يؤدي تدوير القرص لاختيار الوضع إلى تقسيم الشاشة بأكملها إلى عدة أشرطة عمودية (النمط قبل إعادة التصميم)"
+ },
+ "是": {
+  "zh-Hant": "是",
+  "en": "Yes",
+  "es": "Sí",
+  "pt": "Sim",
+  "fr": "Oui",
+  "de": "Ja",
+  "it": "Sì",
+  "ja": "はい",
+  "ko": "예",
+  "ar": "نعم"
+ },
+ "否": {
+  "zh-Hant": "否",
+  "en": "No",
+  "es": "No",
+  "pt": "Não",
+  "fr": "Non",
+  "de": "Nein",
+  "it": "No",
+  "ja": "いいえ",
+  "ko": "아니요",
+  "ar": "لا"
+ },
+ "五指转动选择功能": {
+  "zh-Hant": "五指轉動選擇功能",
+  "en": "Rotate five fingers to pick a mode",
+  "es": "Girar con cinco dedos para seleccionar funciones",
+  "pt": "Rodar com cinco dedos para selecionar funções",
+  "fr": "Rotation à cinq doigts pour sélectionner les fonctions",
+  "de": "Mit fünf Fingern drehen, um Funktionen auszuwählen",
+  "it": "Rotazione con cinque dita per selezionare le funzioni",
+  "ja": "5本指の回転で機能を選択",
+  "ko": "다섯 손가락 회전으로 기능 선택",
+  "ar": "التدوير بخمسة أصابع لاختيار الوظائف"
+ },
+ "用另一个账号登录": {
+  "zh-Hant": "用另一個帳號登入",
+  "en": "Sign in with another account",
+  "es": "Iniciar sesión con otra cuenta",
+  "pt": "Iniciar sessão com outra conta",
+  "fr": "Se connecter avec un autre compte",
+  "de": "Mit einem anderen Konto anmelden",
+  "it": "Accedi con un altro account",
+  "ja": "別のアカウントでログイン",
+  "ko": "다른 계정으로 로그인",
+  "ar": "تسجيل الدخول بحساب آخر"
+ },
+ "在 CREADUCK-API 里换，其他软件也会一起换": {
+  "zh-Hant": "在 CREADUCK-API 裡換，其他軟體也會一起換",
+  "en": "Change it in CREADUCK-API, and other apps will change too",
+  "es": "Cámbialo en CREADUCK-API y las demás aplicaciones también cambiarán",
+  "pt": "Altere-o no CREADUCK-API e as outras aplicações também mudam",
+  "fr": "Changez-le dans CREADUCK-API, et les autres logiciels changeront aussi",
+  "de": "Ändern Sie es in CREADUCK-API, dann ändern sich auch die anderen Programme mit",
+  "it": "Cambialo in CREADUCK-API e anche gli altri software cambieranno",
+  "ja": "CREADUCK-API で変更すると、他のソフトウェアも一緒に変わります",
+  "ko": "CREADUCK-API에서 변경하면 다른 소프트웨어도 함께 변경됩니다",
+  "ar": "غيّره في CREADUCK-API، وستتغير البرامج الأخرى معه أيضًا"
+ },
+ "每一步用的模型": {
+  "zh-Hant": "每一步用的模型",
+  "en": "Model used at each step",
+  "es": "Modelo usado en cada paso",
+  "pt": "Modelo usado em cada passo",
+  "fr": "Modèle utilisé à chaque étape",
+  "de": "Bei jedem Schritt verwendetes Modell",
+  "it": "Modello usato a ogni passaggio",
+  "ja": "各ステップで使うモデル",
+  "ko": "각 단계에서 사용하는 모델",
+  "ar": "النموذج المستخدم في كل خطوة"
+ },
+ "点一步就能在这里换模型": {
+  "zh-Hant": "點一步就能在這裡換模型",
+  "en": "Click a step to change its model here",
+  "es": "Haz clic en un paso para cambiar su modelo aquí",
+  "pt": "Clique num passo para alterar o modelo aqui",
+  "fr": "Cliquez sur une étape pour changer son modèle ici",
+  "de": "Klicken Sie auf einen Schritt, um hier das Modell zu ändern",
+  "it": "Fai clic su un passaggio per cambiare qui il modello",
+  "ja": "ステップをクリックすると、ここでモデルを変更できます",
+  "ko": "단계를 클릭하면 여기에서 모델을 변경할 수 있습니다",
+  "ar": "انقر على خطوة لتغيير نموذجها هنا"
+ },
+ "版本与 AI 模型": {
+  "zh-Hant": "版本與 AI 模型",
+  "en": "Version & AI Model",
+  "es": "Versión y modelo de IA",
+  "pt": "Versão e modelo de IA",
+  "fr": "Version et modèle d'IA",
+  "de": "Version & KI-Modell",
+  "it": "Versione e modello IA",
+  "ja": "バージョンと AI モデル",
+  "ko": "버전 및 AI 모델",
+  "ar": "الإصدار ونموذج الذكاء الاصطناعي"
+ },
+ "点上面展开，换版本和模型": {
+  "zh-Hant": "點上面展開，換版本和模型",
+  "en": "Tap above to expand and switch version and model",
+  "es": "Toca arriba para expandir y cambiar la versión y el modelo",
+  "pt": "Toque acima para expandir e trocar a versão e o modelo",
+  "fr": "Appuyez ci-dessus pour développer et changer de version et de modèle",
+  "de": "Oben tippen, um Version und Modell zu wechseln",
+  "it": "Tocca sopra per espandere e cambiare versione e modello",
+  "ja": "上をタップして展開し、バージョンとモデルを切り替え",
+  "ko": "위를 탭하여 펼치고 버전과 모델 변경",
+  "ar": "اضغط في الأعلى للتوسيع وتبديل الإصدار والنموذج"
+ },
+ "AI 技术方案与模型选择": {
+  "zh-Hant": "AI 技術方案與模型選擇",
+  "en": "AI Technology Plan and Model Selection",
+  "es": "Plan de tecnología de IA y selección de modelos",
+  "pt": "Plano de tecnologia de IA e seleção de modelos",
+  "fr": "Plan technologique IA et sélection des modèles",
+  "de": "KI-Technologieplan und Modellauswahl",
+  "it": "Piano tecnologico IA e selezione dei modelli",
+  "ja": "AI技術方案とモデル選択",
+  "ko": "AI 기술 방안 및 모델 선택",
+  "ar": "خطة تقنية الذكاء الاصطناعي واختيار النماذج"
+ },
+ "点上面展开，选技术方案和每一步的模型": {
+  "zh-Hant": "點上面展開，選技術方案和每一步的模型",
+  "en": "Click above to expand and choose the technology plan and the model for each step",
+  "es": "Haz clic arriba para expandir y elegir el plan tecnológico y el modelo de cada paso",
+  "pt": "Clique acima para expandir e escolher o plano tecnológico e o modelo de cada etapa",
+  "fr": "Cliquez ci-dessus pour développer et choisir le plan technologique et le modèle de chaque étape",
+  "de": "Klicken Sie oben, um den Technologieplan und das Modell für jeden Schritt auszuwählen",
+  "it": "Fai clic sopra per espandere e scegliere il piano tecnologico e il modello per ogni passaggio",
+  "ja": "上をクリックして展開し、技術方案と各ステップのモデルを選択",
+  "ko": "위를 클릭하여 펼치고 기술 방안과 각 단계의 모델을 선택하세요",
+  "ar": "انقر أعلاه للتوسيع واختيار الخطة التقنية والنموذج لكل خطوة"
+ },
+ "选版本，再选每一步用哪个模型": {
+  "zh-Hant": "選版本，再選每一步用哪個模型",
+  "en": "Choose a version, then choose which model to use for each step",
+  "es": "Elige una versión y luego elige qué modelo usar en cada paso",
+  "pt": "Escolha uma versão e depois escolha qual modelo usar em cada etapa",
+  "fr": "Choisissez une version, puis choisissez le modèle à utiliser pour chaque étape",
+  "de": "Wählen Sie eine Version und dann das Modell für jeden Schritt",
+  "it": "Scegli una versione, poi scegli quale modello usare per ogni passaggio",
+  "ja": "バージョンを選択し、各ステップで使用するモデルを選択してください",
+  "ko": "버전을 선택한 다음 각 단계에서 사용할 모델을 선택하세요",
+  "ar": "اختر إصدارًا، ثم اختر النموذج الذي تريد استخدامه في كل خطوة"
+ },
+ "写邮件": {
+  "zh-Hant": "寫郵件",
+  "en": "Write Email",
+  "es": "Escribir correo",
+  "pt": "Escrever e-mail",
+  "fr": "Rédiger un e-mail",
+  "de": "E-Mail schreiben",
+  "it": "Scrivi email",
+  "ja": "メールを作成",
+  "ko": "이메일 작성",
+  "ar": "كتابة بريد إلكتروني"
+ },
+ "邮件署名": {
+  "zh-Hant": "郵件署名",
+  "en": "Email Signature",
+  "es": "Firma de correo",
+  "pt": "Assinatura de e-mail",
+  "fr": "Signature d'e-mail",
+  "de": "E-Mail-Signatur",
+  "it": "Firma email",
+  "ja": "メールの署名",
+  "ko": "이메일 서명",
+  "ar": "توقيع البريد الإلكتروني"
+ },
+ "你的名字": {
+  "zh-Hant": "你的名字",
+  "en": "Your Name",
+  "es": "Tu nombre",
+  "pt": "Seu nome",
+  "fr": "Votre nom",
+  "de": "Ihr Name",
+  "it": "Il tuo nome",
+  "ja": "あなたの名前",
+  "ko": "이름",
+  "ar": "اسمك"
+ },
+ "在邮件里用润色、翻译或智能推荐时，结果会排成邮件格式：称呼、分段、祝语，最后一行是这个署名。空着就用这台 Mac 的用户名。": {
+  "zh-Hant": "在郵件裡用潤飾、翻譯或智慧推薦時，結果會排成郵件格式：稱呼、分段、祝語，最後一行是這個署名。空著就用這台 Mac 的使用者名稱。",
+  "en": "When you use polishing, translation, or smart suggestions in email, the result is formatted as an email: greeting, paragraphs, closing, and this signature on the last line. If left blank, the username of this Mac is used.",
+  "es": "Cuando uses pulido, traducción o sugerencias inteligentes en el correo, el resultado se formatea como un correo: saludo, párrafos, despedida y esta firma en la última línea. Si lo dejas en blanco, se usará el nombre de usuario de este Mac.",
+  "pt": "Ao usar polimento, tradução ou sugestões inteligentes no e-mail, o resultado é formatado como um e-mail: saudação, parágrafos, despedida e esta assinatura na última linha. Se deixar em branco, será usado o nome de usuário deste Mac.",
+  "fr": "Lorsque vous utilisez la reformulation, la traduction ou les suggestions intelligentes dans un e-mail, le résultat est mis en forme comme un e-mail : salutation, paragraphes, formule de politesse et cette signature sur la dernière ligne. Si ce champ est vide, le nom d'utilisateur de ce Mac est utilisé.",
+  "de": "Wenn Sie in E-Mails Textverbesserung, Übersetzung oder intelligente Vorschläge verwenden, wird das Ergebnis als E-Mail formatiert: Anrede, Absätze, Grußformel und diese Signatur in der letzten Zeile. Wenn das Feld leer bleibt, wird der Benutzername dieses Mac verwendet.",
+  "it": "Quando usi rifinitura, traduzione o suggerimenti intelligenti nelle email, il risultato viene formattato come un'email: saluto, paragrafi, formula di chiusura e questa firma nell'ultima riga. Se lasciato vuoto, viene usato il nome utente di questo Mac.",
+  "ja": "メールで文章の推敲、翻訳、スマート提案を使うと、結果はメール形式で整えられます：挨拶、段落、結びの言葉、そして最終行にこの署名。空欄の場合は、この Mac のユーザー名が使われます。",
+  "ko": "이메일에서 다듬기, 번역 또는 스마트 추천을 사용하면 결과가 이메일 형식으로 정리됩니다: 인사말, 단락, 맺음말, 그리고 마지막 줄에 이 서명. 비워 두면 이 Mac의 사용자 이름이 사용됩니다.",
+  "ar": "عند استخدام التحسين أو الترجمة أو الاقتراحات الذكية في البريد الإلكتروني، تُنسَّق النتيجة كبريد إلكتروني: تحية، فقرات، خاتمة، وهذا التوقيع في السطر الأخير. إذا تُرك فارغًا، يُستخدم اسم مستخدم هذا الـ Mac."
  }
 }

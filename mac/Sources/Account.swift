@@ -254,13 +254,13 @@ final class CreaDuck: ObservableObject {
         if let m = netMessage(e) { return m }
         guard let k = e as? CreaDuckKit.KitError else { return e.localizedDescription }
         switch k {
-        case .notConnected: return T("还没填中转站的 Key")
+        case .notConnected: return T("请先登录 CreaDuck")
         case .notAvailable(.omni): return T("中转站还没开放语音大模型")
         case .notAvailable: return T("中转站还没开放云端识别")
         case .denied: return T("你在浏览器里取消了授权")
         case .expired: return T("授权超时了，再点一次「一键获取」")
         case .claimed: return T("这次授权的密钥已经被取走了，再点一次「一键获取」")
-        case .server(404, _): return T("服务器还没开通一键获取，先用「手动填写密钥」")
+        case .server(404, _): return T("服务器还没开通一键登录，请稍后再试")
         case .server(_, let m): return m
         case .empty: return T("AI 没有返回内容")
         case .badURL: return T("接口地址不对")

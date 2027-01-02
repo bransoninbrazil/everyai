@@ -15,7 +15,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard Charter.adopt() else { return }
         AppDelegate.consented = true
         // Adslot：广告位，由本机 ads.json 总开关控制，没有这个文件就不联网；订阅用户不显示
-        Adslot.start(app: Bundle.main.bundleIdentifier ?? "local.everyai",
+        Adslot.start(app: Bundle.main.bundleIdentifier ?? Moved.newID,
                      version: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "",
                      isSubscriber: { CreaDuck.shared.kit.isSubscriber },
                      isBusy: { Engine.shared.isBusy },
@@ -246,6 +246,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 }
 
+Moved.run()   // 旧标识的设置先接过来，再读设置
 let app = NSApplication.shared
 let delegate = AppDelegate()
 app.delegate = delegate
