@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "app": "local.everyai",
-  "scannedAt": "2026-12-27T07:09:02.112Z",
+  "app": "com.creaduck.everyai",
+  "scannedAt": "2027-01-01T16:28:47.843Z",
   "ai": [
     {
       "need": "chat",
@@ -47,6 +47,14 @@
     }
   ],
   "other": [],
+  "ui": {
+    "account": true,
+    "models": true,
+    "where": [
+      "Sources/SettingsView.swift:64",
+      "Sources/StepPage.swift:12"
+    ]
+  },
   "audit": {
     "checkedAt": "2026-12-27T04:16:16.908Z",
     "ok": true,

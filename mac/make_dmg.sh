@@ -18,7 +18,13 @@ cp Resources/l10n.json "$APP/Contents/Resources/l10n.json"
 cp -R charter.json LICENSE NOTICE legal "$APP/Contents/Resources/"   # 章程、许可证、署名、法律文件
 # 复用 install.sh 里的 Info.plist
 sed -n '/<?xml/,/<\/plist>/p' install.sh > "$APP/Contents/Info.plist"
-codesign --force --sign - --identifier local.everyai "$APP"
+xattr -cr "$APP"
+codesign --force --deep --sign - --identifier com.creaduck.everyai "$APP"; codesign --verify --deep --strict "$APP"
+# 个人信息检查：命中就停，不出安装包。放行：公开的源码地址、对外邮箱、程序里接旧设置用的旧标识
+CHK="$(mktemp -d)"; cp -R "$APP/Contents" "$CHK/c"; cp 安装说明.txt "$CHK/"; strings -a "$APP/Contents/MacOS/EVERYAI" > "$CHK/c/MacOS/EVERYAI"
+HIT="$(grep -rnoiE '.{0,24}branson.{0,24}|/Users/[A-Za-z0-9_]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.(com|cn|net)|sk-[A-Za-z0-9_-]{12,}|127\.0\.0\.1:[0-9]+|local\.everyai' "$CHK" | sed "s#$CHK/##" | grep -v 'github\.com/bransoninbrazil/everyai' | grep -v 'business@creaduck\.com' | grep -v '^c/MacOS/EVERYAI:[0-9]*:local\.everyai' || true)"
+JUNK="$(find "$APP" -type f \( -name '*.map' -o -name '.env*' -o -name '*.log' -o -name '.DS_Store' \))"; rm -rf "$CHK"
+[ -z "$HIT$JUNK" ] && echo "✓ 个人信息检查没有命中" || { echo "✗ 个人信息检查命中："; echo "$HIT$JUNK"; exit 1; }
 cp 安装说明.txt "$STAGE/安装说明.txt"
 ln -s /Applications "$STAGE/应用程序"
 rm -f "$DMG"

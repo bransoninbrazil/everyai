@@ -1,4 +1,4 @@
-// 设置 › AI 服务 › 其他服务商：仿 DeepSeek Harness，两个标签——第三方模型提供商 / 自定义模型 API
+// 设置首页 › 每一步选「其他服务商」：仿 DeepSeek Harness，两个标签——第三方模型提供商 / 自定义模型 API
 import SwiftUI
 import AppKit
 

@@ -20,7 +20,7 @@ enum LLM {
     static func chat(system: String, user: String, model: String? = nil) async throws -> String {
         let s = Store.shared
         if s.provider == .relay {
-            guard let k = s.relayKey, !k.isEmpty else { throw LLMError.http(0, T("还没填中转站的 Key")) }
+            guard let k = s.relayKey, !k.isEmpty else { throw LLMError.http(0, T("请先登录 CreaDuck")) }
             guard !s.relayModel.isEmpty else { throw LLMError.http(0, T("还没选中转站的模型，去设置里点「获取模型列表」")) }
             lastVia = T("中转站")
             return try await CreaDuck.shared.chat(system: system, user: user, via: Selection(model: (model?.isEmpty == false ? model! : s.relayModel)))   // 走通用模块 CreaDuckKit

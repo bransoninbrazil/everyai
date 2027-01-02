@@ -7,7 +7,7 @@ MainActor.assumeIsolated { _ = NSApplication.shared.setActivationPolicy(.prohibi
 let home = CommandLine.arguments[1], root = CommandLine.arguments[2]
 let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].path
 guard support.hasPrefix(home), MainActor.assumeIsolated({ CreaDuckHub.dir.path }).hasPrefix(home), root.hasPrefix("http://127.0.0.1:"),
-      Bundle.main.bundleIdentifier != "local.everyai" else { print("✗ 没有隔离，停下：\(support)"); exit(2) }
+      Bundle.main.bundleIdentifier != Moved.newID else { print("✗ 没有隔离，停下：\(support)"); exit(2) }
 UserDefaults.standard.set(root + "/v1", forKey: "relayBase")
 var failed = 0
 func check(_ ok: Bool, _ name: String, _ more: Any? = nil) { print((ok ? "✓ " : "✗ ") + name + (ok ? "" : more.map { "：\($0)" } ?? "")); if !ok { failed += 1 } }
@@ -38,6 +38,21 @@ Task { @MainActor in
         e.set(true, forKey: "degMigrated2"); e.set(try! JSONEncoder().encode(mine), forKey: "knobItems")
         check(Store.keepOldSecond(Store.loadItems(e), e) == mine, "自己改过的档不动")
         UserDefaults.standard.removeObject(forKey: "uiLanguage")
+    }
+    do {   // 0.4.3 换软件标识：旧设置接过来，只做一次，已有的不覆盖
+        let A = home + "/moved-old", B = home + "/moved-new", o = UserDefaults(suiteName: A)!, n = UserDefaults(suiteName: B)!
+        o.set("pro", forKey: "tierDefault"); o.set(7.0, forKey: "degreesPerSlot"); o.set("old", forKey: "tone"); o.set(Data([1]), forKey: Moved.oldID + ":queue"); n.set("mine", forKey: "tone")
+        Moved.settings(from: A, into: B, n)
+        check(n.string(forKey: "tierDefault") == "pro" && n.double(forKey: "degreesPerSlot") == 7 && n.string(forKey: "tone") == "mine", "换标识：旧设置接过来，新设置里已有的不覆盖")
+        check(n.object(forKey: Moved.oldID + ":queue") == nil && o.string(forKey: "tierDefault") == "pro", "换标识：广告位的旧键不搬，旧设置原样留着")
+        o.set("ultra", forKey: "tierDefault"); n.removeObject(forKey: "degreesPerSlot"); Moved.settings(from: A, into: B, n)
+        check(n.string(forKey: "tierDefault") == "pro" && n.object(forKey: "degreesPerSlot") == nil, "换标识：只接一次")
+        let apps = URL(fileURLWithPath: home + "/moved-apps"), f = apps.appendingPathComponent(Moved.oldID + ".json"), me = URL(fileURLWithPath: "/Applications/Me.app")
+        try! FileManager.default.createDirectory(at: apps, withIntermediateDirectories: true)
+        func reg(_ p: String) { try! JSONSerialization.data(withJSONObject: ["path": p]).write(to: f) }
+        reg(home); Moved.registration(in: apps, app: me); check(FileManager.default.fileExists(atPath: f.path), "换标识：旧登记指着另一个还在的软件，不动")
+        reg(me.path); Moved.registration(in: apps, app: me); check(!FileManager.default.fileExists(atPath: f.path), "换标识：旧登记指着自己，清掉")
+        o.removePersistentDomain(forName: A); n.removePersistentDomain(forName: B)
     }
     guard kit.base == root + "/v1" else { print("✗ 没连到假中转站：\(kit.base)"); exit(2) }
     CreaDuckHub.hubInstalled = { true }
@@ -168,7 +183,7 @@ Task { @MainActor in
         w.isReleasedWhenClosed = false; w.contentView = NSHostingView(rootView: SettingsView()); w.contentView?.layoutSubtreeIfNeeded(); return w
     }
     try? FileManager.default.createDirectory(at: Adslot.switchFile.deletingLastPathComponent(), withIntermediateDirectories: true)
-    Adslot.start(app: "local.everyai", version: "0", isSubscriber: { false }, defaults: d)
+    Adslot.start(app: Moved.newID, version: "0", isSubscriber: { false }, defaults: d)
     var ev = [String](); Adslot.onEvent = { ev.append($0.event) }
     let w0 = open(); await nap(0.6); check(FakeAds.count("") == 0, "没有 ads.json：打开设置页一个请求都没有", FakeAds.count("")); w0.contentView = nil; w0.close(); await nap(0.5)
     try? Data(#"{"schema":1,"enabled":true}"#.utf8).write(to: Adslot.switchFile, options: .atomic); Adslot.loadSwitch(); await nap(0.5)

@@ -32,22 +32,23 @@ cat > "$NEW/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleIdentifier</key><string>local.everyai</string>
+  <key>CFBundleIdentifier</key><string>com.creaduck.everyai</string>
   <key>CFBundleName</key><string>EVERYAI</string>
   <key>CFBundleDisplayName</key><string>EVERYAI</string>
   <key>CFBundleExecutable</key><string>EVERYAI</string>
   <key>CFBundleURLTypes</key><array><dict>
-    <key>CFBundleURLName</key><string>local.everyai</string>
+    <key>CFBundleURLName</key><string>com.creaduck.everyai</string>
     <key>CFBundleURLSchemes</key><array><string>everyai</string></array>
   </dict></array>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.4.2</string>
-  <key>CFBundleVersion</key><string>0.4.2</string>
-  <key>CreaDuckKit</key><string>1.13.0</string>
+  <key>CFBundleShortVersionString</key><string>0.4.4</string>
+  <key>CFBundleVersion</key><string>0.4.4</string>
+  <key>CreaDuckKit</key><string>1.15.2</string>
   <key>CreaDuckInduction</key><string>1.1.2</string>
-  <key>CreaDuckCharter</key><string>1.2.2</string>
-  <key>CreaDuckCharterSHA256</key><string>33b9c169910cc7b28712824ce432f681f48504cbabaa874b27cbe7e889353b7d</string>
+  <key>CreaDuckCharter</key><string>1.2.3</string>
+  <key>CreaDuckCharterVariant</key><string>A</string>
+  <key>CreaDuckCharterSHA256</key><string>290da99d4d53acc084ff1b07440c50c8ad33ba9e62e660ed8a1dbcdb2b1e3190</string>
   <key>CreaDuckAdslot</key><string>1.2.2</string>
   <key>LSUIElement</key><true/>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
@@ -57,7 +58,7 @@ cat > "$NEW/Contents/Info.plist" <<PLIST
 </dict></plist>
 PLIST
 
-codesign --force --sign - --identifier local.everyai "$NEW"
+codesign --force --sign - --identifier com.creaduck.everyai "$NEW"
 
 # 都准备好了，才关掉并替换旧版
 [ "$APP" = "/Applications/EVERYAI.app" ] && { pkill -x EVERYAI 2>/dev/null || true; rm -rf "$HOME/Applications/EVERYAI.app"; }   # 旧位置不留副本

@@ -10,7 +10,7 @@ EVERYAI 让你在 Mac 或 Windows PC 上的任意文本框中与 AI 对话。在
 
 **下载**（最新版本）：
 
-- 🍎 **Mac (0.4.2)：** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4)：** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)，1,763,862 字节，SHA-256 `cd9d788e1387b1696256ac3409855cf181fc3086938faef737765739841db3a2`
 - 🪟 **Windows (0.1.0，较旧版本)：** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
 **系统要求**
@@ -22,9 +22,9 @@ EVERYAI 让你在 Mac 或 Windows PC 上的任意文本框中与 AI 对话。在
 
 1. **下载**适合你系统的安装包，使用上方链接。
 2. **首次安装并打开。** Mac：打开 `.dmg`，将 EVERYAI 拖入*应用程序*。如果 macOS 提示无法验证开发者，请在*应用程序*中按住 Control 键点按（右键点按）EVERYAI 并选择**打开**，或前往*系统设置 › 隐私与安全性*并点击**仍要打开**。首次打开时，请阅读并接受法律文件，然后授予*辅助功能*、*麦克风*和*语音识别*权限。Windows：解压并运行 `EVERYAI.exe`。如果出现 SmartScreen，请点击**更多信息 → 仍要运行**。
-3. **登录并开始使用。** 打开 EVERYAI 设置 › AI 服务，点击**使用 CreaDuck 登录**（一个账号即可使用所有模型，无需复制密钥）。你也可以选择*其他提供商*并粘贴自己的 API 密钥。然后将五指放在触控板上旋转以选择模式，按住说话，松开：结果会写入文本框中。
+3. **登录并开始使用。** 打开 EVERYAI 设置，在最上面点击**一键登录 CreaDuck**（一个账号即可使用所有模型，无需复制密钥）。你也可以选择*其他提供商*并粘贴自己的 API 密钥。然后将五指放在触控板上旋转以选择模式，按住说话，松开：结果会写入文本框中。
 
-**观看和阅读更多：** 演示视频：[English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — 0.1.0 和 Windows 版的安装指南（PDF）：[English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
+**观看和阅读更多：** 演示视频：[English](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) (0.1.0) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — 0.1.0 和 Windows 版的安装指南（PDF）：[English](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
@@ -34,6 +34,8 @@ EVERYAI 让你在 Mac 或 Windows PC 上的任意文本框中与 AI 对话。在
 - **按住说话，松开写回**当前文本框。
 - **选中文本：** 单击一次即可立即处理，或说出指令来修改它（例如“改成日语”）。
 - **按窗口自动推荐：** 在聊天应用中翻译成对方的语言；在 AI 聊天中优化你的提示词；在地址栏中输入网址；在邮件中整理格式。
+- **邮件格式（Mac）：** 在邮件窗口里用智能推荐、润色、翻译、自由或自己写的档位，结果会排成完整的邮件：称呼、分段、祝语和署名。署名在“设置 › 旋钮档位 › 写邮件”里填。
+- **界面全屏模式（Mac）：** 可选的旋钮样式，转动选档时整块屏幕分成几个竖条。默认关闭，在设置首页“我的词库”下面打开。
 - **翻译语气自动跟随场景**。
 - **版本历史：** 使用右 ⌘ / 右 Ctrl + ↑ ↓ 在 AI 版本之间来回切换。
 - **纯听写：** 按住右 ⌘（Mac）/ 右 Ctrl（Windows）即可原样输入你说的话，不涉及 AI。
@@ -52,7 +54,7 @@ EVERYAI 让你在 Mac 或 Windows PC 上的任意文本框中与 AI 对话。在
 
 ## 演示视频
 
-演示视频可从本仓库的 **Releases** 页面下载：英文版（`EVERYAI-demo-en.mp4`）和中文版（`EVERYAI-demo-zh.mp4`）。
+演示视频可从本仓库的 **Releases** 页面下载：中文版对应 0.4.4（v0.4.4 里的 `EVERYAI-demo-zh.mp4`），英文版还是 0.1.0 的（v0.1.0 里的 `EVERYAI-demo-en.mp4`）。
 
 ## 下载
 
@@ -66,7 +68,7 @@ EVERYAI 让你在 Mac 或 Windows PC 上的任意文本框中与 AI 对话。在
 
 ## AI 服务
 
-- **Mac 0.4.2：** 在设置 › AI 服务中使用 CreaDuck 账号登录。三个档位：*Basic*（设备端语音识别 + 文本模型）、*Pro*（云端语音识别 + 文本模型）和 *Ultra*（直接聆听的语音模型）。或者选择*其他提供商*（DeepSeek、OpenRouter、智谱、本地服务器……）并粘贴自己的密钥。
+- **Mac 0.4.4：** 在设置最上面用 CreaDuck 账号登录。三个档位：*Basic*（设备端语音识别 + 文本模型）、*Pro*（云端语音识别 + 文本模型）和 *Ultra*（直接聆听的语音模型）。或者选择*其他提供商*（DeepSeek、OpenRouter、智谱、本地服务器……）并粘贴自己的密钥。在“设置 › AI 技术方案与模型选择”里选版本和每一步用的模型。换账号点“用另一个账号登录”。
 - **Windows 0.1.0：** 自带密钥：DeepSeek（必需）、SiliconFlow（推荐，语音识别）、OpenRouter（可选）。
 
 本仓库不包含任何密钥。

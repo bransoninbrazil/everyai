@@ -1,4 +1,4 @@
-// CreaDuckKit 1.13.0（Swift）
+// CreaDuckKit 1.15.2（Swift）
 // 让 App 只登录一次 api.creaduck.com 就能用中转站的所有模型，不用让用户手填 Key。
 // 单文件、只依赖 Foundation / Security，macOS 12+ / iOS 15+。协议见同目录上级的 PROTOCOL.md。
 //
@@ -11,7 +11,9 @@ import Security
 
 public final class CreaDuckKit: @unchecked Sendable {
     /// 模块版本（写进 CREADUCK-API 的登记文件；宿主 Info.plist 的 CreaDuckKit 标记也写这个）
-    public static let version = "1.13.0"
+    public static let version = "1.15.2"
+    /// 形态字母：A = Mac 原生版（版本号规则见 creaduck-cdk 的 README）；比较版本只用 version 的纯数字
+    public static let variant = "A"
 
     // MARK: 配置
 
@@ -60,6 +62,7 @@ public final class CreaDuckKit: @unchecked Sendable {
         case voiceChat       // 实时语音对话（边说边答、可打断）
         case image           // 图片生成 / 改图
         case video           // 视频生成
+        case videoRead       // 读视频（看视频输出文字，1.15.0）：从看图和全模态模型里取
 
         /// 对应 GET /v1/models?type=（实时识别在 stt_rt；老服务器没有就从 stt 里按名字挑）
         public var catalogTypes: [String] {
@@ -72,6 +75,22 @@ public final class CreaDuckKit: @unchecked Sendable {
             case .voiceChat: return ["realtime", "omni"]   // 新中转站单独分类，老的混在 omni 里
             case .image: return ["image"]
             case .video: return ["video"]
+            case .videoRead: return ["vision", "omni"]
+            }
+        }
+        /// 设置页每一步的默认标题（和 JS 的 STEP_TITLE 一致，宿主可以换）
+        public var title: String {
+            switch self {
+            case .chat: return "文本模型"
+            case .translate: return "翻译模型"
+            case .sttFile: return "语音识别"
+            case .sttRealtime: return "实时语音识别"
+            case .omni: return "语音大模型"
+            case .tts: return "朗读"
+            case .voiceChat: return "实时语音对话"
+            case .image: return "图片生成"
+            case .video: return "视频生成"
+            case .videoRead: return "读视频"
             }
         }
     }
@@ -132,6 +151,11 @@ public final class CreaDuckKit: @unchecked Sendable {
             case .badURL: return "接口地址不对"
             case .hubLogin: return "请在 CREADUCK-API 登录，登录后这里会自动同步"
             }
+        }
+        /// 中转站或上游给的错误代码（如 ModelNotOpen），和 JS 的 e.upstreamCode 一样；没有就是 nil（1.15.0）
+        public var upstreamCode: String? {
+            guard case .server(let c, let m) = self else { return nil }
+            return CreaDuckKit.upstreamCodes.get("\(c)|\(m)")
         }
         /// 中转站返回的 HTTP 状态码（不是 HTTP 错误时为 nil）
         public var httpStatus: Int? { if case .server(let c, _) = self, c > 0 { return c }; return nil }
@@ -518,6 +542,77 @@ public final class CreaDuckKit: @unchecked Sendable {
         .cheap: "这一档最省积分，适合大量使用。", .balanced: "速度和效果兼顾，大多数情况用它就够了。", .quality: "效果最好，也最费积分。",
     ]
 
+    // MARK: 设置页快照（给「Swift 外壳 + 网页界面」的软件，1.15.0）
+
+    /// 和 JS `kit.snapshot({ plans, plan, selections })` 同样的数据，交给网页里的 `CreaDuckSettings.render(el, snapshot, …)`。
+    /// 结果只含 JSON 能表示的类型，可以直接 `JSONSerialization` 后经 WKWebView 发给页面。先 `try await refresh()`。
+    /// - titles：每一步的标题（不传用 `Solution.title`）；notes：每个版本下面的一句说明（按版本 id）
+    /// - selections：按「版本 id.步骤」保存的选择，如 ["std.videoRead": Selection(model: "…")]
+    public func snapshot(plans: [Plan] = [], plan: String? = nil, selections: [String: Selection] = [:],
+                         titles: [Solution: String] = [:], notes: [String: String] = [:]) -> [String: Any] {
+        let p = plans.first { $0.id == plan } ?? plans.first ?? Plan(id: "", name: "", needs: [])
+        func short(_ n: String) -> String {
+            let s = n.components(separatedBy: CharacterSet(charactersIn: "（(")).first?.trimmingCharacters(in: .whitespaces) ?? n
+            return s.isEmpty ? n : s
+        }
+        func brief(_ m: Model) -> [String: Any] { ["id": m.id, "vendor": m.vendor, "vendorName": short(m.vendorName), "description": m.description] }
+        func opt(_ o: Option?) -> Any { o.map { ["kind": $0.kind.rawValue, "label": $0.kind.label, "model": brief($0.model)] as [String: Any] } ?? NSNull() }
+        let order: [PickKind] = [.cheap, .balanced, .quality]
+        var acc: Any = NSNull()
+        if let a = account {
+            var d: [String: Any] = ["email": a.email, "available": a.available.map { $0 as Any } ?? NSNull(), "lowBalance": a.lowBalance,
+                                    "topupURL": a.topupURL.map { $0 as Any } ?? NSNull(), "subscription": NSNull()]
+            if let sub = a.subscription {
+                d["subscription"] = ["active": sub.active, "plan": sub.plan, "expiresAt": sub.expiresAt.map { $0 as Any } ?? NSNull()] as [String: Any]
+            }
+            acc = d
+        }
+        var hubVal: Any = NSNull()
+        if let h = hub, h.state != .standalone { hubVal = ["state": h.state.rawValue, "email": h.email.map { $0 as Any } ?? NSNull()] as [String: Any] }
+        let steps: [[String: Any]] = p.needs.map { sol in
+            let sel = selections["\(p.id).\(sol.rawValue)"] ?? Selection()
+            let allowed = p.vendors?[sol].flatMap { $0.isEmpty ? nil : $0 }
+            let list = catalog(for: sol, allowing: allowed)
+            let feat = featured(for: sol, allowing: allowed)
+            let vpicks = picks(for: sol, allowing: allowed)
+            var current: String? = (sel.model.flatMap { m in list.contains { $0.id == m } ? m : nil }) ?? model(for: sol, allowing: allowed)
+            if let c = current, !list.contains(where: { $0.id == c }) { current = list.first?.id }
+            let kind = current.flatMap { id in feat.first { $0.model.id == id }?.kind
+                ?? vpicks.lazy.compactMap { $0.options.first { $0.model.id == id }?.kind }.first }
+            var groups: [[String: Any]] = []
+            var gIndex: [String: Int] = [:]
+            for m in list {
+                if let i = gIndex[m.vendor] { var ms = groups[i]["models"] as? [String] ?? []; ms.append(m.id); groups[i]["models"] = ms }
+                else { gIndex[m.vendor] = groups.count; groups.append(["vendor": m.vendor, "vendorName": short(m.vendorName), "models": [m.id]]) }
+            }
+            var selDict: [String: Any] = ["source": sel.source.rawValue]
+            if let m = sel.model { selDict["model"] = m }
+            if let e = sel.endpoint { selDict["endpoint"] = e }
+            return [
+                "solution": sol.rawValue, "title": titles[sol] ?? sol.title, "local": NSNull(),
+                "allowsCustom": ![.sttRealtime, .voiceChat, .image, .video].contains(sol), "selection": selDict,
+                "current": current.map { $0 as Any } ?? NSNull(),
+                "description": list.first { $0.id == current }?.description ?? "",
+                "reason": kind.flatMap { Self.tierReason[$0] } ?? "",
+                "allowedVendors": allowed.map { $0 as Any } ?? NSNull(),
+                "featured": order.map { k in opt(feat.first { $0.kind == k }) },
+                "recommended": feat.map(\.model.id),
+                "vendors": vpicks.map { v in ["vendor": v.vendor, "vendorName": short(v.vendorName),
+                                             "cells": order.map { k in opt(v.options.first { $0.kind == k }) }] as [String: Any] },
+                "groups": groups,
+            ]
+        }
+        return [
+            "connected": isConnected, "hub": hubVal, "account": acc,
+            "topupURL": isConnected ? (topupURL?.absoluteString as Any? ?? NSNull()) : NSNull(),
+            "plans": plans.map { x in ["id": x.id, "name": x.name, "note": notes[x.id] ?? "", "needs": x.needs.map(\.rawValue),
+                                       "vendors": x.vendors.map { v in Dictionary(uniqueKeysWithValues: v.map { ($0.key.rawValue, $0.value) }) as Any } ?? NSNull()] as [String: Any] },
+            "plan": p.id, "steps": steps,
+            "presets": Self.presets.map { x in ["id": x.id, "name": x.name, "base": x.base, "proto": x.proto.rawValue, "models": x.models,
+                                                "needsKey": x.needsKey, "keyURL": x.keyURL.map { $0 as Any } ?? NSNull()] as [String: Any] },
+        ]
+    }
+
     /// 方案是否可用（目录里有模型）
     public func available(_ s: Solution) -> Bool { model(for: s) != nil }
 
@@ -577,7 +672,7 @@ public final class CreaDuckKit: @unchecked Sendable {
         let t = try target(s, via: via, model: model)
         defer { afterCall(t) }
         if t.proto == .anthropic {
-            var req = try request(t.base + "/messages", key: nil, timeout: timeout)
+            var req = try request(Self.anthropicURL(t.base, "/messages"), key: nil, timeout: timeout)
             if let k = t.key { req.setValue(k, forHTTPHeaderField: "x-api-key") }
             req.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
             req.httpBody = try JSONSerialization.data(withJSONObject: [
@@ -655,9 +750,93 @@ public final class CreaDuckKit: @unchecked Sendable {
         }
     }
 
+    /// 用量（上游没给的项是 0）。video / audio 是输入里的视频、音频用量，可以用来确认模型真的读了附件（1.14.0）
+    public struct ChatUsage: Equatable, Sendable {
+        public var input = 0, output = 0, cached = 0, audio = 0, video = 0, reasoning = 0
+        init(_ u: [String: Any]) {
+            func n(_ d: [String: Any]?, _ k: String) -> Int { (d?[k] as? NSNumber)?.intValue ?? 0 }
+            let i = (u["prompt_tokens_details"] ?? u["input_tokens_details"]) as? [String: Any]
+            let o = (u["completion_tokens_details"] ?? u["output_tokens_details"]) as? [String: Any]
+            input = max(n(u, "prompt_tokens"), n(u, "input_tokens")); output = max(n(u, "completion_tokens"), n(u, "output_tokens"))
+            cached = max(n(i, "cached_tokens"), n(u, "cache_read_input_tokens"))
+            audio = n(i, "audio_tokens"); video = n(i, "video_tokens"); reasoning = n(o, "reasoning_tokens")
+        }
+    }
+    /// 完整的一次回答。finishReason：stop 正常说完，length 到了输出上限（内容不全），content_filter 被拦；nil 表示连接提前断了
+    public struct ChatResult: Equatable, Sendable {
+        public var text: String
+        public var model: String
+        public var finishReason: String?
+        public var usage: ChatUsage?
+    }
+
+    /// 要用量、结束原因、输出上限或固定 JSON 格式时用这个（1.14.0）。内部走流式，长回答不会因为中途没动静被断开；只发一次，不自动重试。
+    /// - responseFormat：OpenAI 的 response_format，原样发出；extra：其他请求参数，原样发出（不能改 model / messages / stream）
+    /// - onProgress：到目前为止收到的字数，在后台线程回调
+    /// 内容为空不报错，请看 finishReason。其他服务商的 Anthropic 接口不支持 responseFormat 和 extra。
+    public func chatResult(_ s: Solution = .chat, via: Selection? = nil, messages: [[String: Any]], model: String? = nil,
+                           temperature: Double? = 0.3, maxTokens: Int? = nil, responseFormat: [String: Any]? = nil,
+                           extra: [String: Any] = [:], timeout: TimeInterval = 120,
+                           onProgress: (@Sendable (Int) -> Void)? = nil) async throws -> ChatResult {
+        let t = try target(s, via: via, model: model)
+        defer { afterCall(t) }
+        let anth = t.proto == .anthropic
+        var req = try chatRequest(t, messages: messages, temperature: temperature ?? 0.3, stream: !anth, timeout: timeout)
+        var body = (try JSONSerialization.jsonObject(with: req.httpBody ?? Data()) as? [String: Any]) ?? [:]
+        if temperature == nil { body["temperature"] = nil }
+        if let maxTokens { body["max_tokens"] = maxTokens }
+        if !anth {
+            for (k, v) in extra where !["model", "messages", "stream"].contains(k) { body[k] = v }
+            if let responseFormat { body["response_format"] = responseFormat }
+            if body["stream_options"] == nil { body["stream_options"] = ["include_usage": true] }
+        }
+        req.httpBody = try JSONSerialization.data(withJSONObject: body)
+        if anth {
+            let j = try await send(req)
+            let stop = j["stop_reason"] as? String
+            return ChatResult(text: ((j["content"] as? [[String: Any]]) ?? []).compactMap { $0["text"] as? String }.joined(),
+                              model: (j["model"] as? String) ?? t.model,
+                              finishReason: stop == "max_tokens" ? "length" : stop == "end_turn" || stop == "stop_sequence" ? "stop" : stop,
+                              usage: (j["usage"] as? [String: Any]).map(ChatUsage.init))
+        }
+        let (bytes, resp) = try await session.bytes(for: req)
+        let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        guard (200..<300).contains(code) else {
+            var data = Data(); for try await b in bytes { data.append(b); if data.count > 4096 { break } }
+            if code == 402, t.relay { checkBalance(0) }
+            throw Self.error(code, data)
+        }
+        var out = ChatResult(text: "", model: t.model, finishReason: nil, usage: nil)
+        func take(_ j: [String: Any]) throws {
+            let c = (j["choices"] as? [[String: Any]])?.first
+            if let e = (j["error"] ?? c?["error"]) as? [String: Any] {   // 已经开始回答后上游才报错
+                throw KitError.server((e["code"] as? Int) ?? 502, (e["message"] as? String) ?? "上游中断了这次回答")
+            }
+            if let m = j["model"] as? String { out.model = m }
+            if let u = j["usage"] as? [String: Any] { out.usage = ChatUsage(u) }
+            if let f = c?["finish_reason"] as? String { out.finishReason = f }
+            if let x = ((c?["delta"] ?? c?["message"]) as? [String: Any])?["content"] as? String, !x.isEmpty {
+                out.text += x; onProgress?(out.text.utf16.count)
+            }
+        }
+        var plain = ""   // 不支持流式的上游会一次性返回 JSON
+        for try await line in bytes.lines {
+            try Task.checkCancellation()
+            guard line.hasPrefix("data:") else { if !line.hasPrefix(":"), !line.hasPrefix("event:") { plain += line }; continue }
+            let d = line.dropFirst(5).trimmingCharacters(in: .whitespaces)
+            if d == "[DONE]" { break }
+            if let j = (try? JSONSerialization.jsonObject(with: Data(d.utf8))) as? [String: Any] { try take(j) }
+        }
+        try Task.checkCancellation()
+        if out.text.isEmpty, let j = (try? JSONSerialization.jsonObject(with: Data(plain.utf8))) as? [String: Any] { try take(j) }
+        if out.text.hasPrefix("<think>"), let r = out.text.range(of: "</think>") { out.text = String(out.text[r.upperBound...]) }
+        out.text = out.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return out
+    }
+
     private func chatRequest(_ t: Target, messages: [[String: Any]], temperature: Double, stream: Bool, timeout: TimeInterval) throws -> URLRequest {
         if t.proto == .anthropic {
-            var req = try request(t.base + "/messages", key: nil, timeout: timeout)
+            var req = try request(Self.anthropicURL(t.base, "/messages"), key: nil, timeout: timeout)
             if let k = t.key { req.setValue(k, forHTTPHeaderField: "x-api-key") }
             req.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
             let system = messages.filter { $0["role"] as? String == "system" }.compactMap { $0["content"] as? String }.joined(separator: "\n")
@@ -1005,6 +1184,12 @@ public final class CreaDuckKit: @unchecked Sendable {
 
     // MARK: 其他服务商
 
+    /// Anthropic 接口地址：预设是 https://api.anthropic.com（没有 /v1），补上 /v1；已经带 /v1 的不重复补（1.15.2）
+    static func anthropicURL(_ base: String, _ path: String) -> String {
+        var b = base.trimmingCharacters(in: .whitespaces); while b.hasSuffix("/") { b.removeLast() }
+        return b + (b.hasSuffix("/v1") ? "" : "/v1") + path
+    }
+
     /// 拉取其他服务商的模型列表（OpenAI 格式 GET /models；Anthropic 用 /v1/models）
     public func fetchModels(_ e: Endpoint, key: String?) async throws -> [String] {
         var b = e.base.trimmingCharacters(in: .whitespaces); while b.hasSuffix("/") { b.removeLast() }
@@ -1171,9 +1356,12 @@ public final class CreaDuckKit: @unchecked Sendable {
         let realtime = l.contains("-realtime")
         if s == .omni && realtime { return false }                                    // 实时对话模型归 voiceChat
         if s == .voiceChat { return m.solutions.contains("voiceChat") || realtime }   // 老中转站：solutions 还是 omni，按名字认
+        // 读视频：目录只从 type=vision 和 type=omni 取，这两类都能用，不看 solutions（中转站给看图模型标的是 ["chat"]，1.15.1）；
+        // 只排除实时对话和只认字的 OCR
+        if s == .videoRead { return !(realtime || l.contains("ocr")) }
         if !m.solutions.isEmpty { return m.solutions.contains(s.rawValue) || (s == .translate && m.solutions.contains("chat")) }
         switch s {
-        case .chat, .translate, .omni, .tts, .voiceChat, .image, .video: return true
+        case .chat, .translate, .omni, .tts, .voiceChat, .image, .video, .videoRead: return true
         case .sttFile: return !(l.contains("realtime") || l.contains("-rt") || l.contains("stream"))
         case .sttRealtime: return !(l.contains("file") || l.contains("async"))
         }
@@ -1254,7 +1442,47 @@ public final class CreaDuckKit: @unchecked Sendable {
         let j = (try? JSONSerialization.jsonObject(with: data) as? [String: Any]) ?? [:]
         let m = (j["detail"] as? String) ?? ((j["error"] as? [String: Any])?["message"] as? String)
             ?? String(data: data.prefix(200), encoding: .utf8) ?? ""
+        let e = j["error"] as? [String: Any]
+        if let u = (e?["code"] as? String) ?? (e?["type"] as? String) ?? (j["code"] as? String) ?? ((j["detail"] as? [String: Any])?["code"] as? String) {
+            upstreamCodes.set("\(code)|\(m)", u)
+        }
         return .server(code, m)
+    }
+
+    /// 上游错误代码按「状态码|原文」记下（KitError 是枚举，加关联值会让宿主的 switch 编译不过，所以另存；只留最近 64 条）
+    final class CodeCache: @unchecked Sendable {
+        private let lock = NSLock(); private var map: [String: String] = [:]; private var order: [String] = []
+        func set(_ k: String, _ v: String) { lock.lock(); defer { lock.unlock() }
+            if map[k] == nil { order.append(k); if order.count > 64 { map[order.removeFirst()] = nil } }; map[k] = v }
+        func get(_ k: String) -> String? { lock.lock(); defer { lock.unlock() }; return map[k] }
+    }
+    static let upstreamCodes = CodeCache()
+
+    /// 出错归类，和 JS 的 e.code 同一套（1.15.0）：cancelled 调用方取消 / timeout 超时 / network 连不上 / server 中转站返回错误，
+    /// 以及 notConnected、notAvailable、denied、expired、claimed、empty、badURL、hubLogin；认不出的是 unknown
+    public static func errorCode(_ error: Error) -> String {
+        if error is CancellationError { return "cancelled" }
+        if let u = error as? URLError {
+            switch u.code {
+            case .cancelled: return "cancelled"
+            case .timedOut: return "timeout"
+            default: return "network"
+            }
+        }
+        if let k = error as? KitError {
+            switch k {
+            case .notConnected: return "notConnected"
+            case .notAvailable: return "notAvailable"
+            case .denied: return "denied"
+            case .expired: return "expired"
+            case .claimed: return "claimed"
+            case .server: return "server"
+            case .empty: return "empty"
+            case .badURL: return "badURL"
+            case .hubLogin: return "hubLogin"
+            }
+        }
+        return "unknown"
     }
 
     static func message(_ j: [String: Any]) throws -> String {

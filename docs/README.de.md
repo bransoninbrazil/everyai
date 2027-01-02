@@ -10,7 +10,7 @@ Mit EVERYAI kannst du von jedem Textfeld auf deinem Mac oder Windows-PC aus mit 
 
 **Herunterladen** (neueste Version):
 
-- 🍎 **Mac (0.4.2):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
+- 🍎 **Mac (0.4.4):** [EVERYAI-mac-arm64.dmg](https://github.com/bransoninbrazil/everyai/releases/latest/download/EVERYAI-mac-arm64.dmg)
 - 🪟 **Windows (0.1.0, ältere Version):** [EVERYAI-windows-x64.zip](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-windows-x64.zip)
 
 **Systemanforderungen**
@@ -22,9 +22,9 @@ Mit EVERYAI kannst du von jedem Textfeld auf deinem Mac oder Windows-PC aus mit 
 
 1. **Lade** den Installer für dein System über die Links oben **herunter**.
 2. **Installiere und öffne die App zum ersten Mal.** Mac: Öffne die `.dmg` und ziehe EVERYAI in den Ordner *Programme*. Wenn macOS meldet, dass der Entwickler nicht verifiziert werden kann, klicke mit der Control-Taste (Rechtsklick) auf EVERYAI in *Programme* und wähle **Öffnen**, oder gehe zu *Systemeinstellungen › Datenschutz & Sicherheit* und klicke auf **Trotzdem öffnen**. Beim ersten Öffnen lies und akzeptiere die rechtlichen Dokumente und erteile dann die Berechtigungen für *Bedienungshilfen*, *Mikrofon* und *Spracherkennung*. Windows: Entpacke die Datei und starte `EVERYAI.exe`. Falls SmartScreen erscheint, klicke auf **Weitere Informationen → Trotzdem ausführen**.
-3. **Melde dich an und leg los.** Öffne die EVERYAI-Einstellungen › KI-Dienst und klicke auf **Mit CreaDuck anmelden** (ein Konto für alle Modelle, keine Schlüssel zum Kopieren). Du kannst auch *Andere Anbieter* wählen und deinen eigenen API-Schlüssel einfügen. Lege dann fünf Finger auf das Trackpad und drehe, um einen Modus auszuwählen, halte gedrückt, um zu sprechen, und lass los: Das Ergebnis wird in das Textfeld geschrieben.
+3. **Melde dich an und leg los.** Öffne die EVERYAI-Einstellungen und klicke ganz oben auf **Mit einem Klick bei CreaDuck anmelden** (ein Konto für alle Modelle, keine Schlüssel zum Kopieren). Du kannst auch *Andere Anbieter* wählen und deinen eigenen API-Schlüssel einfügen. Lege dann fünf Finger auf das Trackpad und drehe, um einen Modus auszuwählen, halte gedrückt, um zu sprechen, und lass los: Das Ergebnis wird in das Textfeld geschrieben.
 
-**Ansehen und mehr lesen:** Demo-Video: [Englisch](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-zh.mp4) — Installationsanleitung (PDF): [Englisch](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
+**Ansehen und mehr lesen:** Demo-Video: [Englisch](https://github.com/bransoninbrazil/everyai/releases/download/v0.1.0/EVERYAI-demo-en.mp4) (0.1.0) · [中文](https://github.com/bransoninbrazil/everyai/releases/download/v0.4.4/EVERYAI-demo-zh.mp4) (0.4.4) — Installationsanleitung (PDF): [Englisch](install/install-guide-en.pdf) · [简体中文](install/install-guide-zh-Hans.pdf) · [Português](install/guia-de-instalacao-pt.pdf)
 
 <!-- quick-start:end -->
 
@@ -34,6 +34,8 @@ Mit EVERYAI kannst du von jedem Textfeld auf deinem Mac oder Windows-PC aus mit 
 - **Gedrückt halten zum Sprechen, loslassen zum Zurückschreiben** in das aktuelle Textfeld.
 - **Ausgewählter Text:** Einmal klicken, um ihn sofort zu verarbeiten, oder eine Anweisung sprechen, um ihn zu ändern (z. B. „mach es auf Japanisch“).
 - **Automatische Empfehlung je nach Fenster:** In Chat-Apps übersetzt es in die Sprache des Gegenübers; in KI-Chats optimiert es deinen Prompt; in einer Adressleiste tippt es die URL ein; in E-Mails bringt es das Format in Ordnung.
+- **E-Mail-Format (Mac):** In einem E-Mail-Fenster liefern Intelligente Auswahl, Polieren, Übersetzung, Frei und deine eigenen Modi eine fertige E-Mail: Anrede, Absätze, Grußformel und Signatur. Die Signatur legst du unter Einstellungen › Drehknopf-Modi › E-Mail schreiben fest.
+- **Vollbild-Oberflächenmodus (Mac):** ein optionaler Stil, der den ganzen Bildschirm in senkrechte Streifen teilt. Standardmäßig aus; einschalten in den Einstellungen unter Meine Wörterbücher.
 - **Der Übersetzungston folgt automatisch dem Szenario.**
 - **Versionsverlauf:** Wechsle mit Right ⌘ / Right Ctrl + ↑ ↓ zwischen KI-Versionen hin und her.
 - **Reines Diktieren:** Halte Right ⌘ (Mac) / Right Ctrl (Windows) gedrückt, um genau das zu tippen, was du sagst – ohne KI.
@@ -55,7 +57,7 @@ Lade den neuesten Installer von der Seite **Releases** dieses Repositorys herunt
 
 ## KI-Dienst
 
-- **Mac 0.4.2:** Melde dich in den Einstellungen › KI-Dienst mit einem CreaDuck-Konto an. Drei Tarife: *Basic* (Spracherkennung auf dem Gerät + Textmodell), *Pro* (Cloud-Spracherkennung + Textmodell) und *Ultra* (ein Sprachmodell, das direkt zuhört). Oder wähle *Andere Anbieter* (DeepSeek, OpenRouter, Zhipu, ein lokaler Server, …) und füge deinen eigenen Schlüssel ein.
+- **Mac 0.4.4:** Melde dich ganz oben in den Einstellungen mit einem CreaDuck-Konto an. Drei Tarife: *Basic* (Spracherkennung auf dem Gerät + Textmodell), *Pro* (Cloud-Spracherkennung + Textmodell) und *Ultra* (ein Sprachmodell, das direkt zuhört). Oder wähle *Andere Anbieter* (DeepSeek, OpenRouter, Zhipu, ein lokaler Server, …) und füge deinen eigenen Schlüssel ein. Tarif und Modell für jeden Schritt wählst du unter Einstellungen › *KI-Technologieplan und Modellauswahl*. Zum Kontowechsel klicke auf *Mit einem anderen Konto anmelden*.
 - **Windows 0.1.0:** Bring deine eigenen Schlüssel mit: DeepSeek (erforderlich), SiliconFlow (empfohlen, Spracherkennung), OpenRouter (optional).
 
 In diesem Repository ist kein Schlüssel enthalten.

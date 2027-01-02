@@ -1,6 +1,6 @@
 # Guide for AI coding agents
 
-EVERYAI lets people talk to AI in any text field. The Mac version (Swift, 0.4.2) is the one being developed. The Windows version (C#, .NET 10) stays at 0.1.0. For product facts, read [llms.txt](llms.txt), or [llms-full.txt](llms-full.txt) for all the documentation in one file.
+EVERYAI lets people talk to AI in any text field. The Mac version (Swift, 0.4.4) is the one being developed. The Windows version (C#, .NET 10) stays at 0.1.0. For product facts, read [llms.txt](llms.txt), or [llms-full.txt](llms-full.txt) for all the documentation in one file.
 
 ## Build and test
 
@@ -25,6 +25,8 @@ Windows, with the .NET 10 SDK: run `windows/build.sh`.
 | `mac/Sources/Context.swift` | Reads the current app and text field, and writes the result |
 | `mac/Sources/Speech.swift` | Recording and macOS speech recognition |
 | `mac/Sources/Store.swift` | Settings, modes, and prompts |
+| `mac/Sources/SettingsHome.swift` | First settings page: CreaDuck account, AI models, and links to the other pages |
+| `mac/Sources/Moved.swift` | Moves settings from the old app identifier `local.everyai` to `com.creaduck.everyai` on first launch |
 | `mac/Sources/Providers.swift`, `LLM.swift` | AI providers and requests |
 | `mac/Resources/l10n.json` | Interface text. Keys are Simplified Chinese |
 | `windows/src/` | The Windows version |

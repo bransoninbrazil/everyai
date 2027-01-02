@@ -58,6 +58,10 @@ struct OverlayView: View {
     private var recording: Bool { e.phase == .recording }
 
     var body: some View {
+        if s.fullScreenOverlay { ClassicOverlayView() } else { modern }
+    }
+
+    private var modern: some View {
         GeometryReader { geo in
             let W = geo.size.width, H = geo.size.height
             let railW = min(recording ? 750 : 880, W - 60), railH: CGFloat = recording ? 92 : 124
@@ -255,5 +259,151 @@ struct Spinner: View {
                 .frame(width: 20, height: 20)
                 .rotationEffect(.degrees(ctx.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1) * 360))
         }
+    }
+}
+
+
+/// 改版前的样式（设置里「界面全屏模式：是」）：五指时整块屏幕分成几个竖条档位区，当前档发光；底部一条半透明状态胶囊
+struct ClassicOverlayView: View {
+    @ObservedObject var e = Engine.shared
+    @ObservedObject var s = Store.shared
+
+    static let colors: [Color] = [
+        Color(red: 0.55, green: 0.45, blue: 1.0),
+        Color(red: 0.25, green: 0.75, blue: 0.95),
+        Color(red: 0.30, green: 0.85, blue: 0.60),
+        Color(red: 1.00, green: 0.62, blue: 0.30),
+        Color(red: 1.00, green: 0.42, blue: 0.62),
+    ]
+    private func color(_ i: Int) -> Color { Self.colors[max(0, min(Self.colors.count - 1, i))] }
+
+    /// 档位图标：智能推荐、自由固定，其余按自定义档的序号
+    private func icon(_ i: Int) -> String {
+        switch s.slotItem(i)?.kind {
+        case .smart: return "sparkles"
+        case .free: return "wand.and.stars"
+        default:
+            let n = (0...i).filter { s.slotItem($0)?.kind == .custom }.count
+            return n >= 1 && n <= 50 ? "\(n).circle" : "circle"
+        }
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            ZStack(alignment: .bottom) {
+                if e.trigger == .gesture && e.phase != .idle {
+                    Color.black.opacity(0.10)
+                    slots
+                    VStack {
+                        Text(T("五指转动选择功能"))
+                            .font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
+                            .padding(.horizontal, 16).padding(.vertical, 8)
+                            .background(Capsule().fill(.black.opacity(0.45)))
+                            .padding(.top, geo.size.height * 0.06)
+                        Spacer()
+                    }
+                    .environment(\.layoutDirection, L10n.direction)
+                }
+                status
+                    .padding(.bottom, geo.size.height * 0.10)
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
+        }
+        .ignoresSafeArea()
+    }
+
+    private var slots: some View {
+        HStack(spacing: 0) {
+            ForEach(0..<s.slotCount, id: \.self) { i in
+                let on = i == e.slot
+                let c = color(i)
+                let kind = s.slotItem(i)?.kind
+                ZStack {
+                    if on {
+                        LinearGradient(colors: [c.opacity(0), c.opacity(0.28), c.opacity(0)], startPoint: .top, endPoint: .bottom)
+                        RadialGradient(colors: [c.opacity(0.30), .clear], center: .center, startRadius: 10, endRadius: 360)
+                    }
+                    VStack(spacing: 10) {
+                        Image(systemName: icon(i)).font(.system(size: on ? 40 : 22, weight: .medium))
+                        Text(s.slotName(i))
+                            .font(.system(size: on ? 34 : 18, weight: on ? .bold : .medium, design: .rounded))
+                        if kind == .smart, let ctx = e.context {
+                            Text("→ \(ctx.pick.name)").font(.system(size: on ? 20 : 13, weight: .semibold, design: .rounded))
+                            if on { Text(ctx.pick.reason).font(.system(size: 13)).opacity(0.8) }
+                        }
+                        if kind == .free && on {
+                            Text(T("说什么就做什么")).font(.system(size: 14)).opacity(0.8)
+                        }
+                    }
+                    .foregroundStyle(.white)
+                    .opacity(on ? 1 : 0.5)
+                    .shadow(color: .black.opacity(0.55), radius: 10)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 8)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .overlay(alignment: .trailing) {
+                    if i < s.slotCount - 1 { Rectangle().fill(.white.opacity(0.10)).frame(width: 1) }
+                }
+            }
+        }
+        .animation(.spring(response: 0.28, dampingFraction: 0.8), value: e.slot)
+        .environment(\.layoutDirection, .leftToRight)   // 档位顺序跟旋转方向一致，不随语言翻转
+    }
+
+    @ViewBuilder private var status: some View {
+        HStack(spacing: 12) {
+            switch e.phase {
+            case .choosing:
+                Image(systemName: "hand.point.up.left").foregroundStyle(.secondary)
+                if !InputTap.shared.active && !Overlay.disabled {
+                    Text(T("还没有辅助功能权限，按下不会录音。去「系统设置 › 隐私与安全性 › 辅助功能」打开 EVERYAI")).foregroundStyle(.orange)
+                } else {
+                    Text(e.trigger == .gesture ? T("转动换档 · 按下说话 · 选中文字后单击直接处理") : "")
+                }
+            case .recording:
+                Waveform(level: e.level, color: color(e.trigger == .hotkey ? 0 : e.slot)).frame(width: 60, height: 24)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(e.partial.isEmpty ? T("正在听…") : (e.partial.count > 60 ? "…" : "") + String(e.partial.suffix(60)))
+                        .lineLimit(2)
+                    HStack(spacing: 6) {
+                        Text(modeLine)
+                        let left = Int(SpeechRecorder.maxSeconds) - e.recordSeconds
+                        Text(left <= 10 ? T("还剩 {0} 秒", left) : T("{0} 秒", e.recordSeconds))
+                            .foregroundStyle(left <= 10 ? .orange : .secondary)
+                    }
+                    .font(.caption).foregroundStyle(.secondary)
+                }
+            case .processing(let m):
+                Spinner().frame(width: 22, height: 22)
+                Text(m)
+            case .done(let m):
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                Text(m)
+            case .failed(let m):
+                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                Text(m)
+            case .idle:
+                EmptyView()
+            }
+        }
+        .font(.system(size: 16, weight: .medium))
+        .padding(.horizontal, 22).padding(.vertical, 14)
+        .frame(maxWidth: 640)
+        .background(.ultraThinMaterial, in: Capsule())
+        .overlay(Capsule().stroke(color(e.slot).opacity(0.6), lineWidth: 1))
+        .shadow(color: .black.opacity(0.25), radius: 20, y: 8)
+        .opacity(e.phase == .idle ? 0 : 1)
+        .environment(\.layoutDirection, L10n.direction)
+    }
+
+    private var modeLine: String {
+        if e.trigger == .hotkey { return T("听写 · 松开后原话写进输入框") }
+        var name = s.slotName(e.slot)
+        if s.slotItem(e.slot)?.kind == .smart, let p = e.context?.pick { name += " → \(p.name)" }
+        let tier = s.tier(for: e.slot)
+        if tier != .basic { name += " · \(tier.label)" }
+        if e.selectionCount > 0 { return T("{0} · 将处理选中的 {1} 个字（不说话就按档位处理）", name, e.selectionCount) }
+        return name
     }
 }

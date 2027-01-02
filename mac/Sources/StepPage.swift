@@ -1,4 +1,4 @@
-// AI 服务页里的一步：用 CreaDuckKit 的统一组件 CDKStepCard，EVERYAI 只负责选择的保存和「其他服务商」界面
+// 设置首页「账号与 AI 模型」里的一步：用 CreaDuckKit 的统一组件 CDKStepCard，EVERYAI 只负责选择的保存和「其他服务商」界面
 import SwiftUI
 
 struct StepCard: View {
